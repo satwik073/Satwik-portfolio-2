@@ -9,6 +9,12 @@
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://satwik-kanhere.in').replace(/\/$/, '')
 
+/**
+ * Real content dates for search engines (sitemap lastmod, schema dates).
+ * Bump `updated` whenever you change what the site says.
+ */
+export const CONTENT_DATES = { created: '2025-01-01', updated: '2026-11-29' } as const
+
 export const absoluteUrl = (path = '/') => (path === '/' ? SITE_URL : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`)
 
 export const PROFILE = {
@@ -16,7 +22,8 @@ export const PROFILE = {
   givenName: 'Satwik',
   familyName: 'Kanhere',
   /** Spellings people actually type into Google. */
-  alternateNames: ['Satvik Kanhere', 'Satwik K', 'satwikkanhere', 'satwik073'],
+  /** Spellings and handles people actually search for. */
+  alternateNames: ['Satvik Kanhere', 'Satwik', 'Satvik', 'Satwik K', 'Satvik K', 'satwikkanhere', 'satwik073'],
   role: 'Software Engineer',
   jobTitle: 'Software Development Engineer 1',
   headline: 'Next.js · React · TypeScript · FastAPI',
@@ -62,7 +69,7 @@ export const SOCIALS = [
 export const BIO = {
   /** ~155 chars — used as the default meta description. */
   short:
-    'Satwik Kanhere is a Software Engineer in Bengaluru building production web apps with Next.js, React, TypeScript and FastAPI — SDE 1 at WizCommerce.',
+    'Satwik Kanhere (also spelled Satvik) is a Software Engineer in Bengaluru building web apps with Next.js, React, TypeScript and FastAPI at WizCommerce.',
   intro:
     'I’m a software engineer in Bengaluru who builds fast, data-heavy web products. At WizCommerce I ship features across three enterprise products — PIM, CRM and AI Web Studio — with Next.js, React, TypeScript and FastAPI.',
   long: [
@@ -154,6 +161,10 @@ export const FAQ = [
     a: 'Satwik Kanhere (also spelled Satvik Kanhere) is a Software Engineer based in Bengaluru, India. He is a Software Development Engineer 1 at Oritur Technologies (WizCommerce) with 2+ years of experience building production web applications in Next.js, React, TypeScript and FastAPI.',
   },
   {
+    q: 'Is it Satwik Kanhere or Satvik Kanhere?',
+    a: 'Both spellings refer to the same person. His name is written Satwik Kanhere, and it is often searched as Satvik Kanhere, or simply Satwik or Satvik. This site — satwik-kanhere.in — is his official portfolio, with links to his LinkedIn (satwikkanhere0730) and GitHub (satwik073).',
+  },
+  {
     q: 'Where is Satwik Kanhere based?',
     a: 'Bengaluru (Bangalore), Karnataka, India — working in IST and open to on-site, hybrid and remote roles.',
   },
@@ -164,6 +175,14 @@ export const FAQ = [
   {
     q: 'What is Satwik Kanhere’s tech stack?',
     a: 'TypeScript, JavaScript, Java and SQL; Next.js, React, Tailwind CSS and Ag-Grid on the frontend; FastAPI, Node.js and Express behind it; PostgreSQL, MongoDB and MySQL for data; GCP, Docker, Cloudflare and Sentry in production.',
+  },
+  {
+    q: 'What is Satwik Kanhere’s experience with Next.js and React?',
+    a: 'Satwik Kanhere has 2+ years of production experience with Next.js, React and TypeScript at WizCommerce: he migrated a legacy PHP/WordPress platform to Next.js, built the PIM admin for 100K+ SKU catalogs and a CRM Kanban board in React, and designed Ag-Grid Server-Side Row Model grids for 500K+ records.',
+  },
+  {
+    q: 'What has Satwik Kanhere built outside work?',
+    a: 'Arobix Design Studio, an AI-powered multi-tenant platform for agencies built with Next.js, Prisma, MySQL, Cloudflare and Sentry; and Flux, an AI-powered code IDE that runs in the browser using Next.js and WebContainers.',
   },
   {
     q: 'What is Satwik Kanhere’s education?',

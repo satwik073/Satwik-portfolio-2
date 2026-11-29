@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import Haze from '@/components/Haze'
 import { PROFILE } from '@/content/profile'
-import { WORK, getCaseStudy } from '@/content/work'
+import { WORK, getCaseStudy, relatedCaseStudies } from '@/content/work'
+import ProjectCover from '@/components/ProjectCover'
 import { breadcrumbSchema, caseStudySchema, graph, pageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -171,7 +172,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </article>
 
-        <nav aria-label='Next case study' className='mt-32 border-t border-line pt-8'>
+        <section aria-labelledby='related' className='mt-32 border-t border-line pt-10'>
+          <h2 id='related' className='h-section'>
+            Related case studies
+          </h2>
+          <div className='mt-8 grid gap-5 md:grid-cols-3'>
+            {relatedCaseStudies(w.slug).map((r) => (
+              <ProjectCover key={r.slug} w={r} />
+            ))}
+          </div>
+        </section>
+
+        <nav aria-label='Next case study' className='mt-20 border-t border-line pt-8'>
           <p className='label'>Next case study</p>
           <Link href={`/work/${next.slug}`} className='group mt-4 block'>
             <span className='h-sub block transition-colors group-hover:text-accent'>

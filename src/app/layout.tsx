@@ -10,18 +10,19 @@ import SmoothScroll from '@/components/SmoothScroll'
 import { DEFAULT_THEME, THEME_BOOT_SCRIPT, isDarkTheme } from '@/content/themes'
 import CommandPalette from '@/components/CommandPalette'
 import ChromeGate from '@/components/ChromeGate'
-import { BIO, PROFILE, SITE_URL } from '@/content/profile'
+import { BIO, LINKS, PROFILE, SITE_URL } from '@/content/profile'
 import { GOOGLE_SITE_VERIFICATION, graph, personSchema, websiteSchema } from '@/lib/seo'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', weight: '400' })
+// Only used in the ⌘K palette — don't preload it on every page.
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', weight: '400', preload: false })
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f5f7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0f17' },
+    { media: '(prefers-color-scheme: light)', color: '#fffcf6' },
+    { media: '(prefers-color-scheme: dark)', color: '#fffcf6' },
   ],
 }
 
@@ -69,6 +70,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <link rel='alternate' type='text/plain' href='/llms.txt' title='llms.txt' />
+        {/* Identity: ties this site to the same person's profiles */}
+        <link rel='me' href={LINKS.linkedin} />
+        <link rel='me' href={LINKS.github} />
+        <link rel='me' href={LINKS.x} />
       </head>
       <body>
         <JsonLd data={graph(personSchema, websiteSchema)} />

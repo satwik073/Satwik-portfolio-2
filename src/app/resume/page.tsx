@@ -2,14 +2,14 @@ import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import Haze from '@/components/Haze'
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS } from '@/content/profile'
-import { WORK } from '@/content/work'
+import { WIZCOMMERCE_POINT_CASES, WORK } from '@/content/work'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
 const TITLE = 'Satwik Kanhere Résumé — Software Engineer (Next.js, React)'
 const DESCRIPTION =
   'Résumé of Satwik Kanhere, software engineer in Bengaluru: SDE 1 at WizCommerce, Next.js, React, TypeScript and FastAPI, B.Tech CSE from Chitkara University.'
 
-export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/resume' })
+export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/resume', image: '/resume/opengraph-image' })
 export const dynamic = 'force-static'
 
 /** An HTML résumé ranks for "Satwik Kanhere resume" in a way a PDF alone can't, and prints cleanly. */
@@ -91,9 +91,22 @@ export default function ResumePage() {
               </div>
               {e.note && <p className='mt-1 text-[14px] text-ink-2'>{e.note}</p>}
               <ul className='mt-4 list-disc space-y-2 pl-5 text-[16px] leading-[1.6] marker:text-accent'>
-                {e.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
+                {e.points.map((p, i) => {
+                  const slug = e.company === 'WizCommerce' ? WIZCOMMERCE_POINT_CASES[i] : undefined
+                  return (
+                    <li key={p}>
+                      {p}
+                      {slug && (
+                        <>
+                          {' '}
+                          <Link href={`/work/${slug}`} className='no-print link text-[14px] text-ink-2'>
+                            Case study →
+                          </Link>
+                        </>
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
             </article>
           ))}

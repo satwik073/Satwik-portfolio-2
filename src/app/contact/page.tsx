@@ -4,11 +4,11 @@ import ContactForm from '@/components/ContactForm'
 import { PROFILE, SOCIALS } from '@/content/profile'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
-const TITLE = 'Contact Satwik Kanhere — Hire a Software Engineer in Bengaluru'
+const TITLE = 'Contact Satwik Kanhere — Software Engineer, Bengaluru'
 const DESCRIPTION =
   'Contact Satwik Kanhere, software engineer in Bengaluru, for full-time, contract or collaboration work in Next.js, React, TypeScript and FastAPI.'
 
-export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/contact' })
+export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/contact', image: '/contact/opengraph-image' })
 export const dynamic = 'force-static'
 
 export default function ContactPage() {

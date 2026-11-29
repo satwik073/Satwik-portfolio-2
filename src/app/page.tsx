@@ -7,7 +7,7 @@ import SideNav from '@/components/SideNav'
 import ProjectCover from '@/components/ProjectCover'
 import ThemePicker from '@/components/ThemePicker'
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
-import { WORK } from '@/content/work'
+import { WIZCOMMERCE_POINT_CASES, WORK } from '@/content/work'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
 
 const TITLE = 'Satwik Kanhere — Software Engineer in Bengaluru | Next.js & React'
@@ -51,9 +51,9 @@ export default function Home() {
         )}
       />
 
-      <div className='mx-auto max-w-[1320px] lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
+      <div className='w-full lg:grid lg:grid-cols-[minmax(380px,34%)_minmax(0,1fr)] 2xl:grid-cols-[minmax(420px,30%)_minmax(0,1fr)]'>
         {/* ─────────── Left: profile panel ─────────── */}
-        <header className='relative isolate overflow-hidden px-5 pb-14 pt-8 sm:px-8 lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-between lg:py-12 lg:pl-10 lg:pr-12'>
+        <header className='relative isolate overflow-hidden px-5 pb-14 pt-8 sm:px-8 lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-between lg:py-12 lg:pl-12 lg:pr-12 2xl:pl-16'>
           <Haze from='bottom' className='inset-x-0 bottom-0 h-[55%]' />
           <div className='flex items-center justify-between'>
             <div className='flex items-center gap-3'>
@@ -117,7 +117,7 @@ export default function Home() {
         </header>
 
         {/* ─────────── Right: content ─────────── */}
-        <main id='main' className='px-5 sm:px-8 lg:border-l lg:border-line lg:px-12 lg:pt-12'>
+        <main id='main' className='px-5 sm:px-8 lg:border-l lg:border-line lg:px-12 lg:pt-12 2xl:px-16'>
           {/* Key numbers */}
           <dl className='fade-in grid grid-cols-2 overflow-hidden rounded-[6px] border border-line sm:grid-cols-4'>
             {STATS.map((s, i) => (
@@ -152,12 +152,26 @@ export default function Home() {
                     </p>
                     {e.note && <p className='mt-1 text-[13px] text-ink-2'>{e.note}</p>}
                     <ul className='mt-6 space-y-3'>
-                      {e.points.map((p) => (
-                        <li key={p} className='flex gap-3 text-[15px] leading-[1.65] text-ink-2'>
-                          <span className='mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-ink-2' aria-hidden />
-                          {p}
-                        </li>
-                      ))}
+                      {e.points.map((p, i) => {
+                        const slug = e.company === 'WizCommerce' ? WIZCOMMERCE_POINT_CASES[i] : undefined
+                        const cs = slug ? WORK.find((w) => w.slug === slug) : undefined
+                        return (
+                          <li key={p} className='flex gap-3 text-[15px] leading-[1.65] text-ink-2'>
+                            <span className='mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-ink-2' aria-hidden />
+                            <span>
+                              {p}
+                              {cs && (
+                                <>
+                                  {' '}
+                                  <Link href={`/work/${cs.slug}`} className='link text-ink'>
+                                    {cs.title} case study →
+                                  </Link>
+                                </>
+                              )}
+                            </span>
+                          </li>
+                        )
+                      })}
                     </ul>
                     <ul className='mt-6 flex flex-wrap gap-1.5' aria-label='Stack'>
                       {e.stack.map((s) => (

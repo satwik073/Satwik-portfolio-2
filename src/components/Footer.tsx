@@ -90,7 +90,8 @@ export default function Footer() {
         <div className='lg:col-span-4'>
           <p className='font-serif text-[26px] leading-none'>{PROFILE.name}</p>
           <p className='mt-4 max-w-[34ch] text-[14px] leading-[22px] text-ink-2'>
-            Software engineer building fast, data-heavy web products with {PROFILE.headline}.
+            Satwik Kanhere (also spelled Satvik) — software engineer building fast, data-heavy web products with{' '}
+            {PROFILE.headline}.
           </p>
 
           <p className='mt-10 text-[18px]'>Talk with Satwik</p>

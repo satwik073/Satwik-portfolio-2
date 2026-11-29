@@ -35,7 +35,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'ag-grid-ssrm-500k-records',
     title: 'Ag-Grid SSRM for 500K+ records',
-    seoTitle: 'Ag-Grid Server-Side Row Model for 500K+ Records',
+    seoTitle: 'Ag-Grid SSRM for 500K+ Records',
     description:
       'How Satwik Kanhere designed Ag-Grid Server-Side Row Model workflows that keep 500K+ record grids responsive across three enterprise products at WizCommerce.',
     kind: 'Work',
@@ -70,7 +70,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'pim-admin-100k-skus',
     title: 'PIM admin for 100K+ SKU catalogs',
-    seoTitle: 'Building a PIM Admin for 100K+ SKU Catalogs in React',
+    seoTitle: 'PIM Admin for 100K+ SKU Catalogs (React)',
     description:
       'Satwik Kanhere built WizCommerce’s PIM admin from scratch in React — products, media, variants and attributes for catalogs of 100K+ SKUs.',
     kind: 'Work',
@@ -101,7 +101,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'php-wordpress-to-nextjs-migration',
     title: 'PHP/WordPress → Next.js migration',
-    seoTitle: 'Migrating a Legacy PHP/WordPress Platform to Next.js',
+    seoTitle: 'PHP/WordPress to Next.js Migration',
     description:
       'Satwik Kanhere migrated core functionality of a legacy PHP/WordPress platform to Next.js at WizCommerce, rebuilding templates as reusable React components.',
     kind: 'Work',
@@ -131,7 +131,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'crm-kanban-board',
     title: 'CRM Kanban board, 0 → 1',
-    seoTitle: 'Building a Real-Time CRM Kanban Board in React',
+    seoTitle: 'Real-Time CRM Kanban Board in React',
     description:
       'Satwik Kanhere built WizCommerce’s CRM Kanban board from 0-to-1 with React, TypeScript and REST APIs — drag-and-drop pipelines with real-time updates.',
     kind: 'Work',
@@ -157,7 +157,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'multi-cart-nextjs-fastapi',
     title: 'Multi-cart on Next.js + FastAPI',
-    seoTitle: 'Multi-Cart Commerce with Next.js and FastAPI',
+    seoTitle: 'Multi-Cart with Next.js and FastAPI',
     description:
       'Satwik Kanhere built multi-cart on Next.js, TypeScript and FastAPI — several carts of 1,000+ products each, kept fast with optimistic updates.',
     kind: 'Work',
@@ -184,7 +184,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'page-load-65-percent-faster',
     title: '65% faster page loads for 80+ clients',
-    seoTitle: 'Cutting Page-Load Time 65% with CDN Caching on GCP',
+    seoTitle: '65% Faster Page Loads with CDN Caching',
     description:
       'How Satwik Kanhere reduced page-load time by 65% across 80+ enterprise clients with CDN caching, content hashing and cache-busting on GCP.',
     kind: 'Work',
@@ -210,7 +210,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'ai-web-studio',
     title: 'AI Web Studio',
-    seoTitle: 'AI Web Studio — AI Video & Image Generation Platform',
+    seoTitle: 'AI Web Studio — AI Content Platform',
     description:
       'Satwik Kanhere develops features for WizCommerce’s AI Web Studio, a platform for generating videos, images and other AI-driven content.',
     kind: 'Work',
@@ -235,7 +235,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'arobix-design-studio',
     title: 'Arobix Design Studio',
-    seoTitle: 'Arobix — AI Multi-Tenant Platform for Agencies (Next.js)',
+    seoTitle: 'Arobix — Multi-Tenant SaaS for Agencies',
     description:
       'Arobix Design Studio by Satwik Kanhere: an AI-powered multi-tenant platform for agencies built with Next.js, Prisma, MySQL, Cloudflare and Sentry.',
     kind: 'Side project',
@@ -262,7 +262,7 @@ export const WORK: readonly CaseStudy[] = [
   {
     slug: 'flux-ai-code-ide',
     title: 'Flux — AI code IDE in the browser',
-    seoTitle: 'Flux — AI-Powered Browser Code IDE (Next.js, WebContainers)',
+    seoTitle: 'Flux — AI Code IDE in the Browser',
     description:
       'Flux by Satwik Kanhere: an AI-powered code IDE that runs in the browser, built with Next.js and WebContainers, with AI code generation and autocomplete.',
     kind: 'Side project',
@@ -289,3 +289,27 @@ export const WORK: readonly CaseStudy[] = [
 ]
 
 export const getCaseStudy = (slug: string) => WORK.find((w) => w.slug === slug)
+
+/** Up to `n` related case studies: shared stack first, then same organisation. */
+export function relatedCaseStudies(slug: string, n = 3) {
+  const self = getCaseStudy(slug)
+  if (!self) return []
+  return WORK.filter((w) => w.slug !== slug)
+    .map((w) => ({
+      w,
+      score: w.stack.filter((s) => self.stack.includes(s)).length * 2 + (w.org === self.org ? 1 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, n)
+    .map((x) => x.w)
+}
+
+/** Case study behind each WizCommerce résumé bullet (same order as EXPERIENCE[0].points). */
+export const WIZCOMMERCE_POINT_CASES = [
+  'php-wordpress-to-nextjs-migration',
+  'pim-admin-100k-skus',
+  'crm-kanban-board',
+  'ag-grid-ssrm-500k-records',
+  'multi-cart-nextjs-fastapi',
+  'page-load-65-percent-faster',
+] as const

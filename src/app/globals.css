@@ -142,7 +142,7 @@
    display (page titles) · h-section · h-sub · body 15–17px · label 12px */
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 2xl:px-16;
   }
   .display {
     font-family: var(--font-serif);
@@ -261,11 +261,21 @@
     transform: none;
   }
 }
+/* Above-the-fold motion never hides content: text is painted at full opacity
+   from the first frame (good for LCP and crawlers) and only settles into place. */
+@keyframes settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
 .fade-in {
-  animation: fade-up 0.9s var(--ease-out-expo) 0.1s both;
+  animation: settle 0.9s var(--ease-out-expo) both;
 }
 .page-in {
-  animation: fade-up 0.6s var(--ease-out-expo) both;
+  animation: settle 0.6s var(--ease-out-expo) both;
 }
 @supports (animation-timeline: view()) {
   .reveal {

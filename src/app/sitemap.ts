@@ -1,12 +1,13 @@
 import type { MetadataRoute } from 'next'
-import { PROFILE, absoluteUrl } from '@/content/profile'
+import { CONTENT_DATES, PROFILE, absoluteUrl } from '@/content/profile'
 import { WORK } from '@/content/work'
 
 export const dynamic = 'force-static'
 
 /** Every indexable URL, generated from the same content the pages render. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
+  // Real content date, not build time — a lastmod that changes on every deploy is ignored by Google.
+  const now = new Date(CONTENT_DATES.updated)
   const page = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' = 'monthly') => ({
     url: absoluteUrl(path),
     lastModified: now,
@@ -18,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { ...page('/', 1, 'weekly'), images: [absoluteUrl(PROFILE.photo)] },
     page('/about', 0.9),
     page('/work', 0.9, 'weekly'),
-    ...WORK.map((w) => page(`/work/${w.slug}`, 0.8)),
+    ...WORK.map((w) => ({ ...page(`/work/${w.slug}`, 0.8), images: [absoluteUrl(`/work/${w.slug}/opengraph-image`)] })),
     page('/resume', 0.8),
     page('/contact', 0.7),
     page(PROFILE.resumePdf, 0.5),

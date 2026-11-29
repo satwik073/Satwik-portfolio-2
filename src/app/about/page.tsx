@@ -9,7 +9,7 @@ const TITLE = 'About Satwik Kanhere — Software Engineer, Bengaluru'
 const DESCRIPTION =
   'About Satwik Kanhere (Satvik Kanhere): software engineer in Bengaluru, SDE 1 at WizCommerce, B.Tech CSE from Chitkara University (9.41 CGPA), Springer author.'
 
-export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/about', type: 'profile' })
+export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/about', type: 'profile', image: '/about/opengraph-image' })
 export const dynamic = 'force-static'
 
 export default function AboutPage() {

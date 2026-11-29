@@ -4,16 +4,16 @@
  * Change DEFAULT_THEME to change what first-time visitors see.
  */
 export const THEMES = [
+  { id: 'meadow', label: 'Meadow', dark: false, swatch: ['#fffcf6', '#082e44'] },
   { id: 'slate', label: 'Slate', dark: false, swatch: ['#f4f5f7', '#2f54eb'] },
   { id: 'terracotta', label: 'Terracotta', dark: false, swatch: ['#faf6f1', '#b4532a'] },
-  { id: 'meadow', label: 'Meadow', dark: false, swatch: ['#fffcf6', '#082e44'] },
   { id: 'midnight', label: 'Midnight', dark: true, swatch: ['#0b0f17', '#e3b65b'] },
   { id: 'forest', label: 'Forest', dark: true, swatch: ['#0e1512', '#b9e28c'] },
 ] as const
 
 export type ThemeId = (typeof THEMES)[number]['id']
 
-export const DEFAULT_THEME: ThemeId = 'slate'
+export const DEFAULT_THEME: ThemeId = 'meadow'
 export const THEME_STORAGE_KEY = 'theme-id'
 
 export const isDarkTheme = (id: string) => THEMES.find((t) => t.id === id)?.dark ?? false

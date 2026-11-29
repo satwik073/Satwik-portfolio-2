@@ -9,7 +9,7 @@ const TITLE = 'Work & Case Studies'
 const DESCRIPTION =
   'Case studies by Satwik Kanhere, software engineer in Bengaluru: Ag-Grid SSRM for 500K+ records, a PIM for 100K+ SKUs, a PHP-to-Next.js migration and more.'
 
-export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/work' })
+export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/work', image: '/work/opengraph-image' })
 export const dynamic = 'force-static'
 
 export default function WorkPage() {
@@ -45,7 +45,7 @@ export default function WorkPage() {
           title='Work'
           lede='Production systems I’ve built at WizCommerce, plus products of my own. Each case study covers the problem, what I built, and the result.'
         />
-        <div className='wrap grid gap-5 md:grid-cols-2'>
+        <div className='wrap grid gap-5 md:grid-cols-2 xl:grid-cols-3'>
           {WORK.map((w) => (
             <ProjectCover key={w.slug} w={w} headingLevel='h2' />
           ))}

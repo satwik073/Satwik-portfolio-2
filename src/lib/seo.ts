@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import {
   BIO,
+  CONTENT_DATES,
   EDUCATION,
   EXPERIENCE,
   FAQ,
@@ -62,7 +63,21 @@ export function pageMetadata({
   }
 }
 
-const allSkills = SKILLS.flatMap((g) => g.items)
+const allSkills: string[] = SKILLS.flatMap((g) => [...g.items])
+
+const KNOWN_ENTITIES: [string, string][] = [
+  ['Next.js', 'https://en.wikipedia.org/wiki/Next.js'],
+  ['React', 'https://en.wikipedia.org/wiki/React_(software)'],
+  ['TypeScript', 'https://en.wikipedia.org/wiki/TypeScript'],
+  ['JavaScript (ES6+)', 'https://en.wikipedia.org/wiki/JavaScript'],
+  ['Node.js', 'https://en.wikipedia.org/wiki/Node.js'],
+  ['FastAPI', 'https://en.wikipedia.org/wiki/FastAPI'],
+  ['PostgreSQL', 'https://en.wikipedia.org/wiki/PostgreSQL'],
+  ['MongoDB', 'https://en.wikipedia.org/wiki/MongoDB'],
+  ['Docker', 'https://en.wikipedia.org/wiki/Docker_(software)'],
+  ['GCP', 'https://en.wikipedia.org/wiki/Google_Cloud_Platform'],
+  ['Tailwind CSS', 'https://en.wikipedia.org/wiki/Tailwind_CSS'],
+]
 
 export const personSchema = {
   '@type': 'Person',
@@ -72,7 +87,14 @@ export const personSchema = {
   familyName: PROFILE.familyName,
   alternateName: PROFILE.alternateNames,
   url: SITE_URL,
-  image: absoluteUrl(PROFILE.photo),
+  image: {
+    '@type': 'ImageObject',
+    url: absoluteUrl(PROFILE.photo),
+    width: 256,
+    height: 256,
+    caption: `${PROFILE.name}, ${PROFILE.role} in ${PROFILE.location.city}`,
+  },
+  mainEntityOfPage: { '@id': `${absoluteUrl('/')}#webpage` },
   email: `mailto:${PROFILE.email}`,
   telephone: PROFILE.phone.replace(/\s/g, ''),
   jobTitle: PROFILE.jobTitle,
@@ -119,7 +141,11 @@ export const personSchema = {
     credentialCategory: 'degree',
     recognizedBy: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
   },
-  knowsAbout: allSkills,
+  // Core skills linked to well-known entities so search engines can disambiguate them.
+  knowsAbout: [
+    ...KNOWN_ENTITIES.map(([name, sameAs]) => ({ '@type': 'Thing', name, sameAs })),
+    ...allSkills.filter((s) => !KNOWN_ENTITIES.some(([n]) => n === s)),
+  ],
   knowsLanguage: ['English', 'Hindi'],
   nationality: { '@type': 'Country', name: 'India' },
   sameAs: [LINKS.linkedin, LINKS.github, LINKS.x],
@@ -130,7 +156,7 @@ export const websiteSchema = {
   '@id': WEBSITE_ID,
   url: SITE_URL,
   name: PROFILE.name,
-  alternateName: [`${PROFILE.name} Portfolio`, 'Satvik Kanhere'],
+  alternateName: [`${PROFILE.name} Portfolio`, 'Satvik Kanhere', 'Satwik', 'Satvik', 'satwik-kanhere.in'],
   description: BIO.short,
   inLanguage: 'en-IN',
   publisher: { '@id': PERSON_ID },
@@ -173,7 +199,11 @@ export function webPageSchema({
     inLanguage: 'en-IN',
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': PERSON_ID },
-    ...(type === 'ProfilePage' && { mainEntity: { '@id': PERSON_ID } }),
+    ...(type === 'ProfilePage' && {
+      mainEntity: { '@id': PERSON_ID },
+      dateCreated: CONTENT_DATES.created,
+    }),
+    dateModified: CONTENT_DATES.updated,
     breadcrumb: breadcrumbSchema(crumbs),
   }
 }
@@ -209,12 +239,14 @@ export function caseStudySchema(w: CaseStudy) {
   const url = absoluteUrl(`/work/${w.slug}`)
   return {
     '@type': 'Article',
+    datePublished: CONTENT_DATES.created,
+    dateModified: CONTENT_DATES.updated,
     '@id': `${url}#article`,
     headline: w.seoTitle,
     description: w.description,
     url,
     mainEntityOfPage: url,
-    image: `${url}/opengraph-image`,
+    image: { '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 },
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     keywords: w.stack.join(', '),
