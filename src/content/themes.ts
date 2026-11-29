@@ -4,7 +4,7 @@
  * Change DEFAULT_THEME to change what first-time visitors see.
  */
 export const THEMES = [
-  { id: 'meadow', label: 'Meadow', dark: false, swatch: ['#fffcf6', '#082e44'] },
+  { id: 'meadow', label: 'Meadow', dark: false, swatch: ['#ffffff', '#082e44'] },
   { id: 'slate', label: 'Slate', dark: false, swatch: ['#f4f5f7', '#2f54eb'] },
   { id: 'terracotta', label: 'Terracotta', dark: false, swatch: ['#faf6f1', '#b4532a'] },
   { id: 'midnight', label: 'Midnight', dark: true, swatch: ['#0b0f17', '#e3b65b'] },

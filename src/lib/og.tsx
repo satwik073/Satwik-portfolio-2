@@ -17,8 +17,8 @@ export function ogImage({ eyebrow, title, footer }: { eyebrow: string; title: st
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#f1efe9',
-          color: '#111110',
+          background: '#ffffff',
+          color: '#0b0b0b',
           padding: '64px 72px',
           fontFamily: 'sans-serif',
         }}>

@@ -8,11 +8,11 @@
    headings over light-weight body copy. Each theme also tints the
    page haze and the footer photo so the whole site stays in key.   */
 
-/* Meadow — cream, ink and deep navy (the flexprice-inspired original) */
+/* Meadow — clean white, ink and deep navy, with the meadow footer */
 :root,
 [data-theme='meadow'] {
-  --paper: #fffcf6;
-  --paper-2: #f7f2e8;
+  --paper: #ffffff;
+  --paper-2: #f5f6f7;
   --ink: #0b0b0b;
   --ink-2: #6b6b6b;
   --line: rgb(11 11 11 / 0.09);
