@@ -1,32 +1,89 @@
 {
-  "name": "Satwik Kanhere — Software Engineer",
+  "name": "Satwik Kanhere — Software Engineer, Bengaluru",
   "short_name": "Satwik K",
-  "description": "Portfolio of Satwik Kanhere — Software Engineer (SDE 1) at WizCommerce. Next.js, React.js, TypeScript, FastAPI. PIM, CRM and AI Web Studio.",
+  "description": "Portfolio of Satwik Kanhere, software engineer in Bengaluru. Next.js, React, TypeScript and FastAPI. SDE 1 at WizCommerce.",
   "start_url": "/",
   "id": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f2f4f1",
-  "theme_color": "#f2f4f1",
+  "background_color": "#f1efe9",
+  "theme_color": "#f1efe9",
   "orientation": "any",
   "icons": [
-    { "src": "/favicon.ico", "sizes": "64x64 32x32 24x24 16x16", "type": "image/x-icon" },
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
-  "screenshots": [
-    { "src": "/images/screenshot-desktop.jpg", "sizes": "1920x1080", "type": "image/jpeg", "form_factor": "wide", "label": "Satwik Kanhere portfolio — desktop" },
-    { "src": "/images/screenshot-mobile.jpg", "sizes": "750x1334", "type": "image/jpeg", "form_factor": "narrow", "label": "Satwik Kanhere portfolio — mobile" }
+  "categories": [
+    "portfolio",
+    "technology",
+    "business"
   ],
-  "categories": ["portfolio", "technology", "business"],
   "lang": "en-US",
   "dir": "ltr",
   "prefer_related_applications": false,
   "shortcuts": [
-    { "name": "Contact", "short_name": "Contact", "description": "Get in touch with Satwik", "url": "/contact", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Experience", "short_name": "Experience", "description": "Work experience", "url": "/#experience", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Résumé", "short_name": "Résumé", "description": "Download the résumé (PDF)", "url": "/satwik-kanhere-resume.pdf", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    {
+      "name": "Work",
+      "short_name": "Work",
+      "url": "/work",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Résumé",
+      "short_name": "Résumé",
+      "url": "/resume",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "url": "/contact",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
