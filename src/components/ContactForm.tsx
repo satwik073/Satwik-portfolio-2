@@ -36,9 +36,9 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div role='status' className='rounded-2xl bg-accent p-10 text-accent-ink'>
+      <div role='status' className='rounded-[6px] bg-accent p-10 text-accent-ink'>
         <p className='h-sub'>
-          Thanks — <span className='serif-i'>message received</span>.
+          Thanks — message received.
         </p>
         <p className='mt-4 opacity-70'>I usually reply within a day.</p>
       </div>
@@ -56,7 +56,7 @@ export default function ContactForm() {
               type='button'
               aria-pressed={reason === r}
               onClick={() => setReason(r)}
-              className={`rounded-full border px-4 py-2 text-[14px] transition-colors ${
+              className={`rounded-[4px] border px-4 py-2 text-[14px] transition-colors ${
                 reason === r ? 'border-ink bg-ink text-paper' : 'border-line hover:border-ink'
               }`}>
               {r}

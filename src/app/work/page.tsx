@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd'
-import WorkIndex from '@/components/WorkIndex'
+import PageHero from '@/components/PageHero'
+import ProjectCover from '@/components/ProjectCover'
 import { WORK } from '@/content/work'
 import { absoluteUrl } from '@/content/profile'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
@@ -38,22 +39,16 @@ export default function WorkPage() {
           }
         )}
       />
-      <main id='main' className='wrap pt-36'>
-        <p className='label fade-in'>Index — {WORK.length} case studies</p>
-        <h1 className='display mt-6 !text-[clamp(3.2rem,12vw,11rem)]'>
-          <span className='mask-line'>
-            <span>Selected</span>
-          </span>
-          <span className='mask-line'>
-            <span className='serif-i'>work.</span>
-          </span>
-        </h1>
-        <p className='lede fade-in mt-10 max-w-3xl text-ink-2'>
-          Production systems I’ve built at WizCommerce, plus products of my own. Each case study covers the problem, what I
-          built, and the result.
-        </p>
-        <div className='mt-20'>
-          <WorkIndex items={WORK} headingLevel='h2' />
+      <main id='main'>
+        <PageHero
+          eyebrow={`${WORK.length} case studies`}
+          title='Work'
+          lede='Production systems I’ve built at WizCommerce, plus products of my own. Each case study covers the problem, what I built, and the result.'
+        />
+        <div className='wrap grid gap-5 md:grid-cols-2'>
+          {WORK.map((w) => (
+            <ProjectCover key={w.slug} w={w} headingLevel='h2' />
+          ))}
         </div>
       </main>
     </>

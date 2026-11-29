@@ -1,55 +1,52 @@
 import Link from 'next/link'
 import { NAV, PROFILE } from '@/content/profile'
-import ThemeToggle from './ThemeToggle'
-import LocalTime from './LocalTime'
+import ThemePicker from './ThemePicker'
+
+const LINKS = NAV.filter((n) => n.href !== '/contact')
 
 export default function Header() {
   return (
-    <header className='fixed inset-x-0 top-0 z-50 px-3 pt-3'>
-      <div className='mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-4 rounded-xl border border-line bg-paper/70 pl-4 pr-1.5 backdrop-blur-xl'>
-        <Link href='/' className='flex items-center gap-2.5 font-mono text-[13px]' aria-label={`${PROFILE.name} — home`}>
-          <span className='grid h-6 w-6 place-items-center rounded-md bg-accent text-[11px] font-bold text-accent-ink'>SK</span>
-          <span className='font-sans text-[15px] font-medium tracking-tight'>{PROFILE.name}</span>
-          <span className='hidden text-ink-2 md:inline'>/ os</span>
+    <header className='fixed inset-x-0 top-0 z-50 bg-paper/85 backdrop-blur-xl'>
+      <div className='wrap grid h-[72px] grid-cols-[1fr_auto] items-center gap-6 sm:grid-cols-[1fr_auto_1fr]'>
+        <Link href='/' className='justify-self-start font-serif text-[22px] leading-none' aria-label={`${PROFILE.name} — home`}>
+          {PROFILE.name}
         </Link>
 
-        <p className='hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2 lg:flex'>
-          <span className='led scale-75' aria-hidden />
-          {PROFILE.location.city} · <LocalTime />
-        </p>
-
-        <nav aria-label='Primary' className='flex items-center gap-1'>
-          <ul className='hidden items-center sm:flex'>
-            {NAV.map((n) => (
+        <nav aria-label='Primary' className='hidden sm:block'>
+          <ul className='flex items-center gap-8 text-[15px] font-normal'>
+            {LINKS.map((n) => (
               <li key={n.href}>
-                <Link
-                  href={n.href}
-                  className='rounded-lg px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.1em] text-ink-2 transition-colors hover:bg-ink hover:text-paper'>
+                <Link href={n.href} className='text-ink/80 transition-colors duration-300 hover:text-ink'>
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
+        </nav>
+
+        <div className='flex items-center justify-self-end gap-2'>
+          <ThemePicker />
+          <Link href='/contact' className='btn btn-solid hidden h-10 px-5 text-[14px] sm:inline-flex'>
+            Contact me
+          </Link>
 
           {/* Mobile: native <details> menu — works with zero JavaScript */}
           <details className='group relative sm:hidden'>
-            <summary className='flex h-9 cursor-pointer list-none items-center rounded-lg border border-line px-3 font-mono text-[12px] uppercase [&::-webkit-details-marker]:hidden'>
+            <summary className='flex h-9 cursor-pointer list-none items-center rounded-[4px] border border-line px-4 text-[14px] [&::-webkit-details-marker]:hidden'>
               <span className='group-open:hidden'>Menu</span>
               <span className='hidden group-open:inline'>Close</span>
             </summary>
-            <ul className='absolute right-0 top-11 w-52 overflow-hidden rounded-xl border border-line bg-paper p-1 shadow-2xl'>
+            <ul className='absolute right-0 top-12 w-56 overflow-hidden rounded-[6px] border border-line bg-paper p-2 shadow-xl'>
               {NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className='block rounded-lg px-4 py-3 font-mono text-[14px] uppercase hover:bg-paper-2'>
+                  <Link href={n.href} className='block rounded-[4px] px-4 py-3 text-[16px] hover:bg-paper-2'>
                     {n.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </details>
-
-          <ThemeToggle />
-        </nav>
+        </div>
       </div>
     </header>
   )

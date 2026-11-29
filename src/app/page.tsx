@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
-import SectionHead from '@/components/SectionHead'
-import WorkIndex from '@/components/WorkIndex'
 import Faq from '@/components/Faq'
-import DotField from '@/components/DotField'
-import LocalTime from '@/components/LocalTime'
-import { BIO, EDUCATION, EXPERIENCE, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
+import Haze from '@/components/Haze'
+import SideNav from '@/components/SideNav'
+import ProjectCover from '@/components/ProjectCover'
+import ThemePicker from '@/components/ThemePicker'
+import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
 import { WORK } from '@/content/work'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
 
@@ -22,16 +22,18 @@ export const metadata = pageMetadata({
 
 export const dynamic = 'force-static'
 
-const BOOT = [
-  ['ok', 'mount  /profile/satwik-kanhere'],
-  ['ok', `locate ${PROFILE.location.city.toLowerCase()}.ka.in  · IST`],
-  ['ok', 'load   next.js react typescript fastapi'],
-  ['ok', `attach ${PROFILE.company.name.toLowerCase()}  · sde-1`],
-  ['ok', 'ready  — open to new roles'],
+const SECTIONS = [
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'faq', label: 'FAQ' },
 ] as const
 
-const marqueeItems = SKILLS.flatMap((g) => g.items).slice(0, 18)
-
+/**
+ * Split-screen home: a fixed profile panel on the left (who, what, how to reach)
+ * and the work scrolling on the right. The global footer closes the page.
+ */
 export default function Home() {
   return (
     <>
@@ -49,322 +51,182 @@ export default function Home() {
         )}
       />
 
-      <main id='main'>
-        {/* ─────────── Hero: the control room ─────────── */}
-        <section aria-labelledby='hero-title' className='relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-20'>
-          <DotField />
+      <div className='mx-auto max-w-[1320px] lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'>
+        {/* ─────────── Left: profile panel ─────────── */}
+        <header className='relative isolate overflow-hidden px-5 pb-14 pt-8 sm:px-8 lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:flex-col lg:justify-between lg:py-12 lg:pl-10 lg:pr-12'>
+          <Haze from='bottom' className='inset-x-0 bottom-0 h-[55%]' />
+          <div className='flex items-center justify-between'>
+            <div className='flex items-center gap-3'>
+              <div className='relative h-11 w-11 overflow-hidden rounded-full border border-line'>
+                <Image src={PROFILE.photo} alt='Portrait of Satwik Kanhere, software engineer in Bengaluru' fill sizes='44px' priority className='object-cover' />
+              </div>
+              <p className='flex items-center gap-2 text-[13px] text-ink-2'>
+                <span className='pulse-dot' aria-hidden /> {PROFILE.status}
+              </p>
+            </div>
+            <ThemePicker />
+          </div>
 
-          <div className='wrap relative flex flex-1 flex-col justify-between pb-24 pt-6'>
-            {/* top status strip */}
-            <div className='fade-in flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2'>
-              <span className='flex items-center gap-2'>
-                <span className='led' aria-hidden /> sys.status: <span className='text-ink'>online</span>
-              </span>
-              <span data-scramble>{`${PROFILE.role} // ${PROFILE.location.city}, ${PROFILE.location.country}`}</span>
-              <span className='hidden sm:inline'>
-                v{new Date().getFullYear()}.{EXPERIENCE.length} · build static
-              </span>
+          <div className='fade-in mt-14 lg:mt-0'>
+            <h1 className='font-serif text-[clamp(2.6rem,4.1vw,3.9rem)] leading-[1.02] tracking-[-0.045em]'>
+              Satwik Kanhere
+              <span className='sr-only'> — Software Engineer in Bengaluru, India</span>
+            </h1>
+            <p className='mt-4 text-[18px]'>
+              {PROFILE.role} at{' '}
+              <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link'>
+                {PROFILE.company.name}
+              </a>
+            </p>
+            <p className='mt-1 text-[15px] text-ink-2'>
+              {PROFILE.location.city}, India · {PROFILE.headline}
+            </p>
+            <p className='mt-6 max-w-[44ch] text-[15px] leading-[1.7] text-ink-2'>{BIO.intro}</p>
+
+            <div className='mt-8 flex flex-wrap gap-3'>
+              <Link href='/contact' className='btn btn-solid'>
+                Contact me
+              </Link>
+              <a href={PROFILE.resumePdf} className='btn' download>
+                Download résumé
+              </a>
             </div>
 
-            <div className='mt-auto grid items-end gap-10 lg:grid-cols-12'>
-              <div className='lg:col-span-8'>
-                <p className='fade-in font-mono text-[13px] text-accent'>
-                  <span className='text-ink-2'>~/</span>hello-world <span className='text-ink-2'>$</span> whoami
-                </p>
-                <h1
-                  id='hero-title'
-                  className='display hero-out mt-4 origin-bottom-left'
-                  aria-label='Satwik Kanhere — Software Engineer in Bengaluru, India'>
-                  <Letters word='Satwik' offset={0} />{' '}
-                  <Letters word='Kanhere' offset={6} accentDot />
-                </h1>
-                <p className='lede fade-in mt-8 max-w-2xl text-ink-2'>{BIO.intro}</p>
-                <div className='fade-in mt-8 flex flex-wrap gap-3'>
-                  <Link href='/work' className='btn btn-solid group' data-magnetic>
-                    View deployments <span className='arrow'>↗</span>
-                  </Link>
-                  <Link href='/contact' className='btn group' data-magnetic>
-                    $ hire satwik <span className='arrow'>↗</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* live status window */}
-              <aside aria-label='Live status' className='panel brackets fade-in lg:col-span-4'>
-                <div className='panel-bar'>
-                  <span>● satwik@os — status</span>
-                  <span>
-                    <LocalTime />
-                  </span>
-                </div>
-                <div className='flex items-center gap-4 border-b border-line p-4'>
-                  <Image
-                    src={PROFILE.photo}
-                    alt='Portrait of Satwik Kanhere, software engineer in Bengaluru'
-                    width={64}
-                    height={64}
-                    priority
-                    className='h-16 w-16 rounded-xl object-cover grayscale'
-                  />
-                  <div className='text-[13px] leading-relaxed'>
-                    <p className='font-medium'>{PROFILE.jobTitle}</p>
-                    <p className='text-ink-2'>
-                      @{' '}
-                      <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link text-ink'>
-                        {PROFILE.company.name}
-                      </a>{' '}
-                      · {PROFILE.location.city}
-                    </p>
-                  </div>
-                </div>
-                <ol className='space-y-1.5 p-4 font-mono text-[12px]' aria-label='Boot log'>
-                  {BOOT.map(([s, line], i) => (
-                    <li key={line} className='boot-line' style={{ '--i': i } as React.CSSProperties}>
-                      <span className='text-accent'>[{s}]</span> {line}
-                    </li>
-                  ))}
-                  <li className='caret pt-1 text-ink-2'>_</li>
-                </ol>
-              </aside>
+            <div className='mt-12 hidden lg:block'>
+              <SideNav items={SECTIONS} />
             </div>
           </div>
 
-          {/* stack ticker pinned to the bottom of the hero */}
-          <section aria-label='Core technologies' className='marquee-wrap absolute inset-x-0 bottom-0 overflow-hidden border-t border-line bg-paper/80 py-3 backdrop-blur'>
-            <ul className='marquee font-mono text-[12px] uppercase tracking-[0.16em] text-ink-2'>
-              {[...marqueeItems, ...marqueeItems].map((s, i) => (
-                <li key={i} aria-hidden={i >= marqueeItems.length} className='flex items-center whitespace-nowrap px-5'>
-                  <span className='mr-5 text-accent'>▲</span>
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </section>
+          <ul className='mt-12 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-2 lg:mt-0'>
+            <li>
+              <a href={LINKS.linkedin} target='_blank' rel='noopener me' className='link hover:text-ink'>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={LINKS.github} target='_blank' rel='noopener me' className='link hover:text-ink'>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${PROFILE.email}`} className='link hover:text-ink'>
+                {PROFILE.email}
+              </a>
+            </li>
+          </ul>
+        </header>
 
-        {/* ─────────── Metrics ─────────── */}
-        <section aria-label='Impact in numbers' className='wrap mt-24'>
-          <dl className='grid grid-cols-2 gap-3 lg:grid-cols-4'>
+        {/* ─────────── Right: content ─────────── */}
+        <main id='main' className='px-5 sm:px-8 lg:border-l lg:border-line lg:px-12 lg:pt-12'>
+          {/* Key numbers */}
+          <dl className='fade-in grid grid-cols-2 overflow-hidden rounded-[6px] border border-line sm:grid-cols-4'>
             {STATS.map((s, i) => (
-              <div key={s.label} className='panel reveal'>
-                <div className='panel-bar'>
-                  <span>metric.{String(i + 1).padStart(2, '0')}</span>
-                  <span className='led' aria-hidden />
-                </div>
-                <div className='p-5 sm:p-6'>
-                  <dd className='text-[clamp(2.6rem,5.6vw,5rem)] font-medium leading-none tracking-[-0.06em]'>{s.value}</dd>
-                  <dt className='mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-2'>{s.label}</dt>
-                </div>
+              <div
+                key={s.label}
+                className={`flex flex-col-reverse justify-end border-line p-5 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t sm:border-t-0' : ''} ${i === 2 ? 'sm:border-l' : ''}`}>
+                <dt className='mt-2 text-[13px] leading-snug text-ink-2'>{s.label}</dt>
+                <dd className='font-serif text-[2.4rem] leading-none'>{s.value}</dd>
               </div>
             ))}
           </dl>
-        </section>
 
-        {/* ─────────── Deployments (selected work) ─────────── */}
-        <section className='wrap mt-36' aria-labelledby='work'>
-          <SectionHead
-            index='01'
-            label='deployments'
-            id='work'
-            title={
-              <>
-                Enterprise software, <span className='serif-i'>shipped</span>.
-              </>
-            }
-          />
-          <div className='mt-14'>
-            <WorkIndex items={WORK} />
-          </div>
-          <Link href='/work' className='btn group mt-10' data-magnetic>
-            ls ./work --all <span className='arrow'>↗</span>
-          </Link>
-        </section>
-
-        {/* ─────────── Changelog (experience) ─────────── */}
-        <section className='wrap mt-36' aria-labelledby='experience'>
-          <SectionHead
-            index='02'
-            label='changelog'
-            id='experience'
-            title={
-              <>
-                Where I’ve <span className='serif-i'>worked</span>.
-              </>
-            }
-          />
-          <ol className='relative mt-14 space-y-6 border-l border-line pl-6 sm:pl-10'>
-            {EXPERIENCE.map((e, i) => (
-              <li key={e.company} className='panel reveal'>
-                <span
-                  aria-hidden
-                  className='absolute -left-[calc(1.5rem+5px)] top-6 h-2.5 w-2.5 rounded-full bg-accent sm:-left-[calc(2.5rem+5px)]'
-                />
-                <div className='panel-bar'>
-                  <span>
-                    v{EXPERIENCE.length - i}.0 · {e.dates}
-                  </span>
-                  <span>{e.location}</span>
-                </div>
-                <article className='p-6 sm:p-8'>
-                  <h3 className='h-sub'>
-                    {e.role} <span className='serif-i text-ink-2'>at</span> {e.company}
-                  </h3>
-                  {e.note && <p className='mt-2 font-mono text-[12px] text-ink-2'>{e.note}</p>}
-                  <p className='mt-5 max-w-3xl text-[17px] leading-[1.6] text-ink-2'>{e.summary}</p>
-                  <ul className='mt-6 grid gap-3 sm:grid-cols-2'>
-                    {e.points.map((p) => (
-                      <li key={p} className='flex gap-3 text-[15px] leading-[1.55]'>
-                        <span className='mt-0.5 font-mono text-[12px] text-accent' aria-hidden>
-                          +
-                        </span>
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className='mt-6 flex flex-wrap gap-2' aria-label='Stack'>
-                    {e.stack.map((s) => (
-                      <li key={s} className='chip'>
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* ─────────── Dependencies (skills) ─────────── */}
-        <section className='wrap mt-36' aria-labelledby='skills'>
-          <SectionHead
-            index='03'
-            label='dependencies'
-            id='skills'
-            title={
-              <>
-                The <span className='serif-i'>toolkit</span>.
-              </>
-            }
-          />
-          <div className='mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
-            {SKILLS.map((g) => (
-              <div key={g.group} className='panel reveal'>
-                <div className='panel-bar'>
-                  <h3>{g.group}</h3>
-                  <span>{g.items.length} pkgs</span>
-                </div>
-                <ul className='space-y-1 p-6'>
-                  {g.items.map((s) => (
-                    <li key={s} className='flex items-baseline justify-between gap-4 text-[clamp(1.1rem,1.7vw,1.4rem)] font-medium tracking-[-0.02em]'>
-                      {s}
-                      <span className='font-mono text-[11px] font-normal text-accent' aria-hidden>
-                        ✓
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ─────────── Education & research ─────────── */}
-        <section className='wrap mt-36' aria-labelledby='education'>
-          <SectionHead
-            index='04'
-            label='education & research'
-            id='education'
-            title={
-              <>
-                Foundations, <span className='serif-i'>published</span>.
-              </>
-            }
-          />
-          <div className='mt-14 grid gap-3 lg:grid-cols-2'>
-            <article className='panel reveal'>
-              <div className='panel-bar'>
-                <span>edu · {EDUCATION.dates}</span>
-                <span>{EDUCATION.location}</span>
-              </div>
-              <div className='p-8'>
-                <h3 className='h-sub'>{EDUCATION.degree}</h3>
-                <p className='mt-3 text-[16px] text-ink-2'>{EDUCATION.school}</p>
-                <p className='mt-10 text-[clamp(2.5rem,5vw,4rem)] font-medium leading-none tracking-[-0.05em]'>
-                  9.41<span className='font-mono text-[0.3em] tracking-normal text-ink-2'> / 10 CGPA</span>
-                </p>
-              </div>
-            </article>
-            <a
-              href={PUBLICATION.url}
-              target='_blank'
-              rel='noopener'
-              className='reveal group flex flex-col justify-between rounded-2xl bg-accent p-8 text-accent-ink'>
-              <p className='font-mono text-[11px] uppercase tracking-[0.14em]'>
-                {PUBLICATION.venue} · {PUBLICATION.year}
-              </p>
-              <h3 className='mt-6 text-[clamp(1.4rem,2.6vw,2.2rem)] font-medium leading-[1.08] tracking-[-0.03em]'>
-                “{PUBLICATION.title}”
-              </h3>
-              <p className='mt-10 font-mono text-[13px]'>
-                open springer.com <span className='arrow'>↗</span>
-              </p>
-            </a>
-          </div>
-        </section>
-
-        {/* ─────────── Hiring band ─────────── */}
-        <section aria-label='Open to new roles' className='cta-band mt-36 bg-accent text-accent-ink'>
-          <Link href='/contact' className='marquee-wrap group block overflow-hidden py-8 sm:py-12'>
-            <span className='marquee'>
-              {[0, 1].map((k) => (
-                <span key={k} aria-hidden={k === 1} className='flex shrink-0 items-center'>
-                  {['Open to new roles', 'Software Engineer', 'Bengaluru · Remote', 'Let’s build something'].map((t) => (
-                    <span key={t} className='flex items-center whitespace-nowrap px-8 text-[clamp(2.5rem,7vw,6.5rem)] font-medium tracking-[-0.05em]'>
-                      {t}
-                      <span className='ml-16 font-mono text-[0.5em]'>▲</span>
-                    </span>
-                  ))}
-                </span>
+          <Section id='work' title='Selected work' aside={<Link href='/work' className='link text-[14px] text-ink-2 hover:text-ink'>View all →</Link>}>
+            <div className='grid gap-5 xl:grid-cols-2'>
+              {WORK.map((w) => (
+                <ProjectCover key={w.slug} w={w} />
               ))}
-            </span>
-          </Link>
-        </section>
+            </div>
+          </Section>
 
-        {/* ─────────── FAQ (man page) ─────────── */}
-        <section className='wrap mt-36' aria-labelledby='faq'>
-          <SectionHead
-            index='05'
-            label='man satwik'
-            id='faq'
-            title={
-              <>
-                Quick <span className='serif-i'>answers</span>.
-              </>
-            }
-          />
-          <div className='mt-14'>
+          <Section id='experience' title='Experience'>
+            <ol className='space-y-5'>
+              {EXPERIENCE.map((e) => (
+                <li key={e.company} className='card reveal p-7 sm:p-8'>
+                  <article>
+                    <div className='flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1'>
+                      <h3 className='h-sub'>{e.company}</h3>
+                      <p className='text-[13px] text-ink-2'>{e.dates}</p>
+                    </div>
+                    <p className='mt-1 text-[15px]'>
+                      {e.role} <span className='text-ink-2'>· {e.location}</span>
+                    </p>
+                    {e.note && <p className='mt-1 text-[13px] text-ink-2'>{e.note}</p>}
+                    <ul className='mt-6 space-y-3'>
+                      {e.points.map((p) => (
+                        <li key={p} className='flex gap-3 text-[15px] leading-[1.65] text-ink-2'>
+                          <span className='mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-ink-2' aria-hidden />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className='mt-6 flex flex-wrap gap-1.5' aria-label='Stack'>
+                      {e.stack.map((s) => (
+                        <li key={s} className='chip'>
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
+          <Section id='skills' title='Skills'>
+            <dl className='divide-y divide-line border-y border-line'>
+              {SKILLS.map((g) => (
+                <div key={g.group} className='reveal grid gap-2 py-5 sm:grid-cols-[180px_1fr]'>
+                  <dt className='text-[15px] text-ink'>{g.group}</dt>
+                  <dd className='text-[15px] leading-[1.7] text-ink-2'>{g.items.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+
+          <Section id='education' title='Education & research'>
+            <div className='grid gap-5 xl:grid-cols-2'>
+              <article className='card reveal p-7 sm:p-8'>
+                <p className='text-[13px] text-ink-2'>{EDUCATION.dates}</p>
+                <h3 className='h-sub mt-4'>{EDUCATION.degree}</h3>
+                <p className='mt-2 text-[15px] text-ink-2'>
+                  {EDUCATION.school}, {EDUCATION.location}
+                </p>
+                <p className='mt-6 text-[15px]'>{EDUCATION.grade}</p>
+              </article>
+              <a href={PUBLICATION.url} target='_blank' rel='noopener' className='card reveal group block p-7 sm:p-8'>
+                <article>
+                  <p className='flex justify-between text-[13px] text-ink-2'>
+                    <span>
+                      Publication · {PUBLICATION.year}
+                    </span>
+                    <span className='arrow'>↗</span>
+                  </p>
+                  <h3 className='mt-4 font-serif text-[1.5rem] leading-[1.25]'>{PUBLICATION.title}</h3>
+                  <p className='mt-3 text-[15px] text-ink-2'>{PUBLICATION.venue}</p>
+                </article>
+              </a>
+            </div>
+          </Section>
+
+          <Section id='faq' title='Frequently asked'>
             <Faq />
-          </div>
-        </section>
-      </main>
+          </Section>
+        </main>
+      </div>
     </>
   )
 }
 
-/** Splits a word into letters that rise in sequence; screen readers get the h1 aria-label instead. */
-function Letters({ word, offset, accentDot }: { word: string; offset: number; accentDot?: boolean }) {
+function Section({ id, title, aside, children }: { id: string; title: string; aside?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <span className='char-line' aria-hidden>
-      {word.split('').map((c, i) => (
-        <span key={i} className='char' style={{ '--i': offset + i } as React.CSSProperties}>
-          {c}
-        </span>
-      ))}
-      {accentDot && (
-        <span className='char text-accent' style={{ '--i': offset + word.length } as React.CSSProperties}>
-          .
-        </span>
-      )}
-    </span>
+    <section id={id} aria-labelledby={`${id}-h`} className='scroll-mt-10 pt-24'>
+      <div className='reveal mb-8 flex items-baseline justify-between gap-4 border-b border-line pb-4'>
+        <h2 id={`${id}-h`} className='h-section'>
+          {title}
+        </h2>
+        {aside}
+      </div>
+      {children}
+    </section>
   )
 }

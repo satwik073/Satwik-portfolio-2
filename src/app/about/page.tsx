@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
+import PageHero from '@/components/PageHero'
 import { BIO, EDUCATION, EXPERIENCE, PROFILE, SOCIALS } from '@/content/profile'
 import { experienceSchema, graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
@@ -29,27 +30,20 @@ export default function AboutPage() {
           ...experienceSchema
         )}
       />
-      <main id='main' className='wrap pt-36'>
-        <p className='label fade-in'>About</p>
-        <h1 className='mt-6 text-[clamp(2.8rem,9vw,8.5rem)] font-medium leading-[0.9] tracking-[-0.055em]'>
-          <span className='mask-line'>
-            <span>I build software</span>
-          </span>
-          <span className='mask-line'>
-            <span>
-              that <span className='serif-i'>holds up</span>.
-            </span>
-          </span>
-        </h1>
-
-        <div className='mt-20 grid gap-12 lg:grid-cols-12'>
+      <main id='main'>
+        <PageHero
+          eyebrow='About'
+          title='About Satwik'
+          lede={`${PROFILE.role} in ${PROFILE.location.city}. ${PROFILE.jobTitle} at ${PROFILE.company.name}, building production web applications with ${PROFILE.headline}.`}
+        />
+        <div className='wrap grid gap-12 lg:grid-cols-12'>
           <div className='lg:col-span-4'>
             <Image
               src={PROFILE.photo}
               alt='Satwik Kanhere, software engineer based in Bengaluru, India'
               width={256}
               height={256}
-              className='aspect-square w-full max-w-[320px] rounded-3xl object-cover grayscale'
+              className='aspect-square w-full max-w-[320px] rounded-[6px] object-cover'
               priority
             />
             <dl className='mt-8 space-y-5 text-[15px]'>
@@ -93,28 +87,28 @@ export default function AboutPage() {
             </div>
 
             <h2 className='h-sub mt-20'>
-              Career <span className='serif-i'>so far</span>
+              Career so far
             </h2>
             <ol className='mt-8 border-b border-line'>
               {EXPERIENCE.map((e) => (
                 <li key={e.company} className='grid gap-2 border-t border-line py-6 sm:grid-cols-[1fr_auto]'>
                   <div>
-                    <p className='text-[18px] font-medium'>
+                    <p className='font-serif text-[21px]'>
                       {e.role} · {e.company}
                     </p>
                     <p className='text-[14px] text-ink-2'>{e.location}</p>
                   </div>
-                  <p className='font-mono text-[12px] text-ink-2'>{e.dates}</p>
+                  <p className='text-[13px] text-ink-2'>{e.dates}</p>
                 </li>
               ))}
               <li className='grid gap-2 border-t border-line py-6 sm:grid-cols-[1fr_auto]'>
                 <div>
-                  <p className='text-[18px] font-medium'>
+                  <p className='font-serif text-[21px]'>
                     {EDUCATION.degree} · {EDUCATION.short}
                   </p>
                   <p className='text-[14px] text-ink-2'>{EDUCATION.location}</p>
                 </div>
-                <p className='font-mono text-[12px] text-ink-2'>{EDUCATION.dates}</p>
+                <p className='text-[13px] text-ink-2'>{EDUCATION.dates}</p>
               </li>
             </ol>
 

@@ -6,13 +6,13 @@ export default function Faq() {
     <div className='border-b border-line'>
       {FAQ.map((f) => (
         <details key={f.q} className='reveal group border-t border-line'>
-          <summary className='flex cursor-pointer list-none items-baseline justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden'>
-            <h3 className='text-[clamp(1.2rem,2.4vw,1.9rem)] font-medium tracking-[-0.03em]'>{f.q}</h3>
-            <span aria-hidden className='font-mono text-[20px] text-accent transition-transform duration-500 group-open:rotate-45'>
+          <summary className='flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden'>
+            <h3 className='text-[17px] font-normal text-ink'>{f.q}</h3>
+            <span aria-hidden className='text-[20px] font-light text-ink-2 transition-transform duration-300 group-open:rotate-45'>
               +
             </span>
           </summary>
-          <p className='max-w-3xl pb-8 text-[17px] leading-[1.65] text-ink-2'>{f.a}</p>
+          <p className='max-w-3xl pb-6 text-[15px] leading-[1.7] text-ink-2'>{f.a}</p>
         </details>
       ))}
     </div>

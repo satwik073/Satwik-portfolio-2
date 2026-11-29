@@ -1,33 +1,27 @@
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
-import Interactions from '@/components/Interactions'
-import HireDock from '@/components/HireDock'
+import SmoothScroll from '@/components/SmoothScroll'
+import { DEFAULT_THEME, THEME_BOOT_SCRIPT, isDarkTheme } from '@/content/themes'
 import CommandPalette from '@/components/CommandPalette'
+import ChromeGate from '@/components/ChromeGate'
 import { BIO, PROFILE, SITE_URL } from '@/content/profile'
 import { GOOGLE_SITE_VERIFICATION, graph, personSchema, websiteSchema } from '@/lib/seo'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', weight: '400' })
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  display: 'swap',
-  weight: '400',
-  style: 'italic',
-})
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0b0c0b' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0c0b' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f5f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0f17' },
   ],
 }
 
@@ -64,18 +58,16 @@ export const metadata: Metadata = {
   },
 }
 
-/** Applies the saved theme before first paint — no flash of the wrong colours. */
-/** Dark "control room" is the default; a saved light preference is applied before first paint. */
-const THEME_BOOT = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang='en-IN'
       suppressHydrationWarning
-      className={`dark ${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+      data-theme={DEFAULT_THEME}
+      className={`${geist.variable} ${geistMono.variable}${isDarkTheme(DEFAULT_THEME) ? ' dark' : ''}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <link rel='alternate' type='text/plain' href='/llms.txt' title='llms.txt' />
       </head>
       <body>
@@ -85,13 +77,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           className='sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper'>
           Skip to content
         </a>
-        <Header />
+        <ChromeGate>
+          <Header />
+        </ChromeGate>
         {children}
         <Footer />
-        <HireDock />
         <CommandPalette />
-        <Interactions />
-        <div aria-hidden className='grain' />
+        <SmoothScroll />
         <SpeedInsights />
         <Analytics />
       </body>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
+import Haze from '@/components/Haze'
 import { PROFILE } from '@/content/profile'
 import { WORK, getCaseStudy } from '@/content/work'
 import { breadcrumbSchema, caseStudySchema, graph, pageMetadata } from '@/lib/seo'
@@ -36,6 +37,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           ])
         )}
       />
+      <div className='relative isolate overflow-hidden'>
+        <div className='no-print'>
+          <Haze from='top' className='inset-x-0 top-0 h-[640px]' />
+        </div>
       <main id='main' className='wrap pt-32'>
         <nav aria-label='Breadcrumb' className='label fade-in'>
           <ol className='flex flex-wrap gap-2'>
@@ -62,18 +67,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className='label fade-in'>
               {String(i + 1).padStart(2, '0')} — {w.kind} · {w.org}
             </p>
-            <h1 className='mt-6 text-[clamp(2.6rem,8.5vw,8rem)] font-medium leading-[0.9] tracking-[-0.055em]'>
-              <span className='mask-line'>
-                <span>{w.title}</span>
-              </span>
-            </h1>
-            <p className='lede fade-in mt-10 max-w-3xl text-ink-2'>{w.description}</p>
+            <h1 className='display fade-in mt-4 max-w-4xl'>{w.title}</h1>
+            <p className='lede fade-in mt-6 max-w-2xl text-ink-2'>{w.description}</p>
           </header>
 
-          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4'>
+          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line lg:grid-cols-4'>
             <div className='bg-paper p-6'>
               <dt className='label'>Result</dt>
-              <dd className='mt-4 text-[clamp(1.8rem,3.4vw,3rem)] font-medium leading-none tracking-[-0.05em] text-accent'>
+              <dd className='mt-4 font-serif text-[clamp(2rem,3vw,2.75rem)] leading-none'>
                 {w.metric.value}
               </dd>
               <dd className='mt-2 text-[13px] text-ink-2'>{w.metric.label}</dd>
@@ -100,7 +101,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           <div className='mt-24 grid gap-16 lg:grid-cols-12'>
             <aside className='label lg:col-span-3'>
-              <p>Written by</p>
+              <p>Author</p>
               <p className='mt-2 normal-case tracking-normal text-ink'>
                 <Link href='/about' className='link text-[15px]'>
                   {PROFILE.name}
@@ -114,7 +115,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <div className='lg:col-span-8'>
               <section className='reveal' aria-labelledby='context'>
                 <h2 id='context' className='h-sub'>
-                  The <span className='serif-i'>problem</span>
+                  The problem
                 </h2>
                 <div className='prose-body mt-6'>
                   <p>{w.context}</p>
@@ -123,7 +124,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
               <section className='reveal mt-16' aria-labelledby='built'>
                 <h2 id='built' className='h-sub'>
-                  What I <span className='serif-i'>built</span>
+                  What I built
                 </h2>
                 <ul className='mt-6 space-y-4'>
                   {w.built.map((b) => (
@@ -137,12 +138,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
               <section className='reveal mt-16' aria-labelledby='approach'>
                 <h2 id='approach' className='h-sub'>
-                  How it <span className='serif-i'>works</span>
+                  How it works
                 </h2>
                 <div className='mt-6 space-y-10'>
                   {w.approach.map((a) => (
                     <div key={a.heading}>
-                      <h3 className='text-[20px] font-medium tracking-[-0.02em]'>{a.heading}</h3>
+                      <h3 className='font-serif text-[22px]'>{a.heading}</h3>
                       <div className='prose-body mt-3'>
                         <p>{a.body}</p>
                       </div>
@@ -151,17 +152,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </div>
               </section>
 
-              <section className='reveal mt-16 rounded-2xl bg-accent p-8 text-accent-ink sm:p-10' aria-labelledby='outcome'>
-                <h2 id='outcome' className='font-mono text-[11px] uppercase tracking-[0.14em] opacity-70'>
+              <section className='card reveal mt-16 p-8 sm:p-10' aria-labelledby='outcome'>
+                <h2 id='outcome' className='label'>
                   Outcome
                 </h2>
-                <p className='mt-4 text-[clamp(1.4rem,2.8vw,2.3rem)] font-medium leading-[1.1] tracking-[-0.03em]'>{w.outcome}</p>
+                <p className='mt-4 font-serif text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.25]'>{w.outcome}</p>
                 {w.link && (
                   <a
                     href={w.link.href}
                     target='_blank'
                     rel='noopener'
-                    className='group mt-8 inline-flex items-center gap-2 font-mono text-[14px] underline underline-offset-4'>
+                    className='btn group mt-8'>
                     {w.link.label} <span className='arrow'>↗</span>
                   </a>
                 )}
@@ -173,12 +174,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <nav aria-label='Next case study' className='mt-32 border-t border-line pt-8'>
           <p className='label'>Next case study</p>
           <Link href={`/work/${next.slug}`} className='group mt-4 block'>
-            <span className='h-section block transition-colors group-hover:text-accent'>
+            <span className='h-sub block transition-colors group-hover:text-accent'>
               {next.title} <span className='arrow'>↗</span>
             </span>
           </Link>
         </nav>
       </main>
+      </div>
     </>
   )
 }

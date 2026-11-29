@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
+import Haze from '@/components/Haze'
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS } from '@/content/profile'
 import { WORK } from '@/content/work'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
@@ -31,6 +32,10 @@ export default function ResumePage() {
           })
         )}
       />
+      <div className='relative isolate overflow-hidden'>
+        <div className='no-print'>
+          <Haze from='top' className='inset-x-0 top-0 h-[560px]' />
+        </div>
       <main id='main' className='wrap max-w-[1000px] pt-36 print:pt-0'>
         <div className='no-print flex flex-wrap items-center justify-between gap-4'>
           <p className='label'>Résumé</p>
@@ -40,7 +45,7 @@ export default function ResumePage() {
         </div>
 
         <header className='mt-10 border-b border-line pb-10'>
-          <h1 className='text-[clamp(2.8rem,8vw,6rem)] font-medium leading-[0.92] tracking-[-0.055em]'>{PROFILE.name}</h1>
+          <h1 className='text-[clamp(2.8rem,8vw,6rem)] font-serif leading-[0.95] tracking-[-0.03em]'>{PROFILE.name}</h1>
           <p className='mt-4 text-[20px]'>
             {PROFILE.role} · <span className='text-ink-2'>{PROFILE.headline}</span>
           </p>
@@ -77,10 +82,10 @@ export default function ResumePage() {
           {EXPERIENCE.map((e) => (
             <article key={e.company} className='mt-8'>
               <div className='flex flex-wrap items-baseline justify-between gap-2'>
-                <h3 className='text-[20px] font-medium tracking-[-0.02em]'>
+                <h3 className='font-serif text-[22px] leading-snug'>
                   {e.role} — {e.legal === e.company ? e.company : `${e.legal} (${e.company})`}
                 </h3>
-                <p className='font-mono text-[12px] text-ink-2'>
+                <p className='text-[13px] text-ink-2'>
                   {e.dates} · {e.location}
                 </p>
               </div>
@@ -100,12 +105,12 @@ export default function ResumePage() {
           </h2>
           {sideProjects.map((p) => (
             <article key={p.slug} className='mt-8'>
-              <h3 className='text-[20px] font-medium tracking-[-0.02em]'>
+              <h3 className='font-serif text-[22px] leading-snug'>
                 <Link href={`/work/${p.slug}`} className='link'>
                   {p.title}
                 </Link>
               </h3>
-              <p className='mt-1 font-mono text-[12px] text-ink-2'>{p.stack.join(' · ')}</p>
+              <p className='mt-1 text-[13px] text-ink-2'>{p.stack.join(' · ')}</p>
               <ul className='mt-3 list-disc space-y-2 pl-5 text-[16px] leading-[1.6] marker:text-accent'>
                 {p.built.map((b) => (
                   <li key={b}>{b}</li>
@@ -122,7 +127,7 @@ export default function ResumePage() {
           <dl className='mt-6 space-y-3 text-[16px]'>
             {SKILLS.map((g) => (
               <div key={g.group} className='grid gap-1 sm:grid-cols-[200px_1fr]'>
-                <dt className='font-medium'>{g.group}</dt>
+                <dt className='text-ink'>{g.group}</dt>
                 <dd className='text-ink-2'>{g.items.join(', ')}</dd>
               </div>
             ))}
@@ -134,10 +139,10 @@ export default function ResumePage() {
             Education & publication
           </h2>
           <div className='mt-6 flex flex-wrap items-baseline justify-between gap-2'>
-            <h3 className='text-[20px] font-medium tracking-[-0.02em]'>
+            <h3 className='font-serif text-[22px] leading-snug'>
               {EDUCATION.degree} — {EDUCATION.school}
             </h3>
-            <p className='font-mono text-[12px] text-ink-2'>
+            <p className='text-[13px] text-ink-2'>
               {EDUCATION.dates} · {EDUCATION.grade}
             </p>
           </div>
@@ -151,6 +156,7 @@ export default function ResumePage() {
           </p>
         </section>
       </main>
+      </div>
     </>
   )
 }

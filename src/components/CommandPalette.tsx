@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { LINKS, NAV, PROFILE } from '@/content/profile'
 import { WORK } from '@/content/work'
+import { THEMES, applyTheme } from '@/content/themes'
 
 type Action = { group: string; label: string; hint?: string; run: () => void }
 
@@ -35,16 +36,7 @@ export default function CommandPalette() {
       { group: 'Pages', label: 'Home', run: go('/') },
       ...WORK.map((w) => ({ group: 'Case studies', label: w.title, hint: w.metric.value, run: go(`/work/${w.slug}`) })),
       { group: 'Elsewhere', label: 'GitHub', hint: 'satwik073', run: ext(LINKS.github) },
-      {
-        group: 'Site',
-        label: 'Toggle dark mode',
-        run: () => {
-          const dark = document.documentElement.classList.toggle('dark')
-          try {
-            localStorage.setItem('theme', dark ? 'dark' : 'light')
-          } catch {}
-        },
-      },
+      ...THEMES.map((t) => ({ group: 'Theme', label: `Theme: ${t.label}`, hint: t.dark ? 'dark' : 'light', run: () => applyTheme(t.id) })),
     ]
   }, [router])
 
@@ -137,7 +129,7 @@ export default function CommandPalette() {
                   type='button'
                   onMouseEnter={() => setActive(i)}
                   onClick={() => run(a)}
-                  className={`flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-3 text-left text-[15px] ${
+                  className={`flex w-full items-center justify-between gap-4 rounded-[6px] px-4 py-3 text-left text-[15px] ${
                     i === active ? 'bg-ink text-paper' : ''
                   }`}>
                   <span>{a.label}</span>

@@ -8,7 +8,7 @@ export default function NotFound() {
     <main id='main' className='wrap flex min-h-[80svh] flex-col justify-end pb-10 pt-36'>
       <p className='label'>Error 404</p>
       <h1 className='display mt-6'>
-        Lost<span className='serif-i text-accent'>?</span>
+        Lost?
       </h1>
       <p className='lede mt-8 max-w-2xl text-ink-2'>That page doesn’t exist — maybe one of these is what you were after.</p>
       <ul className='mt-10 flex flex-wrap gap-3'>

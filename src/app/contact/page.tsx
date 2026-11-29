@@ -1,4 +1,5 @@
 import JsonLd from '@/components/JsonLd'
+import PageHero from '@/components/PageHero'
 import ContactForm from '@/components/ContactForm'
 import { PROFILE, SOCIALS } from '@/content/profile'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
@@ -33,26 +34,18 @@ export default function ContactPage() {
           })
         )}
       />
-      <main id='main' className='wrap pt-36'>
-        <p className='label fade-in flex items-center gap-2'>
-          <span className='pulse-dot' aria-hidden /> {PROFILE.status} · {PROFILE.location.city}, IST
-        </p>
-        <h1 className='display mt-6 !text-[clamp(3.2rem,12vw,11rem)]'>
-          <span className='mask-line'>
-            <span>Say</span>
-          </span>
-          <span className='mask-line'>
-            <span className='serif-i'>hello.</span>
-          </span>
-        </h1>
+      <main id='main'>
+        <PageHero
+          eyebrow={
+            <span className='inline-flex items-center gap-2'>
+              <span className='pulse-dot' aria-hidden /> {PROFILE.status}
+            </span>
+          }
+          title='Contact'
+          lede='I’m a software engineer in Bengaluru, currently SDE 1 at WizCommerce, and open to full-time Software Engineer, frontend and full-stack roles — on-site in Bengaluru, hybrid or remote. I also take on contract work in Next.js, React, TypeScript and FastAPI. Send a note about the role, team or project and I’ll get back to you.'
+        />
 
-        <p className='lede fade-in mt-10 max-w-3xl text-ink-2'>
-          I’m a software engineer in Bengaluru, currently SDE 1 at WizCommerce, and open to full-time Software Engineer,
-          frontend and full-stack roles — on-site in Bengaluru, hybrid or remote. I also take on contract work in Next.js,
-          React, TypeScript and FastAPI. Send a note about the role, team or project and I’ll get back to you.
-        </p>
-
-        <div className='mt-20 grid gap-16 lg:grid-cols-12'>
+        <div className='wrap grid gap-16 lg:grid-cols-12'>
           <div className='lg:col-span-7'>
             <ContactForm />
           </div>
@@ -67,7 +60,7 @@ export default function ContactPage() {
                     rel={c.href.startsWith('http') ? 'noopener me' : undefined}
                     className='group flex items-baseline justify-between gap-4 py-4'>
                     <span className='text-[16px]'>{c.label}</span>
-                    <span className='truncate font-mono text-[12px] text-ink-2 transition-colors group-hover:text-accent'>
+                    <span className='truncate text-[13px] text-ink-2 transition-colors group-hover:text-accent'>
                       {c.value} <span className='arrow'>↗</span>
                     </span>
                   </a>
