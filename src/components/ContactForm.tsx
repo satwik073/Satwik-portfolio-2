@@ -3,14 +3,14 @@
 import { useState } from 'react'
 import { PROFILE } from '@/content/profile'
 
-const REASONS = ['Full-time role', 'Contract / freelance', 'Collaboration', 'Just saying hi'] as const
+export const REASONS = ['Full-time role', 'Contract / freelance', 'Collaboration', 'Just saying hi'] as const
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const field =
   'mt-2 w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-3 text-[18px] outline-none transition-colors placeholder:text-ink-2/60 focus:border-ink'
 
-export default function ContactForm() {
+export default function ContactForm({ submitLabel = 'Send message' }: { submitLabel?: string }) {
   const [reason, setReason] = useState<(typeof REASONS)[number]>(REASONS[0])
   const [status, setStatus] = useState<Status>('idle')
 
@@ -24,7 +24,12 @@ export default function ContactForm() {
       const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, reason, _subject: `Portfolio: ${reason} — ${data.name}`, _template: 'table' }),
+        body: JSON.stringify({
+          ...data,
+          reason,
+          _subject: `Portfolio: ${reason} — ${data.name}${data.company ? ` (${data.company})` : ''}`,
+          _template: 'table',
+        }),
       })
       if (!res.ok) throw new Error(String(res.status))
       form.reset()
@@ -76,6 +81,17 @@ export default function ContactForm() {
         </label>
       </div>
 
+      <div className='grid gap-10 sm:grid-cols-2'>
+        <label className='block'>
+          <span className='label'>Company (optional)</span>
+          <input name='company' autoComplete='organization' className={field} placeholder='Acme Inc.' />
+        </label>
+        <label className='block'>
+          <span className='label'>Role or job link (optional)</span>
+          <input name='role' className={field} placeholder='Senior Frontend Engineer · link' />
+        </label>
+      </div>
+
       <label className='block'>
         <span className='label'>Message</span>
         <textarea
@@ -91,7 +107,7 @@ export default function ContactForm() {
 
       <div className='flex flex-wrap items-center gap-6'>
         <button type='submit' disabled={status === 'sending'} className='btn btn-solid group disabled:opacity-60'>
-          {status === 'sending' ? 'Sending…' : 'Send message'} <span className='arrow'>↗</span>
+          {status === 'sending' ? 'Sending…' : submitLabel} <span className='arrow'>↗</span>
         </button>
         {status === 'error' && (
           <p role='alert' className='text-[14px] text-accent'>

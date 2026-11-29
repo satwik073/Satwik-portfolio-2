@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [absoluteUrl(`/writing/${p.slug}/opengraph-image`)],
     })),
     page('/resume', 0.8),
+    page('/hire', 0.9),
     page('/contact', 0.7),
     page(PROFILE.resumePdf, 0.5),
   ]

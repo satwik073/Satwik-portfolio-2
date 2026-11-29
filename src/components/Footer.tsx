@@ -57,8 +57,8 @@ export default function Footer() {
           applications.
         </p>
         <div className='mt-9 flex flex-wrap justify-center gap-3'>
-          <Link href='/contact' className='btn btn-solid'>
-            Contact me
+          <Link href='/hire' className='btn btn-solid'>
+            Hire me
           </Link>
           <a href={PROFILE.resumePdf} className='btn' download>
             Download résumé

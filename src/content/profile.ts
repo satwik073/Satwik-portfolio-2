@@ -195,7 +195,7 @@ export const FAQ = [
   },
   {
     q: 'How do I hire or contact Satwik Kanhere?',
-    a: 'Email satwikkanhere2003@gmail.com, message on LinkedIn (satwikkanhere0730) or WhatsApp +91 6284486063. He is open to Software Engineer, frontend and full-stack roles.',
+    a: 'Email satwikkanhere2003@gmail.com, message on LinkedIn (satwikkanhere0730) or WhatsApp +91 6284486063. He is open to Software Engineer, frontend and full-stack roles — see satwik-kanhere.in/hire for availability and ways to reach him.',
   },
 ] as const
 

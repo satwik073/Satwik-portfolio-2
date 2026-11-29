@@ -31,6 +31,14 @@ export default function CommandPalette() {
       { group: 'Hire', label: 'Message on WhatsApp', hint: PROFILE.phone, run: ext(PROFILE.whatsapp) },
       { group: 'Hire', label: 'Connect on LinkedIn', hint: 'satwikkanhere0730', run: ext(LINKS.linkedin) },
       { group: 'Hire', label: 'Download résumé (PDF)', hint: 'cv', run: () => (location.href = PROFILE.resumePdf) },
+      { group: 'Hire', label: 'Hire Satwik — roles, availability, contact', run: go('/hire') },
+      { group: 'Hire', label: 'Save contact card (.vcf)', hint: 'vCard', run: () => {
+          const a = document.createElement('a')
+          a.href = '/satwik-kanhere.vcf'
+          a.download = 'satwik-kanhere.vcf'
+          a.click()
+        },
+      },
       { group: 'Hire', label: 'Open the contact form', run: go('/contact') },
       ...NAV.map((n) => ({ group: 'Pages', label: n.label, run: go(n.href) })),
       { group: 'Pages', label: 'Home', run: go('/') },

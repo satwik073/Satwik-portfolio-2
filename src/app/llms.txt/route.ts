@@ -26,6 +26,7 @@ ${BIO.long.join('\n\n')}
 - [Home](${absoluteUrl('/')}): Overview, selected work, experience and skills
 - [About](${absoluteUrl('/about')}): Biography and career history
 - [Résumé](${absoluteUrl('/resume')}): Full résumé in HTML
+- [Hire](${absoluteUrl('/hire')}): Roles Satwik is open to, availability and how to hire him
 - [Contact](${absoluteUrl('/contact')}): How to reach Satwik
 
 ## Experience

@@ -26,8 +26,8 @@ export default function Header() {
 
         <div className='flex items-center justify-self-end gap-2'>
           <ThemePicker />
-          <Link href='/contact' className='btn btn-solid hidden h-10 px-5 text-[14px] sm:inline-flex'>
-            Contact me
+          <Link href='/hire' className='btn btn-solid hidden h-10 px-5 text-[14px] sm:inline-flex'>
+            Hire me
           </Link>
 
           {/* Mobile: native <details> menu — works with zero JavaScript */}

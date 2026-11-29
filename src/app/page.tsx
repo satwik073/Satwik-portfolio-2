@@ -84,8 +84,8 @@ export default function Home() {
             <p className='mt-6 max-w-[44ch] text-[15px] leading-[1.7] text-ink-2'>{BIO.intro}</p>
 
             <div className='mt-8 flex flex-wrap gap-3'>
-              <Link href='/contact' className='btn btn-solid'>
-                Contact me
+              <Link href='/hire' className='btn btn-solid'>
+                Hire me
               </Link>
               <a href={PROFILE.resumePdf} className='btn' download>
                 Download résumé

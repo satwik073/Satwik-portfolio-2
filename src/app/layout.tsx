@@ -7,6 +7,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import SmoothScroll from '@/components/SmoothScroll'
+import MobileHireBar from '@/components/MobileHireBar'
 import { DEFAULT_THEME, THEME_BOOT_SCRIPT, isDarkTheme } from '@/content/themes'
 import CommandPaletteLoader from '@/components/CommandPaletteLoader'
 import ChromeGate from '@/components/ChromeGate'
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </ChromeGate>
         {children}
         <Footer />
+        <MobileHireBar />
         <CommandPaletteLoader />
         <SmoothScroll />
         <SpeedInsights />
