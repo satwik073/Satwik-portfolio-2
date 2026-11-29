@@ -70,7 +70,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className='lede fade-in mt-10 max-w-3xl text-ink-2'>{w.description}</p>
           </header>
 
-          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4'>
+          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4'>
             <div className='bg-paper p-6'>
               <dt className='label'>Result</dt>
               <dd className='mt-4 text-[clamp(1.8rem,3.4vw,3rem)] font-medium leading-none tracking-[-0.05em] text-accent'>
@@ -151,8 +151,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </div>
               </section>
 
-              <section className='reveal mt-16 rounded-3xl bg-ink p-8 text-paper sm:p-10' aria-labelledby='outcome'>
-                <h2 id='outcome' className='label !text-paper/60'>
+              <section className='reveal mt-16 rounded-2xl bg-accent p-8 text-accent-ink sm:p-10' aria-labelledby='outcome'>
+                <h2 id='outcome' className='font-mono text-[11px] uppercase tracking-[0.14em] opacity-70'>
                   Outcome
                 </h2>
                 <p className='mt-4 text-[clamp(1.4rem,2.8vw,2.3rem)] font-medium leading-[1.1] tracking-[-0.03em]'>{w.outcome}</p>
@@ -161,7 +161,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     href={w.link.href}
                     target='_blank'
                     rel='noopener'
-                    className='group mt-8 inline-flex items-center gap-2 text-[16px] text-accent'>
+                    className='group mt-8 inline-flex items-center gap-2 font-mono text-[14px] underline underline-offset-4'>
                     {w.link.label} <span className='arrow'>↗</span>
                   </a>
                 )}

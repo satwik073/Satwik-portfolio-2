@@ -36,11 +36,11 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div role='status' className='rounded-3xl bg-ink p-10 text-paper'>
+      <div role='status' className='rounded-2xl bg-accent p-10 text-accent-ink'>
         <p className='h-sub'>
           Thanks — <span className='serif-i'>message received</span>.
         </p>
-        <p className='mt-4 text-paper/70'>I usually reply within a day.</p>
+        <p className='mt-4 opacity-70'>I usually reply within a day.</p>
       </div>
     )
   }

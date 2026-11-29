@@ -6,6 +6,9 @@ import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
+import Interactions from '@/components/Interactions'
+import HireDock from '@/components/HireDock'
+import CommandPalette from '@/components/CommandPalette'
 import { BIO, PROFILE, SITE_URL } from '@/content/profile'
 import { GOOGLE_SITE_VERIFICATION, graph, personSchema, websiteSchema } from '@/lib/seo'
 
@@ -23,8 +26,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f1efe9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f0f0e' },
+    { media: '(prefers-color-scheme: light)', color: '#0b0c0b' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0c0b' },
   ],
 }
 
@@ -62,14 +65,15 @@ export const metadata: Metadata = {
 }
 
 /** Applies the saved theme before first paint — no flash of the wrong colours. */
-const THEME_BOOT = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`
+/** Dark "control room" is the default; a saved light preference is applied before first paint. */
+const THEME_BOOT = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang='en-IN'
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+      className={`dark ${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <link rel='alternate' type='text/plain' href='/llms.txt' title='llms.txt' />
@@ -84,6 +88,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <HireDock />
+        <CommandPalette />
+        <Interactions />
+        <div aria-hidden className='grain' />
         <SpeedInsights />
         <Analytics />
       </body>
