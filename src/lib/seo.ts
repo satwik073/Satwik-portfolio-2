@@ -221,10 +221,15 @@ export const faqSchema = {
 export const publicationSchema = {
   '@type': 'ScholarlyArticle',
   headline: PUBLICATION.title,
+  name: PUBLICATION.title,
   author: { '@id': PERSON_ID },
-  publisher: { '@type': 'Organization', name: 'Springer' },
-  datePublished: PUBLICATION.year,
+  publisher: { '@type': 'Organization', name: 'Springer Nature', url: 'https://link.springer.com' },
+  isPartOf: { '@type': 'Book', name: 'Artificial Intelligence and Sustainable Computing' },
+  datePublished: PUBLICATION.published,
+  pagination: PUBLICATION.pages,
+  image: { '@type': 'ImageObject', url: absoluteUrl('/opengraph-image'), width: 1200, height: 630 },
   url: PUBLICATION.url,
+  sameAs: PUBLICATION.url,
 }
 
 export const experienceSchema = EXPERIENCE.map((e) => ({

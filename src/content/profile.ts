@@ -154,6 +154,9 @@ export const PUBLICATION = {
   title: 'A Systematic Analysis Based on Blockchain and IoT Are Leading the Way for Effective Data Management',
   venue: 'Springer — Artificial Intelligence and Sustainable Computing',
   year: '2024',
+  /** "First Online" date on Springer Nature Link */
+  published: '2024-04-24',
+  pages: '503–517',
   url: LINKS.springer,
 } as const
 
