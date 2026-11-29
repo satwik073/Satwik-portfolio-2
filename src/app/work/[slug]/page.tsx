@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd'
 import Haze from '@/components/Haze'
 import { PROFILE } from '@/content/profile'
 import { WORK, getCaseStudy, relatedCaseStudies } from '@/content/work'
+import { postForCase } from '@/content/writing'
 import ProjectCover from '@/components/ProjectCover'
 import { breadcrumbSchema, caseStudySchema, graph, pageMetadata } from '@/lib/seo'
 
@@ -70,6 +71,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </p>
             <h1 className='display fade-in mt-4 max-w-4xl'>{w.title}</h1>
             <p className='lede fade-in mt-6 max-w-2xl text-ink-2'>{w.description}</p>
+            {w.similarTo.length > 0 && (
+              <p className='mt-5 text-[14px] text-ink-2'>
+                Similar in concept to <span className='text-ink'>{w.similarTo.join(', ')}</span>
+              </p>
+            )}
+            {postForCase(w.slug) && (
+              <Link href={`/writing/${postForCase(w.slug)!.slug}`} className='btn group mt-6'>
+                Read the in-depth article <span className='arrow'>↗</span>
+              </Link>
+            )}
           </header>
 
           <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line lg:grid-cols-4'>

@@ -7,6 +7,8 @@
  * recruiters both punish claims that don't match LinkedIn.
  */
 
+import { PUBLISHED_POSTS } from './writing'
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://satwik-kanhere.in').replace(/\/$/, '')
 
 /**
@@ -135,7 +137,7 @@ export const SKILLS = [
   { group: 'Backend & APIs', items: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs'] },
   { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Prisma'] },
   { group: 'Cloud & Performance', items: ['GCP', 'Docker', 'CDN caching', 'Content hashing', 'Cloudflare', 'Sentry'] },
-  { group: 'Ways of working', items: ['Component architecture', 'Performance optimization', 'Code reviews', 'Agile', 'Cursor', 'Claude'] },
+  { group: 'Ways of working', items: ['Component architecture', 'Performance optimization', 'Code reviews', 'Agile', 'Jira', 'Cursor', 'Claude'] },
 ] as const
 
 export const EDUCATION = {
@@ -194,9 +196,11 @@ export const FAQ = [
   },
 ] as const
 
-export const NAV = [
+/** "Writing" appears in navigation only once at least one article is published. */
+export const NAV: { label: string; href: string }[] = [
   { label: 'Work', href: '/work' },
+  ...(PUBLISHED_POSTS.length ? [{ label: 'Writing', href: '/writing' }] : []),
   { label: 'About', href: '/about' },
   { label: 'Résumé', href: '/resume' },
   { label: 'Contact', href: '/contact' },
-] as const
+]

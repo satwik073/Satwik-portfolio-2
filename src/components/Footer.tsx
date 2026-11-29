@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { EDUCATION, EXPERIENCE, LINKS, PROFILE } from '@/content/profile'
+import { EDUCATION, EXPERIENCE, LINKS, NAV, PROFILE } from '@/content/profile'
 import { WORK } from '@/content/work'
 import BackToTop from './BackToTop'
 
@@ -35,13 +35,7 @@ const COLUMNS = [
   },
   {
     title: 'Navigate',
-    links: [
-      { label: 'Home', href: '/' },
-      { label: 'Work', href: '/work' },
-      { label: 'About', href: '/about' },
-      { label: 'Résumé', href: '/resume' },
-      { label: 'Contact', href: '/contact' },
-    ],
+    links: [{ label: 'Home', href: '/' }, ...NAV],
   },
 ]
 

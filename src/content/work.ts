@@ -24,6 +24,12 @@ export type CaseStudy = {
   role: string
   metric: { value: string; label: string }
   stack: readonly string[]
+  /**
+   * Well-known products this work is comparable to in concept — honest
+   * comparisons that match how people search ("PIM like Akeneo"), never a
+   * claim of affiliation or integration.
+   */
+  similarTo: readonly string[]
   context: string
   built: readonly string[]
   approach: readonly { heading: string; body: string }[]
@@ -44,6 +50,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Frontend engineer',
     metric: { value: '500K+', label: 'records per grid, 3 products' },
     stack: ['React', 'TypeScript', 'Ag-Grid SSRM', 'REST APIs'],
+    similarTo: ['Airtable', 'Google Sheets', 'Salesforce list views'],
     context:
       'Enterprise catalog, order and customer data at WizCommerce runs into hundreds of thousands of rows. Loading that into the browser up front makes a grid unusable, yet operations teams still need to sort, filter and edit it as if it were all there.',
     built: [
@@ -79,6 +86,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Frontend engineer · built from scratch',
     metric: { value: '100K+', label: 'SKUs per catalog' },
     stack: ['React', 'TypeScript', 'REST APIs'],
+    similarTo: ['Akeneo', 'Salsify', 'Shopify product admin'],
     context:
       'B2B wholesalers on WizCommerce manage catalogs with well over a hundred thousand products, each with media, variants and custom attributes. The PIM is where that data is created and kept correct before it reaches storefronts and sales reps.',
     built: [
@@ -110,6 +118,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Frontend engineer',
     metric: { value: 'PHP → Next.js', label: 'core flows migrated' },
     stack: ['Next.js', 'React', 'TypeScript', 'PHP', 'WordPress'],
+    similarTo: ['Headless WordPress', 'Vercel Commerce'],
     context:
       'Core flows lived in legacy PHP and WordPress templates that were slow to change and hard to test, which held back feature work.',
     built: [
@@ -130,29 +139,36 @@ export const WORK: readonly CaseStudy[] = [
   },
   {
     slug: 'crm-kanban-board',
-    title: 'CRM Kanban board, 0 → 1',
+    title: 'In-platform CRM Kanban board, 0 → 1',
     seoTitle: 'Real-Time CRM Kanban Board in React',
     description:
-      'Satwik Kanhere built WizCommerce’s CRM Kanban board from 0-to-1 with React, TypeScript and REST APIs — drag-and-drop pipelines with real-time updates.',
+      'Satwik Kanhere built WizCommerce’s in-platform CRM Kanban board from 0-to-1 in React and TypeScript — drag-and-drop pipeline stages, real-time updates.',
     kind: 'Work',
     org: 'WizCommerce',
     year: '2024 — Present',
     role: 'Frontend engineer · 0 → 1',
     metric: { value: '0 → 1', label: 'built from scratch' },
-    stack: ['React', 'TypeScript', 'REST APIs', 'Drag and drop'],
-    context: 'Sales teams needed to see and move enterprise deals through their pipeline at a glance, not dig through tables.',
+    stack: ['React', 'TypeScript', 'REST APIs', 'Drag and drop', 'Kanban'],
+    similarTo: ['Jira', 'Trello', 'HubSpot deal pipelines'],
+    context:
+      'Sales teams needed to see and move enterprise deals through their pipeline at a glance, not dig through tables. The answer was a Kanban board built into the WizCommerce platform itself, using the column-and-card model teams already know from tools like Jira and Trello: deals flow left to right through stages, and you move one by dragging its card.',
     built: [
-      'A CRM Kanban board built from 0-to-1 in React and TypeScript.',
-      'Drag-and-drop interactions for moving deals between pipeline stages.',
+      'A Kanban board built into the WizCommerce CRM, from 0-to-1 in React and TypeScript.',
+      'Pipeline stages as columns, with drag-and-drop to move deals between them.',
       'Real-time updates so everyone on the team sees the same board.',
+      'REST APIs behind every move, so the board always reflects the source of truth.'
     ],
     approach: [
+      {
+        heading: 'A familiar mental model',
+        body: 'Columns for stages and cards you drag between them — the Kanban pattern popularised by tools like Jira and Trello. Borrowing a model people already know means sales teams can use the board without training.',
+      },
       {
         heading: 'Feel instant, stay correct',
         body: 'A card moves the moment it’s dropped; the change is then confirmed by the API and reconciled with updates from teammates, so the board never drifts from the source of truth.',
       },
     ],
-    outcome: 'A Kanban view of enterprise sales pipelines that sales teams use day to day.',
+    outcome: 'An in-platform Kanban view of enterprise sales pipelines that sales teams use day to day.',
   },
   {
     slug: 'multi-cart-nextjs-fastapi',
@@ -166,6 +182,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Full-stack engineer',
     metric: { value: '1,000+', label: 'products per cart' },
     stack: ['Next.js', 'TypeScript', 'FastAPI', 'REST APIs'],
+    similarTo: ['Shopify B2B', 'Amazon Business'],
     context:
       'B2B buyers and sales reps build several large orders at once — one per store, season or customer — so a single cart wasn’t enough.',
     built: [
@@ -193,6 +210,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Performance',
     metric: { value: '65%', label: 'faster loads, 80+ clients' },
     stack: ['GCP', 'CDN caching', 'Content hashing', 'Cache-busting'],
+    similarTo: ['Cloudflare CDN', 'Vercel Edge Network'],
     context: 'Every enterprise client’s storefront paid the cost of slow asset delivery, and stale caches made safe deploys hard.',
     built: [
       'CDN caching for static assets across 80+ enterprise client sites.',
@@ -219,6 +237,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Frontend engineer',
     metric: { value: 'AI', label: 'video & image generation' },
     stack: ['Next.js', 'React', 'TypeScript'],
+    similarTo: ['Canva', 'Runway', 'Adobe Firefly'],
     context: 'AI Web Studio lets commerce teams generate videos, images and other content with AI instead of commissioning it.',
     built: [
       'Features for generating and creating videos, images and other AI-driven content.',
@@ -244,6 +263,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Full-stack engineer',
     metric: { value: 'Multi-tenant', label: 'SaaS for agencies' },
     stack: ['Next.js', 'Node.js', 'Prisma', 'MySQL', 'Cloudflare', 'Sentry'],
+    similarTo: ['GoHighLevel', 'Webflow', 'ClickFunnels'],
     context: 'Agencies juggle many clients, each needing their own space, pipeline and website.',
     built: [
       'An AI-powered, multi-tenant platform with sub-account creation for each agency client.',
@@ -271,6 +291,7 @@ export const WORK: readonly CaseStudy[] = [
     role: 'Full-stack engineer',
     metric: { value: 'In-browser', label: 'IDE with AI' },
     stack: ['Next.js', 'WebContainers', 'MCP', 'Background jobs'],
+    similarTo: ['Cursor', 'StackBlitz', 'Replit'],
     context: 'A code editor that creates, runs and edits projects entirely in the browser, with AI help built in.',
     built: [
       'In-browser project creation and code execution with WebContainers.',

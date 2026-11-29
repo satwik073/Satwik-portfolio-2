@@ -13,6 +13,7 @@ import {
   absoluteUrl,
 } from '@/content/profile'
 import type { CaseStudy } from '@/content/work'
+import type { Post } from '@/content/writing'
 
 export const GOOGLE_SITE_VERIFICATION = 'bJZ1VDoftPbrcFtzdlTF5ffCR0lLUjqOJH6IRxw8qQw'
 
@@ -249,9 +250,29 @@ export function caseStudySchema(w: CaseStudy) {
     image: { '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 },
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
-    keywords: w.stack.join(', '),
+    keywords: [...w.stack, ...w.similarTo.map((x) => `like ${x}`)].join(', '),
     about: w.stack.map((s) => ({ '@type': 'Thing', name: s })),
     inLanguage: 'en-IN',
+  }
+}
+
+export function blogPostingSchema(p: Post) {
+  const url = absoluteUrl(`/writing/${p.slug}`)
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: p.title,
+    description: p.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: p.published,
+    dateModified: p.updated,
+    image: { '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 },
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    keywords: p.tags.join(', '),
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': WEBSITE_ID },
   }
 }
 

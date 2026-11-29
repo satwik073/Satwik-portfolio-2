@@ -1,5 +1,6 @@
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, absoluteUrl } from '@/content/profile'
 import { WORK } from '@/content/work'
+import { PUBLISHED_POSTS } from '@/content/writing'
 
 export const dynamic = 'force-static'
 
@@ -31,8 +32,8 @@ ${BIO.long.join('\n\n')}
 ${EXPERIENCE.map((e) => `- ${e.role}, ${e.company} (${e.dates}, ${e.location})`).join('\n')}
 
 ## Case studies
-${WORK.map((w) => `- [${w.title}](${absoluteUrl(`/work/${w.slug}`)}): ${w.description}`).join('\n')}
-
+${WORK.map((w) => `- [${w.title}](${absoluteUrl(`/work/${w.slug}`)}): ${w.description}${w.similarTo.length ? ` Similar in concept to ${w.similarTo.join(', ')}.` : ''}`).join('\n')}
+${PUBLISHED_POSTS.length ? `\n## Writing\n${PUBLISHED_POSTS.map((p) => `- [${p.title}](${absoluteUrl(`/writing/${p.slug}`)}): ${p.description}`).join('\n')}\n` : ''}
 ## Profiles
 - [LinkedIn](${LINKS.linkedin})
 - [GitHub](${LINKS.github})

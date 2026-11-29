@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { CONTENT_DATES, PROFILE, absoluteUrl } from '@/content/profile'
 import { WORK } from '@/content/work'
+import { PUBLISHED_POSTS } from '@/content/writing'
 
 export const dynamic = 'force-static'
 
@@ -20,6 +21,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/about', 0.9),
     page('/work', 0.9, 'weekly'),
     ...WORK.map((w) => ({ ...page(`/work/${w.slug}`, 0.8), images: [absoluteUrl(`/work/${w.slug}/opengraph-image`)] })),
+    // Writing: published articles only (drafts are never listed)
+    ...(PUBLISHED_POSTS.length ? [page('/writing', 0.8, 'weekly')] : []),
+    ...PUBLISHED_POSTS.map((p) => ({
+      url: absoluteUrl(`/writing/${p.slug}`),
+      lastModified: new Date(p.updated),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      images: [absoluteUrl(`/writing/${p.slug}/opengraph-image`)],
+    })),
     page('/resume', 0.8),
     page('/contact', 0.7),
     page(PROFILE.resumePdf, 0.5),
