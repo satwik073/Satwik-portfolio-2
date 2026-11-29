@@ -56,17 +56,33 @@ export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/satwikkanhere0730',
   github: 'https://github.com/satwik073',
   x: 'https://x.com/satwikkanhere',
+  /** Add your Instagram username here (e.g. 'satwik.dev') — it then appears in the hire bar, footer and Hire page. */
+  instagram: '' as string,
   arobix: 'https://assembly-stack.vercel.app',
   flux: 'https://flux-code.vercel.app',
   springer: 'https://link.springer.com/chapter/10.1007/978-981-97-0327-2_37',
 } as const
 
-export const SOCIALS = [
+export const INSTAGRAM_URL = LINKS.instagram ? `https://www.instagram.com/${LINKS.instagram}` : ''
+
+export const SOCIALS: { label: string; handle: string; href: string }[] = [
   { label: 'LinkedIn', handle: 'satwikkanhere0730', href: LINKS.linkedin },
   { label: 'GitHub', handle: 'satwik073', href: LINKS.github },
   { label: 'X', handle: '@satwikkanhere', href: LINKS.x },
   { label: 'WhatsApp', handle: PROFILE.phone, href: PROFILE.whatsapp },
-] as const
+  ...(INSTAGRAM_URL ? [{ label: 'Instagram', handle: `@${LINKS.instagram}`, href: INSTAGRAM_URL }] : []),
+]
+
+/** Every way to reach Satwik, in priority order — used by the hire bar, footer and Hire page. */
+export const CHANNELS: { id: 'whatsapp' | 'mail' | 'phone' | 'linkedin' | 'github' | 'x' | 'instagram'; label: string; href: string }[] = [
+  { id: 'whatsapp' as const, label: 'WhatsApp', href: PROFILE.whatsapp },
+  { id: 'mail' as const, label: 'Email', href: `mailto:${PROFILE.email}` },
+  { id: 'phone' as const, label: 'Call', href: PROFILE.phoneHref },
+  { id: 'linkedin' as const, label: 'LinkedIn', href: LINKS.linkedin },
+  { id: 'github' as const, label: 'GitHub', href: LINKS.github },
+  { id: 'x' as const, label: 'X (Twitter)', href: LINKS.x },
+  { id: 'instagram' as const, label: 'Instagram', href: INSTAGRAM_URL },
+].filter((c) => c.href)
 
 export const BIO = {
   /** ~155 chars — used as the default meta description. */

@@ -6,6 +6,7 @@ import Haze from '@/components/Haze'
 import SideNav from '@/components/SideNav'
 import ProjectCover from '@/components/ProjectCover'
 import ThemePicker from '@/components/ThemePicker'
+import A11yMenu from '@/components/A11yMenu'
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
 import { WIZCOMMERCE_POINT_CASES, WORK } from '@/content/work'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
@@ -64,7 +65,10 @@ export default function Home() {
                 <span className='pulse-dot' aria-hidden /> {PROFILE.status}
               </p>
             </div>
-            <ThemePicker />
+            <div className='flex items-center gap-1'>
+              <A11yMenu />
+              <ThemePicker />
+            </div>
           </div>
 
           <div className='fade-in mt-14 lg:mt-0'>

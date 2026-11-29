@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import {
   BIO,
   CONTENT_DATES,
+  INSTAGRAM_URL,
   EDUCATION,
   EXPERIENCE,
   FAQ,
@@ -149,7 +150,7 @@ export const personSchema = {
   ],
   knowsLanguage: ['English', 'Hindi'],
   nationality: { '@type': 'Country', name: 'India' },
-  sameAs: [LINKS.linkedin, LINKS.github, LINKS.x],
+  sameAs: [LINKS.linkedin, LINKS.github, LINKS.x, ...(INSTAGRAM_URL ? [INSTAGRAM_URL] : [])],
 }
 
 export const websiteSchema = {

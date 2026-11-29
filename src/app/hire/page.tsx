@@ -3,7 +3,7 @@ import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
 import ContactForm from '@/components/ContactForm'
 import CopyEmail from '@/components/CopyEmail'
-import { EDUCATION, LINKS, PROFILE, STATS } from '@/content/profile'
+import { CHANNELS, EDUCATION, LINKS, PROFILE, STATS } from '@/content/profile'
 import { WORK } from '@/content/work'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
@@ -37,12 +37,16 @@ const HIGHLIGHTS = [
 ].map((slug) => WORK.find((w) => w.slug === slug)!)
 
 export default function HirePage() {
-  const channels = [
-    { label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-    { label: 'Phone', value: PROFILE.phone, href: PROFILE.phoneHref },
-    { label: 'WhatsApp', value: 'Message me', href: PROFILE.whatsapp },
-    { label: 'LinkedIn', value: 'satwikkanhere0730', href: LINKS.linkedin },
-  ]
+  const detail: Record<string, string> = {
+    whatsapp: 'Message me',
+    mail: PROFILE.email,
+    phone: PROFILE.phone,
+    linkedin: 'satwikkanhere0730',
+    github: 'satwik073',
+    x: '@satwikkanhere',
+    instagram: LINKS.instagram ? `@${LINKS.instagram}` : '',
+  }
+  const channels = CHANNELS.map((c) => ({ label: c.label, value: detail[c.id], href: c.href }))
 
   return (
     <>

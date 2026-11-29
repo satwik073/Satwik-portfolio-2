@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { NAV, PROFILE } from '@/content/profile'
 import ThemePicker from './ThemePicker'
+import A11yMenu from './A11yMenu'
 
 const LINKS = NAV.filter((n) => n.href !== '/contact')
 
@@ -25,6 +26,7 @@ export default function Header() {
         </nav>
 
         <div className='flex items-center justify-self-end gap-2'>
+          <A11yMenu />
           <ThemePicker />
           <Link href='/hire' className='btn btn-solid hidden h-10 px-5 text-[14px] sm:inline-flex'>
             Hire me

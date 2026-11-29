@@ -7,8 +7,9 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import SmoothScroll from '@/components/SmoothScroll'
-import MobileHireBar from '@/components/MobileHireBar'
+import HireBar from '@/components/HireBar'
 import { DEFAULT_THEME, THEME_BOOT_SCRIPT, isDarkTheme } from '@/content/themes'
+import { A11Y_BOOT_SCRIPT } from '@/content/a11y'
 import CommandPaletteLoader from '@/components/CommandPaletteLoader'
 import ChromeGate from '@/components/ChromeGate'
 import { BIO, LINKS, PROFILE, SITE_URL } from '@/content/profile'
@@ -69,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-theme={DEFAULT_THEME}
       className={`${geist.variable} ${geistMono.variable}${isDarkTheme(DEFAULT_THEME) ? ' dark' : ''}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + A11Y_BOOT_SCRIPT }} />
         <link rel='alternate' type='text/plain' href='/llms.txt' title='llms.txt' />
         {/* Identity: ties this site to the same person's profiles */}
         <link rel='me' href={LINKS.linkedin} />
@@ -88,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </ChromeGate>
         {children}
         <Footer />
-        <MobileHireBar />
+        <HireBar />
         <CommandPaletteLoader />
         <SmoothScroll />
         <SpeedInsights />
