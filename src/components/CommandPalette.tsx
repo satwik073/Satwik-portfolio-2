@@ -62,6 +62,12 @@ export default function CommandPalette() {
     }
     addEventListener('keydown', onKey)
     addEventListener('open-palette', open)
+    // Loaded on demand by CommandPaletteLoader: open straight away for the ⌘K that triggered the load.
+    const w = window as unknown as { __openPaletteOnMount?: boolean }
+    if (w.__openPaletteOnMount) {
+      w.__openPaletteOnMount = false
+      open()
+    }
     return () => {
       removeEventListener('keydown', onKey)
       removeEventListener('open-palette', open)

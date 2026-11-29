@@ -8,7 +8,7 @@ import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import SmoothScroll from '@/components/SmoothScroll'
 import { DEFAULT_THEME, THEME_BOOT_SCRIPT, isDarkTheme } from '@/content/themes'
-import CommandPalette from '@/components/CommandPalette'
+import CommandPaletteLoader from '@/components/CommandPaletteLoader'
 import ChromeGate from '@/components/ChromeGate'
 import { BIO, LINKS, PROFILE, SITE_URL } from '@/content/profile'
 import { GOOGLE_SITE_VERIFICATION, graph, personSchema, websiteSchema } from '@/lib/seo'
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </ChromeGate>
         {children}
         <Footer />
-        <CommandPalette />
+        <CommandPaletteLoader />
         <SmoothScroll />
         <SpeedInsights />
         <Analytics />
