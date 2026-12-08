@@ -72,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + A11Y_BOOT_SCRIPT }} />
         <link rel='alternate' type='text/plain' href='/llms.txt' title='llms.txt' />
+        <link rel='alternate' type='application/rss+xml' href='/feed.xml' title='Satwik Kanhere — Engineering notes' />
         {/* Identity: ties this site to the same person's profiles */}
         <link rel='me' href={LINKS.linkedin} />
         <link rel='me' href={LINKS.github} />

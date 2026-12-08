@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { CONTENT_DATES, PROFILE, absoluteUrl } from '@/content/profile'
 import { WORK } from '@/content/work'
 import { PUBLISHED_POSTS } from '@/content/writing'
+import { TOPIC_HUBS } from '@/content/writing-utils'
 
 export const dynamic = 'force-static'
 
@@ -30,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [absoluteUrl(`/writing/${p.slug}/opengraph-image`)],
     })),
+    // Topic hubs (only curated topics with 3+ articles)
+    ...TOPIC_HUBS.map((h) => page(`/writing/topic/${h.slug}`, 0.7, 'weekly')),
     page('/resume', 0.8),
     page('/hire', 0.9),
     page('/contact', 0.7),

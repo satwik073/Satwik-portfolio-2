@@ -4,6 +4,7 @@ import PageHero from '@/components/PageHero'
 import { PUBLISHED_POSTS as ALL_POSTS } from '@/content/writing'
 import { absoluteUrl } from '@/content/profile'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
+import { TOPIC_HUBS } from '@/content/writing-utils'
 
 // Newest first, so fresh articles lead the index.
 const PUBLISHED_POSTS = [...ALL_POSTS].sort((a, b) => b.published.localeCompare(a.published))
@@ -48,6 +49,16 @@ export default function WritingPage() {
       <main id='main'>
         <PageHero eyebrow='Writing' title='Engineering notes' lede='Long-form write-ups of problems I’ve solved in production — what worked, what didn’t, and the code.' />
         <div className='wrap max-w-[960px]'>
+          {TOPIC_HUBS.length > 0 && (
+            <nav aria-label='Topics' className='mb-10 flex flex-wrap items-center gap-2'>
+              <span className='label mr-2'>Topics</span>
+              {TOPIC_HUBS.map((h) => (
+                <Link key={h.slug} href={`/writing/topic/${h.slug}`} className='chip hover:border-ink hover:text-ink'>
+                  {h.tag}
+                </Link>
+              ))}
+            </nav>
+          )}
           {PUBLISHED_POSTS.length === 0 ? (
             <p className='rounded-[6px] border border-line p-8 text-center text-[16px] text-ink-2'>The first articles are on their way.</p>
           ) : (

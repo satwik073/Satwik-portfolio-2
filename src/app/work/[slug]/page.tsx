@@ -5,6 +5,7 @@ import Haze from '@/components/Haze'
 import { PROFILE } from '@/content/profile'
 import { WORK, getCaseStudy, relatedCaseStudies } from '@/content/work'
 import { postForCase } from '@/content/writing'
+import { postsForCase } from '@/content/writing-utils'
 import ProjectCover from '@/components/ProjectCover'
 import { breadcrumbSchema, caseStudySchema, graph, pageMetadata } from '@/lib/seo'
 
@@ -183,7 +184,25 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </article>
 
-        <section aria-labelledby='related' className='mt-32 border-t border-line pt-10'>
+        {postsForCase(w.slug).length > 0 && (
+          <section aria-labelledby='articles' className='mt-32 border-t border-line pt-10'>
+            <h2 id='articles' className='h-section'>
+              Articles about this work
+            </h2>
+            <ul className='mt-8 divide-y divide-line border-y border-line'>
+              {postsForCase(w.slug).map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/writing/${post.slug}`} className='group block py-5'>
+                    <span className='block text-[18px] leading-snug text-ink group-hover:text-accent'>{post.title}</span>
+                    <span className='mt-1 block text-[14px] leading-[1.6] text-ink-2'>{post.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section aria-labelledby='related' className='mt-20 border-t border-line pt-10'>
           <h2 id='related' className='h-section'>
             Related case studies
           </h2>

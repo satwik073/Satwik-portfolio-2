@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import Haze from '@/components/Haze'
 import ProjectCover from '@/components/ProjectCover'
+import AuthorBox from '@/components/AuthorBox'
+import { hubForTag, readingMinutes, wordCount } from '@/content/writing-utils'
 import { PROFILE } from '@/content/profile'
 import { POSTS, getPost, relatedPosts, type Block } from '@/content/writing'
 import { getCaseStudy } from '@/content/work'
@@ -36,7 +38,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       {!p.draft && (
         <JsonLd
           data={graph(
-            blogPostingSchema(p),
+            { ...blogPostingSchema(p), wordCount: wordCount(p), timeRequired: `PT${readingMinutes(p)}M` },
             breadcrumbSchema([
               { name: 'Home', path: '/' },
               { name: 'Writing', path: '/writing' },
@@ -79,7 +81,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <Link href='/about' className='link text-ink' rel='author'>
                   {PROFILE.name}
                 </Link>{' '}
-                · <time dateTime={p.published}>{fmt(p.published)}</time>
+                · <time dateTime={p.published}>{fmt(p.published)}</time> · {readingMinutes(p)} min read
                 {p.updated !== p.published && (
                   <>
                     {' '}
@@ -88,11 +90,20 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 )}
               </p>
               <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Topics'>
-                {p.tags.map((t) => (
-                  <li key={t} className='chip'>
-                    {t}
-                  </li>
-                ))}
+                {p.tags.map((t) => {
+                  const hub = hubForTag(t)
+                  return (
+                    <li key={t}>
+                      {hub ? (
+                        <Link href={`/writing/topic/${hub.slug}`} className='chip hover:border-ink hover:text-ink'>
+                          {t}
+                        </Link>
+                      ) : (
+                        <span className='chip'>{t}</span>
+                      )}
+                    </li>
+                  )
+                })}
               </ul>
             </header>
 
@@ -113,6 +124,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
             <div className='mt-12'>{p.body.map((b, i) => renderBlock(b, i))}</div>
           </article>
+
+          <AuthorBox />
 
           {relatedPosts(p.slug).length > 0 && (
             <section aria-labelledby='keep-reading' className='mx-auto mt-20 max-w-[760px] border-t border-line pt-10'>
