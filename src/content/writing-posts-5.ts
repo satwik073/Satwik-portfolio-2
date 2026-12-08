@@ -258,7 +258,7 @@ export async function POST(req: NextRequest) {
   {
     slug: 'nextjs-proxy-middleware-guide',
     title: 'Next.js 16 proxy (formerly middleware): redirects, rewrites and auth checks',
-    seoTitle: 'Next.js 16 proxy.ts (Middleware): Redirects, Rewrites, Auth',
+    seoTitle: 'Next.js proxy.ts (Middleware): Redirects, Rewrites, Auth',
     description:
       'Next.js 16 renamed middleware.ts to proxy.ts. How to migrate, use matchers, redirect, rewrite, and do optimistic auth checks the right way.',
     published: D,
@@ -285,6 +285,10 @@ export async function POST(req: NextRequest) {
         text: 'There is an official codemod that renames the file and the function for you: npx @next/codemod@canary middleware-to-proxy . — run it on a clean working tree and review the diff.',
       },
       { type: 'h2', id: 'basics', text: 'The shape of a proxy file' },
+      {
+        type: 'p',
+        text: 'Proxy sits early in the request pipeline: after headers and redirects from next.config, and before rewrites, filesystem routes and dynamic routes are matched. That ordering is why it is good at deciding where a request should go, and why it should not try to do the work of the route itself.',
+      },
       {
         type: 'p',
         text: 'A proxy function receives a NextRequest and returns a response: continue with NextResponse.next(), send the browser elsewhere with NextResponse.redirect(), or serve a different route under the same URL with NextResponse.rewrite(). The matcher in config limits which paths invoke it — keep it tight, because proxy runs on every matching request, including prefetches.',
@@ -328,6 +332,10 @@ export const config = {
         text: 'The most popular use of proxy is sending signed-out users to the login page. The Next.js docs are explicit that this should be an optimistic check — read a cookie and redirect quickly — not your actual authorization. Proxy is not meant for slow data fetching, and a matcher change or a request that takes another path can skip it. The real check belongs next to the data: in the Server Component, Server Action or Route Handler that reads or writes it.',
       },
       {
+        type: 'p',
+        text: 'In practice that means proxy only looks at whether a session cookie exists, or at most verifies a signed token without a network call. Anything that needs a database lookup — is this session revoked, does this user belong to this organisation — happens in the route, where you also have the data to make the decision correctly.',
+      },
+      {
         type: 'code',
         lang: 'ts',
         code: `// proxy.ts
@@ -356,6 +364,10 @@ export const config = { matcher: ['/dashboard/:path*', '/settings/:path*'] }
 // if (!user) redirect('/login')`,
       },
       { type: 'h2', id: 'headers', text: 'Passing data on with headers' },
+      {
+        type: 'p',
+        text: 'This also explains a common surprise: a module-level variable you set in proxy is not visible in your pages. Depending on how you deploy, proxy can run in a different process or even a different location from the code that renders the page, so shared globals are not a reliable channel.',
+      },
       {
         type: 'p',
         text: 'Proxy can’t hand objects to your pages, because it may run separately from your render code. Communicate through the request instead: set a header, cookie or rewrite the URL. To add a request header for downstream routes, clone the headers and pass them to NextResponse.next({ request: { headers } }).',
@@ -501,6 +513,10 @@ export function ProductFilter({ products }: { products: Product[] }) {
       },
       { type: 'h2', id: 'cls', text: 'Fixing CLS' },
       {
+        type: 'p',
+        text: 'Layout shift happens when the browser has to move content it has already painted, usually because something above it arrived late or changed size. The fix is almost always to tell the browser in advance how much space each element will take.',
+      },
+      {
         type: 'ul',
         items: [
           'Give every image, video and iframe dimensions or an aspect-ratio box; next/image does this when you pass width and height or fill.',
@@ -556,6 +572,10 @@ export default config`,
         text: 'One detail trips almost everyone up: the standalone folder does not include public or .next/static, because those are ideally served by a CDN. If you want server.js to serve them, copy them into the standalone folder yourself. Forget this and the app starts but every image, font and JavaScript chunk returns a 404.',
       },
       { type: 'h2', id: 'dockerfile', text: 'A multi-stage Dockerfile' },
+      {
+        type: 'p',
+        text: 'Order matters for layer caching. Copying only package.json and the lockfile before installing means Docker can reuse the dependency layer on every build where dependencies didn’t change, which is most of them. Only the build stage reruns when your source code changes.',
+      },
       {
         type: 'p',
         text: 'Three stages keep the final image lean: one installs dependencies, one builds, and the last contains only the standalone output and static files. Build tools and source code never reach the runtime image.',
@@ -643,10 +663,18 @@ docker run -p 3000:3000 -e DATABASE_URL="$DATABASE_URL" my-next-app`,
         type: 'note',
         text: 'Never bake secrets into the image with ENV or COPY .env. Anyone who can pull the image can read every layer.',
       },
+      {
+        type: 'p',
+        text: 'Remember that statically rendered pages are generated during next build too. If such a page reads a server-side variable, it reads the value present in the builder stage, not the one you pass to docker run. Routes that must see run-time values need to render dynamically.',
+      },
       { type: 'h2', id: 'caching-assets', text: 'Serving static assets well' },
       {
         type: 'p',
         text: 'Files in .next/static have content hashes in their names, so they can be cached for a year with an immutable header. In my work at WizCommerce, content hashing and long-lived CDN caching on GCP were a large part of cutting page-load time by 65% across 80+ client sites. If you put a CDN in front of the container, let it cache /_next/static aggressively and keep HTML short-lived.',
+      },
+      {
+        type: 'p',
+        text: 'If you run several replicas, also think about the incremental cache. By default each container keeps its own copy of regenerated pages on its filesystem, so replicas can briefly serve different versions after a revalidation. That is often acceptable; if it isn’t, Next.js supports a custom cache handler backed by shared storage.',
       },
       { type: 'h2', id: 'takeaway', text: 'Takeaway' },
       {
@@ -692,6 +720,10 @@ docker run -p 3000:3000 -e DATABASE_URL="$DATABASE_URL" my-next-app`,
         ],
       },
       { type: 'h2', id: 'middleware', text: 'Configuring CORSMiddleware in FastAPI' },
+      {
+        type: 'p',
+        text: 'Read the origins from configuration rather than hard-coding them, so local development, staging and production can each allow their own frontend without a code change. Resist the temptation to use ["*"] to make the error go away: it allows any website to call your API from a visitor’s browser, and it stops working the moment you need cookies.',
+      },
       {
         type: 'p',
         text: 'FastAPI ships Starlette’s CORSMiddleware. Add it once, near app creation, with an explicit list of the frontends allowed to call you.',
@@ -745,6 +777,10 @@ const res = await fetch(\`\${process.env.NEXT_PUBLIC_API_URL}/carts\`, {
       {
         type: 'p',
         text: 'Often the cleanest fix is to make the browser talk to one origin. A rewrite in next.config forwards /api/* from the Next.js server to FastAPI, so the browser only ever sees same-origin requests and cookies stay first-party. The trade-off is an extra hop through the Next.js server.',
+      },
+      {
+        type: 'p',
+        text: 'This works well when the frontend and API are deployed together or on the same private network. API_ORIGIN can then point at an internal address that is never exposed to the browser. If other clients — a mobile app, partners — also call the API directly, you still need CORS for any browser-based ones, but your own frontend no longer depends on it.',
       },
       {
         type: 'code',
@@ -886,7 +922,15 @@ export default async function CheckoutPage() {
       { type: 'h2', id: 'runtime-config', text: 'Runtime values for the browser' },
       {
         type: 'p',
+        text: 'This matters most for container deployments, where the same image moves from staging to production. A public API URL, an analytics site ID or a feature flag baked in with NEXT_PUBLIC_ will point every environment at whatever was set when the image was built.',
+      },
+      {
+        type: 'p',
         text: 'If the browser needs a value that differs per environment but you want one build, don’t use NEXT_PUBLIC_. Read the variable on the server at request time — in a dynamically rendered layout or a small Route Handler that returns public config — and pass it to the client from there.',
+      },
+      {
+        type: 'p',
+        text: 'Whichever route you choose, return only values that are safe to show the world. A config endpoint is public by definition, so it is the wrong place for anything you would not put in NEXT_PUBLIC_.',
       },
       { type: 'h2', id: 'takeaway', text: 'Takeaway' },
       {

@@ -87,6 +87,10 @@ export function ProductDetails({ id }: { id: string }) {
         type: 'p',
         text: 'Aborting also cancels the response body. If the abort happens while res.json() is still reading, that promise rejects with the same AbortError, which the catch above already ignores.',
       },
+      {
+        type: 'p',
+        text: 'Notice that the effect also clears the previous error when id changes. Each run of the effect describes one request for one id, and its cleanup ends that request’s influence on the component. Thinking of every effect as “start something, and say how to stop it” prevents most race conditions before they are written.',
+      },
       { type: 'h2', id: 'ignore-flag', text: 'When you can’t abort: the ignore flag' },
       {
         type: 'p',
@@ -143,7 +147,7 @@ export function ProductDetails({ id }: { id: string }) {
     title: 'Model loading, success and error state in React with TypeScript discriminated unions',
     seoTitle: 'TypeScript Discriminated Unions for React State',
     description:
-      'Replace isLoading/error/data booleans with a TypeScript discriminated union so impossible UI states can’t compile. With useReducer and exhaustive checks.',
+      'Replace isLoading/error/data flags with a TypeScript discriminated union so impossible UI states can’t compile, with useReducer and exhaustive checks.',
     published: D,
     updated: D,
     tags: ['TypeScript', 'React'],
@@ -191,6 +195,10 @@ function render(state: AsyncState<Order[]>) {
         type: 'p',
         text: 'Checking the tag narrows the type. Inside the success branch TypeScript knows state is the success member, so data is fully typed. Outside it, TypeScript won’t let you touch data at all. The impossible combinations simply cannot be expressed.',
       },
+      {
+        type: 'p',
+        text: 'Narrowing works anywhere TypeScript can follow control flow: if statements, switch, early returns and the && operator in JSX. It also helps across components. A child that only makes sense once data has loaded can type its prop as Extract<AsyncState<Order[]>, { status: \'success\' }>, which forces the parent to narrow before rendering it.',
+      },
       { type: 'h2', id: 'use-reducer', text: 'Driving it with useReducer' },
       {
         type: 'p',
@@ -234,6 +242,10 @@ export function Orders() {
   }
 }`,
       },
+          {
+        type: 'p',
+        text: 'There is no default branch in either switch. The reducer declares its return type, so if a case were missing TypeScript would report that the function doesn’t always return an AsyncState. The component has no return annotation, and returning undefined is valid for a component, so a missing case there would slip through silently. That is what the next technique fixes.',
+      },
       { type: 'h2', id: 'exhaustive', text: 'Exhaustiveness checks with never' },
       {
         type: 'p',
@@ -261,12 +273,13 @@ switch (state.status) {
           'Keep stale data while refetching: add a { status: \'refreshing\'; data: T } member so a table can stay visible with a spinner on top.',
           'Model form submission the same way: idle, submitting, submitted, failed — each with only the fields it needs.',
           'Data libraries such as TanStack Query already expose a status field shaped like this; narrowing on it works the same way.',
+          'The same shape works for API results: { ok: true; data: T } | { ok: false; error: string } is easy to serialize and easy to narrow.',
           'The tag doesn’t have to be called status. kind and type are common; what matters is that it is a string literal on every member.',
         ],
       },
       {
         type: 'note',
-        text: 'Rule of thumb: if you find yourself writing isLoading && !error && data, the state wants to be a discriminated union. Name the states your UI can actually be in, give each one only the data it owns, and let the compiler enforce the rest.',
+        text: 'Rule of thumb: if you find yourself writing isLoading && !error && data, the state wants to be a discriminated union. Name the states your UI can actually be in, give each one only the data it owns, and let the compiler enforce the rest. The few extra lines of types pay for themselves the first time a new state is added.',
       },
     ],
   },
@@ -398,6 +411,10 @@ export const useAppDispatch = useDispatch.withTypes<AppDispatch>()`,
         type: 'p',
         text: 'The cost is more concepts and more files. That cost pays off when many developers touch the same state, when you need to trace exactly which action changed what, or when complex flows benefit from middleware.',
       },
+      {
+        type: 'p',
+        text: 'Zustand and Redux share one property that matters more than API style: components subscribe with selectors, so a change to the cart doesn’t re-render a component that only reads the user’s name. That is the main practical difference from Context, and it is why moving fast-changing values out of a large Context is often the first performance fix in a growing app.',
+      },
       { type: 'h2', id: 'decision-guide', text: 'A simple decision guide' },
       {
         type: 'ul',
@@ -418,7 +435,7 @@ export const useAppDispatch = useDispatch.withTypes<AppDispatch>()`,
     title: 'React Server Components vs Client Components in the Next.js App Router',
     seoTitle: 'Next.js Server vs Client Components: When to Use Which',
     description:
-      'How Server and Client Components differ in the Next.js App Router, where to put the use client boundary, and patterns that keep JavaScript bundles small.',
+      'How Server and Client Components differ in the Next.js App Router, where to put use client, and patterns that keep your JavaScript bundle small.',
     published: D,
     updated: D,
     tags: ['Next.js', 'React', 'Performance'],
@@ -492,6 +509,10 @@ export function AddToCartButton({ productId }: { productId: string }) {
         type: 'p',
         text: 'Props crossing from a Server Component into a Client Component must be serializable: strings, numbers, plain objects, arrays, Dates and promises are fine; functions and class instances are not. The exception is Server Actions, which can be passed because they are references to server functions.',
       },
+      {
+        type: 'p',
+        text: 'A common surprise is that Client Components still render on the server for the first request. \'use client\' doesn’t mean “client-only”; it means “this code also ships to the browser and hydrates there”. Code that reads window at module level or during render will still fail on the server, so browser-only work belongs in effects or event handlers. Keeping that rule in mind avoids most hydration errors.',
+      },
       { type: 'h2', id: 'children-pattern', text: 'Passing Server Components through Client Components' },
       {
         type: 'p',
@@ -544,7 +565,7 @@ export function Collapsible({ title, children }: { title: string; children: Reac
     title: 'Next.js Server Actions with forms and Zod validation',
     seoTitle: 'Next.js Server Actions Form Validation with Zod',
     description:
-      'Build a form in Next.js with a Server Action, validate it with Zod, return field errors with useActionState and show pending state. Full TypeScript code.',
+      'Build a Next.js form with a Server Action and Zod: validate on the server, return field errors with useActionState and show a pending state.',
     published: D,
     updated: D,
     tags: ['Next.js', 'React', 'TypeScript', 'Zod'],
@@ -582,6 +603,10 @@ export type ContactInput = z.infer<typeof contactSchema>`,
       {
         type: 'p',
         text: 'FormData values arrive as strings (or files), so convert them to a plain object and run safeParse. On failure, return the field errors instead of throwing; the form will render them. On success, do the work, then revalidate or redirect.',
+      },
+      {
+        type: 'p',
+        text: 'If the action changes data shown elsewhere — a list of messages on an admin page, say — call revalidatePath(\'/admin/messages\') or revalidateTag before redirecting, so the next render doesn’t show stale cached data.',
       },
       {
         type: 'code',
@@ -623,6 +648,10 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
         text: 'useActionState, from React 19, wraps the action so it receives the previous state and returns the next one. It gives you the current state, a wrapped action to pass to the form, and an isPending flag.',
       },
       {
+        type: 'p',
+        text: 'isPending is true from the moment the form is submitted until the action’s result has been applied, which makes it the right flag for disabling the button and preventing double submissions. If a deeply nested submit button needs the pending state without props, useFormStatus from react-dom reads it from the closest parent form.',
+      },
+      {
         type: 'code',
         lang: 'tsx',
         code: `// app/contact/contact-form.tsx
@@ -658,6 +687,11 @@ export function ContactForm() {
       {
         type: 'p',
         text: 'One detail to know: in React 19, a form whose action is a function has its uncontrolled fields reset after the action finishes — including when the action returned validation errors. To keep what the user typed, return the submitted values in the state and use them as defaultValue, or validate on the client as well so most errors never reach the server.',
+      },
+      { type: 'h2', id: 'client-validation', text: 'Validating on the client too' },
+      {
+        type: 'p',
+        text: 'Because the schema is plain TypeScript, the same contactSchema can run in the browser. Validating on blur or submit before calling the action gives instant feedback and saves a round trip for obvious mistakes, while the server check remains the source of truth. react-hook-form with zodResolver is one way to do this; for a small form, calling contactSchema.safeParse in the submit handler before the action runs is enough.',
       },
       { type: 'h2', id: 'security', text: 'Treat every action as a public endpoint' },
       {
@@ -744,6 +778,10 @@ export default function DashboardError({
         type: 'p',
         text: 'In production, errors thrown in Server Components are sent to the client with a generic message and a digest — a hash you can match against server logs. This avoids leaking internals. Don’t design an error UI that depends on error.message coming from the server.',
       },
+      {
+        type: 'p',
+        text: 'To make the digest useful, log server errors with enough context to search for them. Next.js also supports an instrumentation.ts file with an onRequestError hook for reporting server errors centrally, which pairs well with showing the digest to users as a reference they can quote to support.',
+      },
       { type: 'h2', id: 'global-error', text: 'global-error.tsx: the last line of defence' },
       {
         type: 'p',
@@ -802,6 +840,10 @@ export default function ProductNotFound() {
         type: 'p',
         text: 'Like redirect(), notFound() works by throwing a special error, so don’t call it inside a try block whose catch swallows everything.',
       },
+      {
+        type: 'p',
+        text: 'Choosing between the two is about intent. If the user asked for something that doesn’t exist, call notFound(). If something that should have worked failed, let it throw and let error.tsx handle it.',
+      },
       { type: 'h2', id: 'layering', text: 'A sensible setup' },
       {
         type: 'ul',
@@ -820,7 +862,7 @@ export default function ProductNotFound() {
   {
     slug: 'react-infinite-scroll-intersection-observer',
     title: 'Infinite scroll in React with IntersectionObserver, no library needed',
-    seoTitle: 'React Infinite Scroll with IntersectionObserver (No Library)',
+    seoTitle: 'Infinite Scroll in React with IntersectionObserver',
     description:
       'Build infinite scroll in React with IntersectionObserver and a sentinel element: cursor paging, avoiding duplicate loads, errors and accessibility.',
     published: D,
@@ -835,7 +877,7 @@ export default function ProductNotFound() {
       { type: 'h2', id: 'how-it-works', text: 'The sentinel pattern' },
       {
         type: 'p',
-        text: 'IntersectionObserver calls you back when an element starts or stops intersecting a root — the viewport by default. The browser does the geometry itself and notifies you asynchronously, so none of your code runs on every scroll event. The element you observe is called a sentinel: an invisible div after the list. When it becomes visible, the user is near the end, so you fetch more.',
+        text: 'IntersectionObserver calls you back when an element starts or stops intersecting a root — the viewport by default. The browser does the geometry itself and notifies you asynchronously, so none of your code runs on every scroll event. The callback receives a list of entries; with a single observed element, entries[0].isIntersecting tells you whether it is currently in view. The element you observe is called a sentinel: an invisible div after the list. When it becomes visible, the user is near the end, so you fetch more.',
       },
       {
         type: 'p',
@@ -926,10 +968,18 @@ export function ProductFeed() {
         type: 'p',
         text: 'Stopping observation on error matters: without it, a failing endpoint would be retried in a tight loop every time the sentinel is visible. Showing a retry button hands control back to the user.',
       },
+      {
+        type: 'p',
+        text: 'Two guards work together against duplicate loads: the ref stops overlapping requests, and because the cursor lives in state, each new loadMore asks for the page after the one just received. Deduplicating items by id when appending is a cheap extra safety net if your API can ever return overlapping pages.',
+      },
       { type: 'h2', id: 'scroll-containers', text: 'Inside a scrollable container' },
       {
         type: 'p',
         text: 'If the list scrolls inside a fixed-height panel rather than the page, pass that element as root: new IntersectionObserver(callback, { root: containerRef.current, rootMargin: \'400px\' }). Without it, the observer measures against the viewport, and the sentinel can be “visible” while hidden inside the panel’s overflow.',
+      },
+      {
+        type: 'p',
+        text: 'Callback refs are an alternative to the effect. React 19 lets a callback ref return a cleanup function, so you can create the observer when the sentinel mounts and disconnect it when it unmounts in one place. The effect version is easier to follow when the observer depends on several values, which is why it is used here.',
       },
       { type: 'h2', id: 'production-tips', text: 'Things to get right in production' },
       {
@@ -951,7 +1001,7 @@ export function ProductFeed() {
     title: 'Type-safe React forms with react-hook-form and Zod',
     seoTitle: 'React Hook Form with Zod and TypeScript (zodResolver)',
     description:
-      'Build type-safe React forms with react-hook-form, Zod and zodResolver: schema-driven validation, error messages, number fields, cross-field rules and server errors.',
+      'Type-safe React forms with react-hook-form, Zod and zodResolver: validation, error messages, number fields, cross-field rules and server errors.',
     published: D,
     updated: D,
     tags: ['React', 'TypeScript', 'Zod', 'Forms'],
@@ -970,6 +1020,10 @@ export function ProductFeed() {
       {
         type: 'p',
         text: '@hookform/resolvers contains adapters for several validation libraries; zodResolver is the one for Zod. Recent versions of the resolvers package support both Zod 3 and Zod 4. The examples below use Zod 4 syntax.',
+      },
+      {
+        type: 'p',
+        text: 'Why not validate by hand? Hand-written checks spread rules across change handlers and duplicate the type definition. With a schema, the rules live in one place, the TypeScript type is derived from them, and the same schema can validate the request again on the server.',
       },
       { type: 'h2', id: 'basic-form', text: 'A schema-driven form' },
       {
@@ -1027,6 +1081,10 @@ export function ProductEditor() {
   )
 }`,
       },
+      {
+        type: 'p',
+        text: 'A few things happen here without extra code. errors is typed from the schema, so errors.price exists and a typo such as errors.prise is a compile error. isSubmitting stays true while the async onSubmit runs, which is enough to disable the button and stop double submissions. And because inputs are registered rather than controlled, typing doesn’t re-render the form on every keystroke; it re-renders when form state you read, such as errors, changes.',
+      },
       { type: 'h2', id: 'numbers', text: 'Number inputs and valueAsNumber' },
       {
         type: 'p',
@@ -1050,6 +1108,10 @@ export function ProductEditor() {
     path: ['confirm'],          // shows under the confirm field
   })`,
       },
+      {
+        type: 'p',
+        text: 'The object-level refine runs only after the individual fields are valid, so the mismatch message won’t appear while the password itself is still too short. That is usually the behaviour users expect: one clear message at a time, attached to the field they need to fix. If you need several cross-field issues at once, superRefine lets you add each issue with its own path.',
+      },
       { type: 'h2', id: 'controlled-inputs', text: 'Controlled components with Controller' },
       {
         type: 'p',
@@ -1070,6 +1132,10 @@ export function ProductEditor() {
     </>
   )}
 />`,
+      },
+      {
+        type: 'p',
+        text: 'When one part of the form depends on another — showing a tax ID field only for business customers, for example — read the value with useWatch. Using it in a small child component means only that component re-renders when the watched value changes.',
       },
       { type: 'h2', id: 'server-errors', text: 'Showing errors from the server' },
       {
@@ -1097,6 +1163,7 @@ export function ProductEditor() {
         type: 'ul',
         items: [
           'Always pass defaultValues; it avoids uncontrolled-to-controlled warnings and makes reset() predictable.',
+          'After loading an existing record, call reset(values) so the form starts from server data and isDirty reflects real edits.',
           'Choose when to validate with the mode option: onSubmit (default), onBlur, onChange or onTouched.',
           'Share the schema with the server and validate again there — client validation is for user experience, not security.',
           'Use the inferred type everywhere (API calls, tests) instead of writing the form type by hand.',
@@ -1111,7 +1178,7 @@ export function ProductEditor() {
     title: 'Code splitting in Next.js with next/dynamic and React.lazy',
     seoTitle: 'Next.js Code Splitting with next/dynamic and React.lazy',
     description:
-      'Lazy load heavy components in Next.js with next/dynamic and React.lazy: loading states, ssr: false, named exports, loading on interaction and pitfalls.',
+      'Lazy load heavy components in Next.js with next/dynamic and React.lazy: loading states, ssr: false, named exports and loading on interaction.',
     published: D,
     updated: D,
     tags: ['Next.js', 'React', 'Performance'],
@@ -1183,6 +1250,10 @@ export const StoreMap = dynamic(() => import('./store-map'), {
 
 // app/stores/page.tsx (Server Component) can now render <StoreMap />`,
       },
+      {
+        type: 'p',
+        text: 'Reach for ssr: false only when a component truly can’t render on the server. The server then sends only the placeholder, so that content is missing from the initial HTML, appears later and is invisible to crawlers that don’t run JavaScript. If the problem is a single browser API call, moving it into an effect is usually the better fix.',
+      },
       { type: 'h2', id: 'on-interaction', text: 'Loading on interaction' },
       {
         type: 'p',
@@ -1234,6 +1305,10 @@ export function Dashboard() {
     </Suspense>
   )
 }`,
+      },
+      {
+        type: 'p',
+        text: 'Both approaches produce the same kind of separate chunk; they differ only in how loading states and server rendering are configured.',
       },
       { type: 'h2', id: 'pitfalls', text: 'Pitfalls and checks' },
       {

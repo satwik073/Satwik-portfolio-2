@@ -52,6 +52,18 @@ export const TOPICS: { tag: string; title: string; intro: string }[] = [
       'Building APIs with FastAPI for real front ends: pagination, AG Grid server-side endpoints, data access with PostgreSQL, CORS with a Next.js app and API design that front-end teams enjoy using.',
   },
   {
+    tag: 'SQL',
+    title: 'SQL and PostgreSQL articles',
+    intro:
+      'Database work from the front end’s point of view: PostgreSQL indexes for sorting and filtering, reading EXPLAIN plans, keyset pagination, async SQLAlchemy with FastAPI and avoiding N+1 queries in Prisma.',
+  },
+  {
+    tag: 'Python',
+    title: 'Python articles and tutorials',
+    intro:
+      'Python for web back ends: FastAPI endpoints that serve data grids, pagination, async database access, CORS and background work — written for developers who also own the front end.',
+  },
+  {
     tag: 'Performance',
     title: 'Web performance articles',
     intro:

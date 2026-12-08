@@ -61,7 +61,7 @@ export default function Home() {
           <div className='flex items-center justify-between'>
             <div className='flex items-center gap-3'>
               <div className='relative h-11 w-11 overflow-hidden rounded-full border border-line'>
-                <Image src={PROFILE.photo} alt='Portrait of Satwik Kanhere, software engineer in Bengaluru' fill sizes='44px' priority className='object-cover' />
+                <Image src={PROFILE.photo} alt='Portrait of Satwik Kanhere, software engineer in Bengaluru' fill sizes='44px' loading='eager' className='object-cover' />
               </div>
               <p className='flex items-center gap-2 text-[13px] text-ink-2'>
                 <span className='pulse-dot' aria-hidden /> {PROFILE.status}
