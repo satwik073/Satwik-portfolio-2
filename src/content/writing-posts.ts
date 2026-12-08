@@ -97,9 +97,9 @@ interface Product {
   {
     slug: 'migrating-wordpress-php-to-nextjs',
     title: 'Migrating a legacy PHP/WordPress platform to Next.js, one flow at a time',
-    seoTitle: 'Migrate WordPress/PHP to Next.js Without a Big Rewrite',
+    seoTitle: 'WordPress to Next.js Migration: Step-by-Step Guide',
     description:
-      'Move a WordPress or PHP site to Next.js one flow at a time: proxy old routes with rewrites, rebuild pages as React components, and keep your SEO.',
+      'WordPress to Next.js migration without a big rewrite: proxy old routes with rewrites, rebuild pages in React one flow at a time, and keep your SEO.',
     published: D,
     updated: D,
     tags: ['Next.js', 'React', 'WordPress', 'PHP', 'Migration'],
@@ -519,9 +519,9 @@ export function forTenant(tenantId: string) {
   {
     slug: 'browser-code-ide-webcontainers-nextjs',
     title: 'Building an AI code IDE in the browser with Next.js and WebContainers',
-    seoTitle: 'Build a Browser Code IDE with WebContainers and Next.js',
+    seoTitle: 'Build a Replit-Style AI Code IDE in the Browser (Next.js)',
     description:
-      'Run Node.js in the browser with WebContainers and Next.js: boot, mount files, npm install, live preview, the COOP/COEP headers, and AI background jobs.',
+      'Build a Replit-style AI code IDE in the browser with Next.js and WebContainers: run Node.js, npm install, live preview, COOP/COEP headers and AI jobs.',
     published: D,
     updated: D,
     tags: ['Next.js', 'WebContainers', 'AI', 'Developer tools', 'MCP'],
