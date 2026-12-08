@@ -34,6 +34,7 @@ export type Post = {
 
 import { MORE_POSTS } from './writing-posts'
 import { BATCH_2 } from './writing-posts-2'
+import { BATCH_3 } from './writing-posts-3'
 
 const FIRST_POSTS: Post[] = [
   {
@@ -183,7 +184,7 @@ async def rows(req: RowsRequest):
   },
 ]
 
-export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2]
+export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2, ...BATCH_3]
 
 export const PUBLISHED_POSTS = POSTS.filter((p) => !p.draft)
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)
