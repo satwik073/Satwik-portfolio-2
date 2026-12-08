@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "indexnow": "node scripts/indexnow.mjs",
-    "export:articles": "node --import ./scripts/register-ts.mjs scripts/export-articles.mts"
+    "export:articles": "node --import ./scripts/register-ts.mjs scripts/export-articles.mts",
+    "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

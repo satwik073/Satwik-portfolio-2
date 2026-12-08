@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   verification: { google: GOOGLE_SITE_VERIFICATION },
   manifest: '/manifest.json',
   icons: {
-    icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }],
-    apple: '/apple-touch-icon.png',
+    icon: [{ url: '/favicon.ico?v=2', sizes: 'any' }, { url: '/icon-192.png?v=2', type: 'image/png', sizes: '192x192' }],
+    apple: '/apple-touch-icon.png?v=2',
   },
   other: {
     'geo.region': PROFILE.location.regionCode,
