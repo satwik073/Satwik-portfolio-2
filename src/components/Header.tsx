@@ -9,12 +9,12 @@ export default function Header() {
   return (
     <header className='fixed inset-x-0 top-0 z-50 bg-paper/85 backdrop-blur-xl'>
       <div className='wrap grid h-[72px] grid-cols-[1fr_auto] items-center gap-6 sm:grid-cols-[1fr_auto_1fr]'>
-        <Link href='/' className='justify-self-start font-serif text-[22px] leading-none' aria-label={`${PROFILE.name} — home`}>
+        <Link href='/' className='justify-self-start whitespace-nowrap font-serif text-[20px] leading-none lg:text-[22px]' aria-label={`${PROFILE.name} — home`}>
           {PROFILE.name}
         </Link>
 
         <nav aria-label='Primary' className='hidden sm:block'>
-          <ul className='flex items-center gap-8 text-[15px] font-normal'>
+          <ul className='flex items-center gap-4 text-[14px] font-normal lg:gap-8 lg:text-[15px]'>
             {LINKS.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className='text-ink/80 transition-colors duration-300 hover:text-ink'>
@@ -28,7 +28,7 @@ export default function Header() {
         <div className='flex items-center justify-self-end gap-2'>
           <A11yMenu />
           <ThemePicker />
-          <Link href='/hire' className='btn btn-solid hidden h-10 px-5 text-[14px] sm:inline-flex'>
+          <Link href='/hire' className='btn btn-solid hidden h-10 whitespace-nowrap px-4 text-[14px] sm:inline-flex lg:px-5'>
             Hire me
           </Link>
 

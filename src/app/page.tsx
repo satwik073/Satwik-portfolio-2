@@ -9,6 +9,7 @@ import ThemePicker from '@/components/ThemePicker'
 import A11yMenu from '@/components/A11yMenu'
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
 import { WIZCOMMERCE_POINT_CASES, WORK } from '@/content/work'
+import { FEATURED_POSTS } from '@/content/writing'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
 
 const TITLE = 'Satwik Kanhere — Software Engineer in Bengaluru | Next.js & React'
@@ -25,6 +26,7 @@ export const dynamic = 'force-static'
 
 const SECTIONS = [
   { id: 'work', label: 'Work' },
+  { id: 'writing', label: 'Writing' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
@@ -140,6 +142,20 @@ export default function Home() {
                 <ProjectCover key={w.slug} w={w} />
               ))}
             </div>
+          </Section>
+
+          <Section id='writing' title='Writing' aside={<Link href='/writing' className='link text-[14px] text-ink-2 hover:text-ink'>All articles →</Link>}>
+            <ul className='divide-y divide-line border-y border-line'>
+              {FEATURED_POSTS.map((post) => (
+                <li key={post.slug} className='reveal'>
+                  <Link href={`/writing/${post.slug}`} className='group block py-5'>
+                    <span className='block text-[13px] text-ink-2'>{post.tags.slice(0, 3).join(' · ')}</span>
+                    <span className='mt-1 block text-[18px] leading-snug text-ink group-hover:text-accent'>{post.title}</span>
+                    <span className='mt-1 block text-[14px] leading-[1.6] text-ink-2'>{post.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Section>
 
           <Section id='experience' title='Experience'>

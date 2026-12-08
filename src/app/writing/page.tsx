@@ -1,9 +1,12 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
-import { PUBLISHED_POSTS } from '@/content/writing'
+import { PUBLISHED_POSTS as ALL_POSTS } from '@/content/writing'
 import { absoluteUrl } from '@/content/profile'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
+
+// Newest first, so fresh articles lead the index.
+const PUBLISHED_POSTS = [...ALL_POSTS].sort((a, b) => b.published.localeCompare(a.published))
 
 const TITLE = 'Writing — Engineering Notes'
 const DESCRIPTION =

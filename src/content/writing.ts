@@ -33,17 +33,18 @@ export type Post = {
 }
 
 import { MORE_POSTS } from './writing-posts'
+import { BATCH_2 } from './writing-posts-2'
 
 const FIRST_POSTS: Post[] = [
   {
     slug: 'ag-grid-server-side-row-model-guide',
-    title: 'Ag-Grid Server-Side Row Model: a practical guide for 500K+ rows',
-    seoTitle: 'Ag-Grid SSRM Guide for 500K+ Rows',
+    title: 'AG Grid Server-Side Row Model (SSRM): a practical tutorial for 500K+ rows',
+    seoTitle: 'AG Grid Server-Side Row Model (SSRM) Tutorial: 500K+ Rows',
     description:
-      'How to use Ag-Grid’s Server-Side Row Model for huge datasets: the datasource contract, server-side sorting and filtering, block caching and API design.',
+      'Step-by-step AG Grid SSRM tutorial with React and FastAPI code: the datasource, server-side sorting and filtering, and cache settings for 500K+ rows.',
     published: '2026-11-29',
     updated: '2026-11-29',
-    tags: ['Ag-Grid', 'React', 'TypeScript', 'FastAPI', 'Performance'],
+    tags: ['AG Grid', 'React', 'TypeScript', 'FastAPI', 'Performance'],
     relatedCase: 'ag-grid-ssrm-500k-records',
     draft: false,
     body: [
@@ -182,10 +183,37 @@ async def rows(req: RowsRequest):
   },
 ]
 
-export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS]
+export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2]
 
 export const PUBLISHED_POSTS = POSTS.filter((p) => !p.draft)
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)
+
+/** Related reading: articles sharing tags or the same case study, best matches first. */
+export function relatedPosts(slug: string, n = 3) {
+  const self = getPost(slug)
+  if (!self) return []
+  return PUBLISHED_POSTS.filter((p) => p.slug !== slug)
+    .map((p) => ({
+      p,
+      score: p.tags.filter((t) => self.tags.includes(t)).length + (self.relatedCase && p.relatedCase === self.relatedCase ? 2 : 0),
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, n)
+    .map((x) => x.p)
+}
+
+/** Articles to feature on the homepage, in order (skipped if unpublished). */
+export const FEATURED_POSTS = [
+  'ag-grid-server-side-row-model-guide',
+  'ag-grid-infinite-vs-server-side-row-model',
+  'nextjs-perfect-pagespeed-100-score',
+  'dnd-kit-kanban-board-react-typescript',
+  'multi-tenant-saas-nextjs-prisma',
+  'react-optimistic-ui-useoptimistic-rollback',
+]
+  .map((s) => PUBLISHED_POSTS.find((p) => p.slug === s))
+  .filter((p): p is Post => Boolean(p))
 
 /** The published article that expands on a case study, if any. */
 export const postForCase = (caseSlug: string) => PUBLISHED_POSTS.find((p) => p.relatedCase === caseSlug)

@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd'
 import Haze from '@/components/Haze'
 import ProjectCover from '@/components/ProjectCover'
 import { PROFILE } from '@/content/profile'
-import { POSTS, getPost, type Block } from '@/content/writing'
+import { POSTS, getPost, relatedPosts, type Block } from '@/content/writing'
 import { getCaseStudy } from '@/content/work'
 import { blogPostingSchema, breadcrumbSchema, graph, pageMetadata } from '@/lib/seo'
 
@@ -17,7 +17,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = getPost((await params).slug)
   if (!p) return {}
-  const meta = pageMetadata({ title: p.seoTitle, description: p.description, path: `/writing/${p.slug}`, type: 'article', image: `/writing/${p.slug}/opengraph-image` })
+  // Articles compete on technical searches, so the title is pure topic (no name suffix) to fit Google's ~60 chars.
+  const meta = pageMetadata({ title: p.seoTitle, absoluteTitle: true, description: p.description, path: `/writing/${p.slug}`, type: 'article', image: `/writing/${p.slug}/opengraph-image` })
   // Drafts are reachable for review but never indexed.
   return p.draft ? { ...meta, robots: { index: false, follow: false } } : meta
 }
@@ -112,6 +113,24 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
             <div className='mt-12'>{p.body.map((b, i) => renderBlock(b, i))}</div>
           </article>
+
+          {relatedPosts(p.slug).length > 0 && (
+            <section aria-labelledby='keep-reading' className='mx-auto mt-20 max-w-[760px] border-t border-line pt-10'>
+              <h2 id='keep-reading' className='h-sub'>
+                Keep reading
+              </h2>
+              <ul className='mt-6 divide-y divide-line border-y border-line'>
+                {relatedPosts(p.slug).map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/writing/${r.slug}`} className='group block py-5'>
+                      <span className='block text-[17px] text-ink group-hover:text-accent'>{r.title}</span>
+                      <span className='mt-1 block text-[14px] leading-[1.6] text-ink-2'>{r.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {related && (
             <section aria-labelledby='related-case' className='mx-auto mt-20 max-w-[760px] border-t border-line pt-10'>

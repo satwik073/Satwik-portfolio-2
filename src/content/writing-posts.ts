@@ -12,9 +12,9 @@ export const MORE_POSTS: Post[] = [
   {
     slug: 'building-a-pim-admin-in-react',
     title: 'Building a PIM admin in React for 100K+ SKU catalogs',
-    seoTitle: 'Building a PIM Admin in React',
+    seoTitle: 'Build a PIM Admin in React: Variants, Attributes, Media',
     description:
-      'How to design a Product Information Management admin in React for 100K+ SKU catalogs: flexible attributes, variants, media and bulk editing that scales.',
+      'How to build a Product Information Management (PIM) admin in React for 100K+ SKUs: attribute schemas, variants, media upload and bulk editing.',
     published: D,
     updated: D,
     tags: ['React', 'TypeScript', 'PIM', 'E-commerce', 'Data modeling'],
@@ -97,9 +97,9 @@ interface Product {
   {
     slug: 'migrating-wordpress-php-to-nextjs',
     title: 'Migrating a legacy PHP/WordPress platform to Next.js, one flow at a time',
-    seoTitle: 'PHP/WordPress to Next.js Migration',
+    seoTitle: 'Migrate WordPress/PHP to Next.js Without a Big Rewrite',
     description:
-      'An incremental way to migrate a legacy PHP/WordPress platform to Next.js: proxy unmigrated routes, rebuild flows as React components, keep SEO intact.',
+      'Move a WordPress or PHP site to Next.js one flow at a time: proxy old routes with rewrites, rebuild pages as React components, and keep your SEO.',
     published: D,
     updated: D,
     tags: ['Next.js', 'React', 'WordPress', 'PHP', 'Migration'],
@@ -169,9 +169,9 @@ export default {
   {
     slug: 'building-a-kanban-board-in-react',
     title: 'Building a real-time drag-and-drop Kanban board in React',
-    seoTitle: 'Real-Time Kanban Board in React',
+    seoTitle: 'React Kanban Board Tutorial: Drag and Drop Like Trello',
     description:
-      'How to build a Kanban board like Jira or Trello in React and TypeScript: drag and drop, stable card ordering, optimistic moves and real-time sync.',
+      'Build a Jira/Trello-style Kanban board in React and TypeScript: drag and drop, card ordering with fractional ranks, optimistic moves and real-time sync.',
     published: D,
     updated: D,
     tags: ['React', 'TypeScript', 'Kanban', 'Drag and drop', 'Real-time'],
@@ -240,9 +240,9 @@ function rankBetween(before?: number, after?: number): number {
   {
     slug: 'multi-cart-nextjs-fastapi-optimistic-updates',
     title: 'Multi-cart with Next.js and FastAPI: optimistic updates at 1,000+ items',
-    seoTitle: 'Multi-Cart with Next.js & FastAPI',
+    seoTitle: 'Multiple Carts in Next.js + FastAPI with Optimistic UI',
     description:
-      'Designing multi-cart for B2B commerce with Next.js, TypeScript and FastAPI: the data model, optimistic updates, and keeping 1,000+ line items fast.',
+      'Build multi-cart for B2B e-commerce with Next.js and FastAPI: the data model, idempotent APIs, optimistic updates and rendering 1,000+ cart items.',
     published: D,
     updated: D,
     tags: ['Next.js', 'TypeScript', 'FastAPI', 'E-commerce', 'Optimistic UI'],
@@ -318,9 +318,9 @@ async def set_quantity(cart_id: str, product_id: str, body: SetQuantity):
   {
     slug: 'content-hashing-cache-busting-cdn-gcp',
     title: 'Content hashing, cache-busting and CDN caching: how we cut page loads by 65%',
-    seoTitle: 'Cache-Busting & CDN Caching on GCP',
+    seoTitle: 'Cache-Busting and Content Hashing: Cut Page Load by 65%',
     description:
-      'How content hashing, cache-busting and CDN caching on GCP cut page-load time by 65% across 80+ enterprise client sites — headers, rules and pitfalls.',
+      'Cache static assets forever and still deploy instantly: content hashing, Cache-Control headers and CDN caching on GCP, with the exact headers to use.',
     published: D,
     updated: D,
     tags: ['Performance', 'GCP', 'CDN', 'Caching', 'Web vitals'],
@@ -384,9 +384,9 @@ Cache-Control: no-cache`,
   {
     slug: 'designing-ui-for-ai-generation-jobs',
     title: 'Designing product UX for slow, uncertain AI generation',
-    seoTitle: 'UX for AI Image & Video Generation',
+    seoTitle: 'UX Patterns for AI Image and Video Generation Apps',
     description:
-      'Patterns for AI image and video generation products: async jobs, progress, refresh-safe state, retries and history — lessons from building AI Web Studio.',
+      'How to design AI image and video generation UIs: async jobs, honest progress, refresh-safe state, retries and history. Patterns from a real product.',
     published: D,
     updated: D,
     tags: ['AI', 'Next.js', 'React', 'UX', 'Async jobs'],
@@ -447,9 +447,9 @@ type Generation = {
   {
     slug: 'multi-tenant-saas-nextjs-prisma',
     title: 'Multi-tenant SaaS with Next.js and Prisma: subdomains, sub-accounts and data isolation',
-    seoTitle: 'Multi-Tenant SaaS with Next.js & Prisma',
+    seoTitle: 'Multi-Tenant SaaS in Next.js: Subdomains, Prisma, Roles',
     description:
-      'How Arobix handles multi-tenancy with Next.js, Prisma and MySQL: tenant routing by subdomain, scoped queries, roles, and monitoring with Sentry.',
+      'Build a multi-tenant SaaS with Next.js and Prisma: route tenants by subdomain, scope every query by tenant, and handle roles and invites. With code.',
     published: D,
     updated: D,
     tags: ['Next.js', 'Prisma', 'MySQL', 'SaaS', 'Multi-tenancy'],
@@ -519,9 +519,9 @@ export function forTenant(tenantId: string) {
   {
     slug: 'browser-code-ide-webcontainers-nextjs',
     title: 'Building an AI code IDE in the browser with Next.js and WebContainers',
-    seoTitle: 'Browser AI Code IDE with WebContainers',
+    seoTitle: 'Build a Browser Code IDE with WebContainers and Next.js',
     description:
-      'How Flux runs a full code IDE in the browser with Next.js and WebContainers: booting Node in a tab, required headers, and AI generation as background jobs.',
+      'Run Node.js in the browser with WebContainers and Next.js: boot, mount files, npm install, live preview, the COOP/COEP headers, and AI background jobs.',
     published: D,
     updated: D,
     tags: ['Next.js', 'WebContainers', 'AI', 'Developer tools', 'MCP'],
