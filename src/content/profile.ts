@@ -58,7 +58,7 @@ export const LINKS = {
   x: 'https://x.com/satwikkanhere',
   /** Add your Instagram username here (e.g. 'satwik.dev') — it then appears in the hire bar, footer and Hire page. */
   instagram: '' as string,
-  arobix: 'https://assembly-stack.vercel.app',
+  arobix: 'https://arobix.vercel.app',
   flux: 'https://flux-code.vercel.app',
   springer: 'https://link.springer.com/chapter/10.1007/978-981-97-0327-2_37',
 } as const
