@@ -6,7 +6,7 @@ import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
 const TITLE = 'Contact Satwik Kanhere — Software Engineer, Bengaluru'
 const DESCRIPTION =
-  'Contact Satwik Kanhere, software engineer in Bengaluru, for full-time, contract or collaboration work in Next.js, React, TypeScript and FastAPI.'
+  'Contact Satwik Kanhere, software engineer in Bengaluru, about full-time or contract roles in Next.js, React, TypeScript and FastAPI.'
 
 export const metadata = pageMetadata({ title: TITLE, absoluteTitle: true, description: DESCRIPTION, path: '/contact', image: '/contact/opengraph-image' })
 export const dynamic = 'force-static'
@@ -42,7 +42,7 @@ export default function ContactPage() {
             </span>
           }
           title='Contact'
-          lede='I’m a software engineer in Bengaluru, currently SDE 1 at WizCommerce, and open to full-time Software Engineer, frontend and full-stack roles — on-site in Bengaluru, hybrid or remote. I also take on contract work in Next.js, React, TypeScript and FastAPI. Send a note about the role, team or project and I’ll get back to you.'
+          lede='This inbox is for hiring. I’m a software engineer in Bengaluru, currently SDE 1 at WizCommerce, open to full-time Software Engineer, frontend and full-stack roles — on-site in Bengaluru, hybrid or remote — and to contract roles in Next.js, React, TypeScript and FastAPI. Share the role and team and I’ll reply within a day.'
         />
 
         <div className='wrap grid gap-16 lg:grid-cols-12'>

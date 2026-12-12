@@ -3,7 +3,9 @@
 import { useState } from 'react'
 import { PROFILE } from '@/content/profile'
 
-export const REASONS = ['Full-time role', 'Contract / freelance', 'Collaboration', 'Just saying hi'] as const
+/** This form is for hiring only — no general enquiries. */
+export const REASONS = ['Full-time role', 'Contract role', 'Referral / intro'] as const
+export const SENDERS = ['Recruiter / talent partner', 'Hiring manager', 'Engineering leader', 'Founder'] as const
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -12,6 +14,7 @@ const field =
 
 export default function ContactForm({ submitLabel = 'Send message' }: { submitLabel?: string }) {
   const [reason, setReason] = useState<(typeof REASONS)[number]>(REASONS[0])
+  const [sender, setSender] = useState<(typeof SENDERS)[number]>(SENDERS[0])
   const [status, setStatus] = useState<Status>('idle')
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -27,7 +30,8 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
         body: JSON.stringify({
           ...data,
           reason,
-          _subject: `Portfolio: ${reason} — ${data.name}${data.company ? ` (${data.company})` : ''}`,
+          sender,
+          _subject: `Hiring: ${reason} — ${data.name}${data.company ? ` (${data.company})` : ''} · ${sender}`,
           _template: 'table',
         }),
       })
@@ -52,23 +56,28 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
 
   return (
     <form onSubmit={onSubmit} className='space-y-10'>
-      <fieldset>
-        <legend className='label'>I’m reaching out about</legend>
-        <div className='mt-4 flex flex-wrap gap-2'>
-          {REASONS.map((r) => (
-            <button
-              key={r}
-              type='button'
-              aria-pressed={reason === r}
-              onClick={() => setReason(r)}
-              className={`rounded-[4px] border px-4 py-2 text-[14px] transition-colors ${
-                reason === r ? 'border-ink bg-ink text-paper' : 'border-line hover:border-ink'
-              }`}>
-              {r}
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      {[
+        { legend: 'I’m hiring for', options: REASONS, value: reason, set: setReason as (v: string) => void },
+        { legend: 'I’m a', options: SENDERS, value: sender, set: setSender as (v: string) => void },
+      ].map((g) => (
+        <fieldset key={g.legend}>
+          <legend className='label'>{g.legend}</legend>
+          <div className='mt-4 flex flex-wrap gap-2'>
+            {g.options.map((r) => (
+              <button
+                key={r}
+                type='button'
+                aria-pressed={g.value === r}
+                onClick={() => g.set(r)}
+                className={`rounded-[4px] border px-4 py-2 text-[14px] transition-colors ${
+                  g.value === r ? 'border-ink bg-ink text-paper' : 'border-line hover:border-ink'
+                }`}>
+                {r}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
 
       <div className='grid gap-10 sm:grid-cols-2'>
         <label className='block'>
@@ -76,19 +85,19 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
           <input name='name' required autoComplete='name' className={field} placeholder='Jane Doe' />
         </label>
         <label className='block'>
-          <span className='label'>Email</span>
+          <span className='label'>Work email</span>
           <input name='email' type='email' required autoComplete='email' className={field} placeholder='jane@company.com' />
         </label>
       </div>
 
       <div className='grid gap-10 sm:grid-cols-2'>
         <label className='block'>
-          <span className='label'>Company (optional)</span>
-          <input name='company' autoComplete='organization' className={field} placeholder='Acme Inc.' />
+          <span className='label'>Company</span>
+          <input name='company' required autoComplete='organization' className={field} placeholder='Acme Inc.' />
         </label>
         <label className='block'>
           <span className='label'>Role or job link (optional)</span>
-          <input name='role' className={field} placeholder='Senior Frontend Engineer · link' />
+          <input name='role' className={field} placeholder='SDE 2, Frontend · job link' />
         </label>
       </div>
 
@@ -99,7 +108,7 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
           required
           rows={5}
           className={`${field} resize-y`}
-          placeholder='Tell me about the role, team or project…'
+          placeholder='The role, team, location or remote, and next step…'
         />
       </label>
 

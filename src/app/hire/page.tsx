@@ -3,7 +3,8 @@ import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
 import ContactForm from '@/components/ContactForm'
 import CopyEmail from '@/components/CopyEmail'
-import { CHANNELS, EDUCATION, LINKS, PROFILE, STATS } from '@/content/profile'
+import { CHANNELS, EDUCATION, EXPERIENCE, LINKS, PROFILE, STATS } from '@/content/profile'
+import { PUBLISHED_POSTS } from '@/content/writing'
 import { WORK } from '@/content/work'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
@@ -35,6 +36,52 @@ const HIGHLIGHTS = [
   'page-load-65-percent-faster',
   'crm-kanban-board',
 ].map((slug) => WORK.find((w) => w.slug === slug)!)
+
+/** The 30-second scan a recruiter needs before forwarding a profile. */
+const AT_A_GLANCE: { k: string; v: string; href?: string }[] = [
+  { k: 'Current role', v: `${PROFILE.jobTitle}, ${PROFILE.company.name}` },
+  { k: 'Experience', v: `${PROFILE.yearsExperience} years building production web apps` },
+  { k: 'Based in', v: `${PROFILE.location.city}, India · IST` },
+  { k: 'Open to', v: 'Full-time · on-site, hybrid or remote' },
+  { k: 'Core stack', v: EXPERIENCE[0].stack.join(', ') },
+  { k: 'Education', v: `${EDUCATION.degree}, ${EDUCATION.short} (${EDUCATION.grade})` },
+  { k: 'Résumé', v: 'Download PDF', href: PROFILE.resumePdf },
+  { k: 'Response time', v: 'Usually within a day' },
+]
+
+/** For engineering leaders: what I add to a team, each backed by shipped work. */
+const STRENGTHS = [
+  {
+    title: 'Builds from zero to one',
+    text: 'Built the PIM admin for 100K+ SKU catalogs and a real-time CRM Kanban board from scratch, across three enterprise products.',
+    href: '/work/pim-admin-100k-skus',
+  },
+  {
+    title: 'Handles scale and speed',
+    text: 'Ag-Grid server-side workflows over 500K+ records, and a 65% faster page load across 80+ enterprise clients.',
+    href: '/work/ag-grid-ssrm-500k-records',
+  },
+  {
+    title: 'Modernises legacy safely',
+    text: 'Moved core flows of a legacy PHP/WordPress platform to Next.js one flow at a time, without a big-bang rewrite.',
+    href: '/work/php-wordpress-to-nextjs-migration',
+  },
+  {
+    title: 'Works across the stack',
+    text: 'Next.js and React front ends on FastAPI and Node.js back ends, with REST APIs, SQL and MongoDB.',
+    href: '/resume',
+  },
+  {
+    title: 'Keeps a team moving',
+    text: 'Scrum Master for a 9-member Agile team at Infosys across 4 sprint milestones: standups, code reviews and delivery tracking.',
+    href: '/about',
+  },
+  {
+    title: 'Explains clearly in writing',
+    text: `${PUBLISHED_POSTS.length} in-depth engineering articles and a Springer-published paper — useful for design docs, reviews and onboarding.`,
+    href: '/writing',
+  },
+]
 
 export default function HirePage() {
   const detail: Record<string, string> = {
@@ -85,6 +132,49 @@ export default function HirePage() {
         </PageHero>
 
         <div className='wrap space-y-24'>
+          {/* At a glance — for recruiters */}
+          <section aria-labelledby='glance'>
+            <h2 id='glance' className='h-section'>
+              At a glance
+            </h2>
+            <dl className='mt-8 grid overflow-hidden rounded-[6px] border border-line sm:grid-cols-2'>
+              {AT_A_GLANCE.map((r, i) => (
+                <div key={r.k} className={`flex flex-col gap-1 border-line p-5 ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''}`}>
+                  <dt className='text-[13px] text-ink-2'>{r.k}</dt>
+                  <dd className='text-[16px] text-ink'>
+                    {r.href ? (
+                      <a href={r.href} download className='link'>
+                        {r.v}
+                      </a>
+                    ) : (
+                      r.v
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          {/* For engineering leaders */}
+          <section aria-labelledby='bring'>
+            <h2 id='bring' className='h-section'>
+              What I bring to a team
+            </h2>
+            <ul className='mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3'>
+              {STRENGTHS.map((st) => (
+                <li key={st.title}>
+                  <Link href={st.href} className='card group flex h-full flex-col p-7'>
+                    <h3 className='text-[18px] text-ink'>{st.title}</h3>
+                    <p className='mt-3 text-[15px] leading-[1.65] text-ink-2'>{st.text}</p>
+                    <span className='mt-auto pt-5 text-[14px] text-ink-2 group-hover:text-ink'>
+                      See the work <span className='arrow'>↗</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* What I'm looking for */}
           <section aria-labelledby='looking-for'>
             <h2 id='looking-for' className='h-section'>
