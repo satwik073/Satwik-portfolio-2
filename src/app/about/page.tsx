@@ -1,7 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
+import { PORTRAIT_AVIF_DATA_URI } from '@/content/portrait-inline'
 import { BIO, EDUCATION, EXPERIENCE, PROFILE, SOCIALS } from '@/content/profile'
 import { experienceSchema, graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
@@ -38,14 +38,19 @@ export default function AboutPage() {
         />
         <div className='wrap grid gap-12 lg:grid-cols-12'>
           <div className='lg:col-span-4'>
-            <Image
-              src={PROFILE.photo}
-              alt='Satwik Kanhere, software engineer based in Bengaluru, India'
-              width={256}
-              height={256}
-              className='aspect-square w-full max-w-[320px] rounded-[6px] object-cover'
-              preload
-            />
+            {/* Portrait inlined as a tiny AVIF so it paints with the HTML (it is the LCP element); JPEG fallback. */}
+            <picture>
+              <source type='image/avif' srcSet={PORTRAIT_AVIF_DATA_URI} />
+              <img
+                src={PROFILE.photo}
+                alt='Satwik Kanhere, software engineer based in Bengaluru, India'
+                width={256}
+                height={256}
+                decoding='sync'
+                fetchPriority='high'
+                className='aspect-square w-full max-w-[320px] rounded-[6px] object-cover'
+              />
+            </picture>
             <dl className='mt-8 space-y-5 text-[15px]'>
               <div>
                 <dt className='label'>Now</dt>
