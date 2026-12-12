@@ -15,6 +15,8 @@ const ROLE_FOR_TAG: Record<string, string> = {
   'AG Grid': 'frontend-developer',
   Accessibility: 'frontend-developer',
   Prisma: 'full-stack-developer',
+  Docker: 'full-stack-developer',
+  JavaScript: 'frontend-developer',
 }
 
 /** "About the author" — who wrote this and why they're credible (E-E-A-T). */

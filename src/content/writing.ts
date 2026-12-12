@@ -19,7 +19,7 @@ export type Block =
 export type Post = {
   slug: string
   title: string
-  /** <title>, keep under ~45 chars (" · Satwik Kanhere" is appended) */
+  /** <title>, used as-is (no name suffix) — keep under 60 chars */
   seoTitle: string
   /** meta description, under ~155 chars */
   description: string
@@ -38,6 +38,9 @@ import { BATCH_3 } from './writing-posts-3'
 import { BATCH_4 } from './writing-posts-4'
 import { BATCH_5 } from './writing-posts-5'
 import { BATCH_6 } from './writing-posts-6'
+import { BATCH_7 } from './writing-posts-7'
+import { BATCH_8 } from './writing-posts-8'
+import { BATCH_9 } from './writing-posts-9'
 
 const FIRST_POSTS: Post[] = [
   {
@@ -187,7 +190,7 @@ async def rows(req: RowsRequest):
   },
 ]
 
-export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6]
+export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9]
 
 export const PUBLISHED_POSTS = POSTS.filter((p) => !p.draft)
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)

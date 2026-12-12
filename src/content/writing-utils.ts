@@ -40,6 +40,12 @@ export const TOPICS: { tag: string; title: string; intro: string }[] = [
       'React techniques that hold up in production: drag-and-drop Kanban boards, optimistic UI, virtualized lists, state management, forms and data fetching, and keeping large, data-heavy interfaces fast.',
   },
   {
+    tag: 'JavaScript',
+    title: 'JavaScript articles and tutorials',
+    intro:
+      'JavaScript fundamentals explained with runnable examples: the event loop and microtasks, closures, promises and async patterns, and the modern array methods — the concepts behind every React and Node.js codebase, and behind most interview questions.',
+  },
+  {
     tag: 'TypeScript',
     title: 'TypeScript articles and tutorials',
     intro:
