@@ -27,6 +27,13 @@ const WEBSITE_ID = `${SITE_URL}/#website`
  * URL — duplicate titles/descriptions are the most common reason a personal
  * site only ranks for its homepage.
  */
+/**
+ * Google wants schema dates as full ISO 8601 date-times with a timezone
+ * ("2025-01-01T00:00:00+05:30"), not bare dates — bare dates are flagged
+ * as "Invalid datetime value" in Search Console.
+ */
+export const isoDateTime = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+05:30` : d)
+
 export function pageMetadata({
   title,
   description,
@@ -206,9 +213,9 @@ export function webPageSchema({
     about: { '@id': PERSON_ID },
     ...(type === 'ProfilePage' && {
       mainEntity: { '@id': PERSON_ID },
-      dateCreated: CONTENT_DATES.created,
+      dateCreated: isoDateTime(CONTENT_DATES.created),
     }),
-    dateModified: CONTENT_DATES.updated,
+    dateModified: isoDateTime(CONTENT_DATES.updated),
     breadcrumb: breadcrumbSchema(crumbs),
   }
 }
@@ -229,7 +236,7 @@ export const publicationSchema = {
   author: { '@id': PERSON_ID },
   publisher: { '@type': 'Organization', name: 'Springer Nature', url: 'https://link.springer.com' },
   isPartOf: { '@type': 'Book', name: 'Artificial Intelligence and Sustainable Computing' },
-  datePublished: PUBLICATION.published,
+  datePublished: isoDateTime(PUBLICATION.published),
   pagination: PUBLICATION.pages,
   image: { '@type': 'ImageObject', url: absoluteUrl('/opengraph-image'), width: 1200, height: 630 },
   url: PUBLICATION.url,
@@ -249,8 +256,8 @@ export function caseStudySchema(w: CaseStudy) {
   const url = absoluteUrl(`/work/${w.slug}`)
   return {
     '@type': 'Article',
-    datePublished: CONTENT_DATES.created,
-    dateModified: CONTENT_DATES.updated,
+    datePublished: isoDateTime(CONTENT_DATES.created),
+    dateModified: isoDateTime(CONTENT_DATES.updated),
     '@id': `${url}#article`,
     headline: w.seoTitle,
     description: w.description,
@@ -274,8 +281,8 @@ export function blogPostingSchema(p: Post) {
     description: p.description,
     url,
     mainEntityOfPage: url,
-    datePublished: p.published,
-    dateModified: p.updated,
+    datePublished: isoDateTime(p.published),
+    dateModified: isoDateTime(p.updated),
     image: { '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 },
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },

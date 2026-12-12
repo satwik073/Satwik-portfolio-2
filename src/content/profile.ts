@@ -15,7 +15,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://satwik-kan
  * Real content dates for search engines (sitemap lastmod, schema dates).
  * Bump `updated` whenever you change what the site says.
  */
-export const CONTENT_DATES = { created: '2025-01-01', updated: '2026-11-29' } as const
+export const CONTENT_DATES = { created: '2025-01-01', updated: '2026-12-12' } as const
 
 export const absoluteUrl = (path = '/') => (path === '/' ? SITE_URL : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`)
 
