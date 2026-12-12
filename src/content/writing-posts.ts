@@ -169,9 +169,9 @@ export default {
   {
     slug: 'building-a-kanban-board-in-react',
     title: 'Building a real-time drag-and-drop Kanban board in React',
-    seoTitle: 'React Kanban Board Tutorial: Drag and Drop Like Trello',
+    seoTitle: 'React Kanban Board in TypeScript: Drag and Drop Tutorial',
     description:
-      'Build a Jira/Trello-style Kanban board in React and TypeScript: drag and drop, card ordering with fractional ranks, optimistic moves and real-time sync.',
+      'Build a React Kanban board in TypeScript like Trello or Jira: drag and drop, card ordering with fractional ranks, optimistic moves and real-time sync.',
     published: D,
     updated: D,
     tags: ['React', 'TypeScript', 'Kanban', 'Drag and drop', 'Real-time'],

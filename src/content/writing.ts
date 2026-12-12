@@ -46,9 +46,9 @@ const FIRST_POSTS: Post[] = [
   {
     slug: 'ag-grid-server-side-row-model-guide',
     title: 'AG Grid Server-Side Row Model (SSRM): a practical tutorial for 500K+ rows',
-    seoTitle: 'AG Grid Server-Side Row Model (SSRM) Tutorial: 500K+ Rows',
+    seoTitle: 'AG Grid Server-Side Row Model (SSRM): Complete Guide + Code',
     description:
-      'Step-by-step AG Grid SSRM tutorial with React and FastAPI code: the datasource, server-side sorting and filtering, and cache settings for 500K+ rows.',
+      'AG Grid SSRM explained with working React and FastAPI code: the datasource, getRows, server-side sorting and filtering, and cache settings for 500K+ rows.',
     published: '2026-11-29',
     updated: '2026-11-29',
     tags: ['AG Grid', 'React', 'TypeScript', 'FastAPI', 'Performance'],

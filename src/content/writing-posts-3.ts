@@ -505,9 +505,9 @@ async def feed(limit: int = Query(50, le=200), cursor: str | None = None):
   {
     slug: 'react-virtualized-list-tanstack-virtual',
     title: 'Render 10,000+ rows smoothly in React with TanStack Virtual',
-    seoTitle: 'React Virtualized List with TanStack Virtual',
+    seoTitle: '@tanstack/react-virtual Tutorial: Virtualize Lists in React',
     description:
-      'Render huge lists in React without lag using TanStack Virtual: how virtualization works, a complete useVirtualizer example, and dynamic row heights.',
+      'TanStack Virtual (@tanstack/react-virtual) step by step: how virtualization works, a complete useVirtualizer list example and dynamic row heights.',
     published: D,
     updated: D,
     tags: ['React', 'TypeScript', 'Performance'],

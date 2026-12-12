@@ -144,9 +144,9 @@ export default config`,
   {
     slug: 'nextjs-caching-revalidation-app-router',
     title: 'Caching and revalidation in the Next.js App Router: static rendering, revalidate, revalidatePath and revalidateTag',
-    seoTitle: 'Next.js Caching & Revalidation in the App Router',
+    seoTitle: 'Next.js revalidate: revalidatePath, revalidateTag and ISR',
     description:
-      'Static vs dynamic rendering, time-based revalidate, and on-demand revalidatePath and revalidateTag in the Next.js App Router, with examples.',
+      'How revalidate works in the Next.js App Router: time-based ISR, on-demand revalidatePath and revalidateTag, and static vs dynamic rendering, with code.',
     published: D,
     updated: D,
     tags: ['Next.js', 'Performance', 'React', 'Caching'],
@@ -258,9 +258,9 @@ export async function POST(req: NextRequest) {
   {
     slug: 'nextjs-proxy-middleware-guide',
     title: 'Next.js 16 proxy (formerly middleware): redirects, rewrites and auth checks',
-    seoTitle: 'Next.js proxy.ts (Middleware): Redirects, Rewrites, Auth',
+    seoTitle: 'Next.js proxy.ts (formerly middleware.ts): Complete Guide',
     description:
-      'Next.js 16 renamed middleware.ts to proxy.ts. How to migrate, use matchers, redirect, rewrite, and do optimistic auth checks the right way.',
+      'Next.js 16 renamed middleware.ts to proxy.ts. How to migrate in minutes, then use matchers, redirects, rewrites and auth checks the right way, with code.',
     published: D,
     updated: D,
     tags: ['Next.js', 'Authentication', 'React'],
@@ -693,9 +693,9 @@ docker run -p 3000:3000 -e DATABASE_URL="$DATABASE_URL" my-next-app`,
   {
     slug: 'fastapi-cors-nextjs-frontend',
     title: 'CORS between a Next.js frontend and a FastAPI backend, explained and fixed',
-    seoTitle: 'FastAPI CORS with a Next.js Frontend: Fix CORS Errors',
+    seoTitle: 'FastAPI CORS: Fix Errors with CORSMiddleware (Next.js)',
     description:
-      'Why browsers block calls from Next.js to FastAPI, how to configure CORSMiddleware with cookies, and when a Next.js rewrite avoids CORS entirely.',
+      'Fix FastAPI CORS errors: why browsers block calls from Next.js, how to configure CORSMiddleware with cookies, and when a rewrite avoids CORS entirely.',
     published: D,
     updated: D,
     tags: ['FastAPI', 'Next.js', 'Python', 'Security'],

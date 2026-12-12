@@ -511,7 +511,7 @@ await api('/orders', { method: 'POST', headers: { 'Idempotency-Key': key }, body
   {
     slug: 'websockets-vs-sse-vs-polling',
     title: 'WebSockets vs Server-Sent Events vs polling for real-time UIs',
-    seoTitle: 'WebSockets vs Server-Sent Events vs Polling',
+    seoTitle: 'WebSockets vs SSE vs Polling: Which to Use and When',
     description:
       'When to use polling, Server-Sent Events or WebSockets for real-time UIs: trade-offs, reconnection, scaling, and working React and FastAPI examples.',
     published: D,
@@ -656,9 +656,9 @@ async def board_events(board_id: int, request: Request):
   {
     slug: 'prisma-performance-n-plus-one-select-include',
     title: 'Prisma performance: select vs include, the N+1 problem and indexes',
-    seoTitle: 'Prisma Performance: N+1, select vs include, Indexes',
+    seoTitle: 'Prisma include vs select: Fix N+1 Queries (With Examples)',
     description:
-      'Make Prisma queries fast: spot and fix N+1 queries, choose select over include, count relations with _count, log queries and add the right @@index.',
+      'Prisma include vs select explained: when to use each, how to spot and fix N+1 queries, count relations with _count, log queries and add the right @@index.',
     published: D,
     updated: D,
     tags: ['Prisma', 'TypeScript', 'Next.js', 'Performance', 'SQL'],

@@ -999,9 +999,9 @@ export function ProductFeed() {
   {
     slug: 'react-hook-form-zod-typescript',
     title: 'Type-safe React forms with react-hook-form and Zod',
-    seoTitle: 'React Hook Form with Zod and TypeScript (zodResolver)',
+    seoTitle: 'zodResolver: React Hook Form + Zod + TypeScript Guide',
     description:
-      'Type-safe React forms with react-hook-form, Zod and zodResolver: validation, error messages, number fields, cross-field rules and server errors.',
+      'Use zodResolver to validate React Hook Form with Zod in TypeScript: schemas, error messages, number fields, cross-field rules and server errors.',
     published: D,
     updated: D,
     tags: ['React', 'TypeScript', 'Zod', 'Forms'],
