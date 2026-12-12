@@ -23,7 +23,7 @@ const LOOKING_FOR = [
   },
   {
     label: 'Where',
-    items: [`${PROFILE.location.city}, on-site`, 'Hybrid', 'Remote · IST, flexible overlap'],
+    items: [`${PROFILE.location.city}, on-site`, 'Hybrid', 'Remote, worldwide · IST with overlap for EU and US teams'],
   },
   {
     label: 'How',

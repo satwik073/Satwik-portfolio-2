@@ -75,7 +75,7 @@ export default async function RolePage({ params }: { params: Promise<{ role: str
             </span>
           }
           title={`Hire a ${role.title} in ${PROFILE.location.city}`}
-          lede={`${PROFILE.name} — ${role.title} (${role.aliases.slice(0, 2).join(', ')}) with ${PROFILE.yearsExperience} years of production experience. On-site in ${PROFILE.location.city}, hybrid or remote.`}>
+          lede={`${PROFILE.name} — ${role.title} (${role.aliases.slice(0, 2).join(', ')}) with ${PROFILE.yearsExperience} years of production experience. Based in ${PROFILE.location.city} (IST), open to on-site, hybrid or remote roles worldwide.`}>
           <a href={`mailto:${PROFILE.email}?subject=${subject}`} className='btn btn-solid'>
             Email me about a role
           </a>

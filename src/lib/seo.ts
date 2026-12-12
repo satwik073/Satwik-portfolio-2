@@ -47,14 +47,15 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    // One English page for every country: hreflang 'en' + 'x-default' says this is not India-only.
+    alternates: { canonical: url, languages: { en: url, 'x-default': url } },
     openGraph: {
       type,
       url,
       title,
       description,
       siteName: PROFILE.name,
-      locale: 'en_IN',
+      locale: 'en_US',
       images: [{ url: image, width: 1200, height: 630, alt: `${PROFILE.name} — Software Engineer in Bengaluru` }],
       ...(type === 'profile' && {
         firstName: PROFILE.givenName,
@@ -162,7 +163,7 @@ export const websiteSchema = {
   name: PROFILE.name,
   alternateName: [`${PROFILE.name} Portfolio`, 'Satvik Kanhere', 'Satwik', 'Satvik', 'satwik-kanhere.in'],
   description: BIO.short,
-  inLanguage: 'en-IN',
+  inLanguage: 'en',
   publisher: { '@id': PERSON_ID },
 }
 
@@ -200,7 +201,7 @@ export function webPageSchema({
     url,
     name,
     description,
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': PERSON_ID },
     ...(type === 'ProfilePage' && {
@@ -260,7 +261,7 @@ export function caseStudySchema(w: CaseStudy) {
     publisher: { '@id': PERSON_ID },
     keywords: [...w.stack, ...w.similarTo.map((x) => `like ${x}`)].join(', '),
     about: w.stack.map((s) => ({ '@type': 'Thing', name: s })),
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
   }
 }
 
@@ -279,7 +280,7 @@ export function blogPostingSchema(p: Post) {
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     keywords: p.tags.join(', '),
-    inLanguage: 'en-IN',
+    inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
   }
 }

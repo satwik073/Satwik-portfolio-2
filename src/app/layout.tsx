@@ -39,13 +39,13 @@ export const metadata: Metadata = {
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
   publisher: PROFILE.name,
-  alternates: { canonical: SITE_URL },
+  alternates: { canonical: SITE_URL, languages: { en: SITE_URL, 'x-default': SITE_URL } },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
-  openGraph: { siteName: PROFILE.name, locale: 'en_IN', type: 'website' },
+  openGraph: { siteName: PROFILE.name, locale: 'en_US', type: 'website' },
   twitter: { card: 'summary_large_image', creator: '@satwikkanhere' },
   verification: { google: GOOGLE_SITE_VERIFICATION },
   manifest: '/manifest.json',
@@ -53,19 +53,13 @@ export const metadata: Metadata = {
     icon: [{ url: '/favicon.ico?v=2', sizes: 'any' }, { url: '/icon-192.png?v=2', type: 'image/png', sizes: '192x192' }],
     apple: '/apple-touch-icon.png?v=2',
   },
-  other: {
-    'geo.region': PROFILE.location.regionCode,
-    'geo.placename': `${PROFILE.location.city}, ${PROFILE.location.country}`,
-    'geo.position': `${PROFILE.location.lat};${PROFILE.location.lng}`,
-    ICBM: `${PROFILE.location.lat}, ${PROFILE.location.lng}`,
-  },
 }
 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang='en-IN'
+      lang='en'
       suppressHydrationWarning
       data-theme={DEFAULT_THEME}
       className={`${geist.variable} ${geistMono.variable}${isDarkTheme(DEFAULT_THEME) ? ' dark' : ''}`}>

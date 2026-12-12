@@ -59,7 +59,7 @@ ${p.tags.map((t) => `      <category>${esc(t)}</category>`).join('\n')}
     <link>${SITE_URL}/writing</link>
     <atom:link href="${absoluteUrl('/feed.xml')}" rel="self" type="application/rss+xml" />
     <description>${esc('In-depth articles on React, Next.js, AG Grid, FastAPI and web performance by Satwik Kanhere.')}</description>
-    <language>en-in</language>
+    <language>en</language>
     <lastBuildDate>${new Date(posts[0]?.updated ?? Date.now()).toUTCString()}</lastBuildDate>
 ${items}
   </channel>
