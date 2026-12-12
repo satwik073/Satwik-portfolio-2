@@ -44,8 +44,7 @@ export default function AboutPage() {
               width={256}
               height={256}
               className='aspect-square w-full max-w-[320px] rounded-[6px] object-cover'
-              loading='eager'
-              fetchPriority='high'
+              preload
             />
             <dl className='mt-8 space-y-5 text-[15px]'>
               <div>
