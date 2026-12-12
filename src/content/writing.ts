@@ -41,6 +41,7 @@ import { BATCH_6 } from './writing-posts-6'
 import { BATCH_7 } from './writing-posts-7'
 import { BATCH_8 } from './writing-posts-8'
 import { BATCH_9 } from './writing-posts-9'
+import { BATCH_10 } from './writing-posts-10'
 
 const FIRST_POSTS: Post[] = [
   {
@@ -190,7 +191,7 @@ async def rows(req: RowsRequest):
   },
 ]
 
-export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9]
+export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8, ...BATCH_9, ...BATCH_10]
 
 export const PUBLISHED_POSTS = POSTS.filter((p) => !p.draft)
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)
