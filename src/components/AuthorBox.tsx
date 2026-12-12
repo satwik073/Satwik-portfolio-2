@@ -1,9 +1,25 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { EDUCATION, LINKS, PROFILE } from '@/content/profile'
+import { getRole } from '@/content/roles'
+
+/** Article topic → the role page a reader of that topic is most likely hiring for. */
+const ROLE_FOR_TAG: Record<string, string> = {
+  FastAPI: 'backend-developer',
+  Python: 'backend-developer',
+  SQL: 'backend-developer',
+  PostgreSQL: 'backend-developer',
+  'Next.js': 'nextjs-developer',
+  SEO: 'nextjs-developer',
+  React: 'frontend-developer',
+  'AG Grid': 'frontend-developer',
+  Accessibility: 'frontend-developer',
+  Prisma: 'full-stack-developer',
+}
 
 /** "About the author" — who wrote this and why they're credible (E-E-A-T). */
-export default function AuthorBox() {
+export default function AuthorBox({ tags = [] }: { tags?: readonly string[] }) {
+  const role = getRole(tags.map((t) => ROLE_FOR_TAG[t]).find(Boolean) ?? 'software-engineer')!
   return (
     <aside aria-label='About the author' className='card mx-auto mt-16 flex max-w-[760px] flex-col gap-5 p-7 sm:flex-row sm:items-start'>
       <div className='relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line'>
@@ -31,8 +47,8 @@ export default function AuthorBox() {
           <a href={LINKS.github} target='_blank' rel='noopener me' className='link text-ink'>
             GitHub
           </a>
-          <Link href='/hire' className='link text-accent'>
-            Hire me →
+          <Link href={`/hire/${role.slug}`} className='link text-accent'>
+            Hire me as a {role.title} →
           </Link>
         </p>
       </div>

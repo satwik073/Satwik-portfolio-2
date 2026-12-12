@@ -125,7 +125,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <div className='mt-12'>{p.body.map((b, i) => renderBlock(b, i))}</div>
           </article>
 
-          <AuthorBox />
+          <AuthorBox tags={p.tags} />
 
           {relatedPosts(p.slug).length > 0 && (
             <section aria-labelledby='keep-reading' className='mx-auto mt-20 max-w-[760px] border-t border-line pt-10'>

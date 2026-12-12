@@ -12,7 +12,7 @@ import { WIZCOMMERCE_POINT_CASES, WORK } from '@/content/work'
 import { FEATURED_POSTS } from '@/content/writing'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
 
-const TITLE = 'Satwik Kanhere — Software Engineer in Bengaluru | Next.js & React'
+const TITLE = 'Satwik Kanhere — Software Engineer in Bengaluru, India'
 
 export const metadata = pageMetadata({
   title: TITLE,
