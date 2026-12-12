@@ -10,7 +10,7 @@
     "indexnow": "node scripts/indexnow.mjs",
     "export:articles": "node --import ./scripts/register-ts.mjs scripts/export-articles.mts",
     "icons": "node scripts/make-icons.mjs",
-    "resume:pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=public/satwik-kanhere-resume.pdf \"file://$PWD/resume/resume.html\""
+    "resume:pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=public/satwik-kanhere-resume.pdf \"file://$PWD/resume/resume.html\" && swift resume/set-pdf-meta.swift public/satwik-kanhere-resume.pdf"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
