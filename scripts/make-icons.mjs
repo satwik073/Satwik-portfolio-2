@@ -1,6 +1,6 @@
 /**
  * Generates the favicon set from one design: an "SK" monogram in Geist on the
- * site's navy, with the orange accent dot used on the share images.
+ * site's bright orange accent (stands out in search results), with a navy dot.
  * Run: node scripts/make-icons.mjs
  */
 import { readFile, writeFile } from 'node:fs/promises'
@@ -27,7 +27,7 @@ function mark(size, { rounded, safe = 1, tiny = false }) {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: NAVY,
+      background: ORANGE,
       borderRadius: rounded ? size * 0.22 : 0,
     },
     [
@@ -48,7 +48,7 @@ function mark(size, { rounded, safe = 1, tiny = false }) {
             },
             'SK'
           ),
-          ...(tiny ? [] : [h('div', { width: s * 0.09, height: s * 0.09, borderRadius: 999, background: ORANGE, marginLeft: s * 0.035, marginBottom: s * 0.06 })]),
+          ...(tiny ? [] : [h('div', { width: s * 0.09, height: s * 0.09, borderRadius: 999, background: NAVY, marginLeft: s * 0.035, marginBottom: s * 0.06 })]),
         ]
       ),
     ]
