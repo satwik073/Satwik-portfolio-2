@@ -1,3 +1,4 @@
+import { ROLES } from '@/content/roles'
 import type { Metadata } from 'next'
 import {
   BIO,
@@ -128,6 +129,7 @@ export const personSchema = {
   hasOccupation: {
     '@type': 'Occupation',
     name: PROFILE.role,
+    alternateName: [...new Set(ROLES.flatMap((r) => [r.title, ...r.aliases]))],
     occupationLocation: { '@type': 'City', name: PROFILE.location.city },
     skills: allSkills.join(', '),
   },

@@ -23,7 +23,7 @@ export default function HireBar() {
     } catch {}
   }, [])
 
-  if (path === '/hire' || path === '/contact' || hidden) return null
+  if (path.startsWith('/hire') || path === '/contact' || hidden) return null
 
   const hide = () => {
     setHidden(true)

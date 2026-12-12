@@ -6,6 +6,7 @@ import CopyEmail from '@/components/CopyEmail'
 import { CHANNELS, EDUCATION, EXPERIENCE, LINKS, PROFILE, STATS } from '@/content/profile'
 import { PUBLISHED_POSTS } from '@/content/writing'
 import { WORK } from '@/content/work'
+import { ROLES } from '@/content/roles'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
 
 const TITLE = 'Hire Satwik Kanhere — Software Engineer, Bengaluru'
@@ -193,6 +194,20 @@ export default function HirePage() {
               ))}
             </div>
           </section>
+
+          <nav aria-label='Roles' className='-mt-14'>
+            <p className='text-[15px] leading-[1.8] text-ink-2'>
+              Hiring for a specific title?{' '}
+              {ROLES.map((r, i) => (
+                <span key={r.slug}>
+                  <Link href={`/hire/${r.slug}`} className='link text-ink'>
+                    {r.title}
+                  </Link>
+                  {i < ROLES.length - 1 ? ' · ' : ''}
+                </span>
+              ))}
+            </p>
+          </nav>
 
           {/* Why hire me */}
           <section aria-labelledby='why'>

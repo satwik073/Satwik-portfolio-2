@@ -3,6 +3,7 @@ import { CONTENT_DATES, PROFILE, absoluteUrl } from '@/content/profile'
 import { WORK } from '@/content/work'
 import { PUBLISHED_POSTS } from '@/content/writing'
 import { TOPIC_HUBS } from '@/content/writing-utils'
+import { ROLES } from '@/content/roles'
 
 export const dynamic = 'force-static'
 
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOPIC_HUBS.map((h) => page(`/writing/topic/${h.slug}`, 0.7, 'weekly')),
     page('/resume', 0.8),
     page('/hire', 0.9),
+    ...ROLES.map((r) => page(`/hire/${r.slug}`, 0.8)),
     page('/contact', 0.7),
     page(PROFILE.resumePdf, 0.5),
   ]
