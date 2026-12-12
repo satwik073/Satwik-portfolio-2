@@ -55,6 +55,9 @@ const nextConfig = {
       { source: '/terms-and-conditions', destination: '/', permanent: true },
       { source: '/humans.txt', destination: '/llms.txt', permanent: true },
       { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
+      { source: '/blog', destination: '/writing', permanent: true },
+      { source: '/blog/:slug', destination: '/writing/:slug', permanent: true },
+      { source: '/articles', destination: '/writing', permanent: true },
     ]
   },
 }
