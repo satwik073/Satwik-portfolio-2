@@ -30,6 +30,9 @@ import { PROFILE } from '@/content/profile'
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|preview|monitor|curl|wget|python|axios/i
 const recent = new Map<string, number>()
 
+/** Empty response with an x-notify header saying what happened (no secrets) — handy for debugging in DevTools. */
+const done = (reason: string, status = 204) => new Response(null, { status, headers: { 'x-notify': reason, 'cache-control': 'no-store' } })
+
 const clip = (v: unknown, n = 300) => (typeof v === 'string' ? v.slice(0, n) : '')
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
@@ -52,25 +55,25 @@ function sourceOf(ref: string, utm: string) {
 
 export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY
-  if (!key) return new Response(null, { status: 204 })
+  if (!key) return done('no-key')
 
   const ua = req.headers.get('user-agent') || ''
-  if (BOT.test(ua)) return new Response(null, { status: 204 })
+  if (BOT.test(ua)) return done('bot')
 
   let d: Record<string, unknown>
   try {
     const text = await req.text()
-    if (text.length > 4000) return new Response(null, { status: 413 })
+    if (text.length > 4000) return done('too-large', 413)
     d = JSON.parse(text)
   } catch {
-    return new Response(null, { status: 400 })
+    return done('bad-json', 400)
   }
 
   // Best-effort throttle: one email per visitor + link per 10 minutes.
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim()
   const dedupe = `${ip}|${clip(d.href)}`
   const now = Date.now()
-  if ((recent.get(dedupe) || 0) > now - 10 * 60_000) return new Response(null, { status: 204 })
+  if ((recent.get(dedupe) || 0) > now - 10 * 60_000) return done('throttled')
   recent.set(dedupe, now)
   if (recent.size > 500) recent.clear()
 
@@ -113,5 +116,9 @@ export async function POST(req: Request) {
       text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
     }),
   })
-  return new Response(null, { status: res.ok ? 204 : 502 })
+  if (res.ok) return done('sent')
+  // Shows up in Vercel → Project → Logs. Typical causes: wrong key (401/403), or the
+  // resend.dev test sender only being allowed to mail the Resend account's own address (403).
+  console.error('[notify] Resend failed', res.status, await res.text())
+  return done(`resend-${res.status}`, 502)
 }
