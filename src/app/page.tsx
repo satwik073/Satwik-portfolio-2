@@ -282,14 +282,14 @@ export default function Home() {
                   </dd>
                 </div>
               ))}
-              <div className='glow col-span-2 flex items-center justify-between gap-4 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 sm:p-7 lg:col-span-1'>
-                <p className='text-[14px] leading-snug text-white/70'>
-                  <span className='mb-2 flex items-center gap-2 font-medium text-white'>
-                    <span className='pulse-dot' aria-hidden /> Shipping now
-                  </span>
-                  PIM · CRM · AI Web Studio
-                </p>
-                <OrgMark org='WizCommerce' size={44} />
+              <div className='glow col-span-2 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 text-[14px] leading-snug sm:p-7 lg:col-span-1'>
+                <dt className='flex items-center gap-2 font-medium text-white'>
+                  <span className='pulse-dot' aria-hidden /> Shipping now
+                </dt>
+                <dd className='col-start-2 row-span-2 row-start-1'>
+                  <OrgMark org='WizCommerce' size={44} />
+                </dd>
+                <dd className='text-white/70'>PIM · CRM · AI Web Studio</dd>
               </div>
             </dl>
           </div>
