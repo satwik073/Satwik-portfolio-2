@@ -143,7 +143,7 @@ export default function CommandPalette() {
                   type='button'
                   onMouseEnter={() => setActive(i)}
                   onClick={() => run(a)}
-                  className={`flex w-full items-center justify-between gap-4 rounded-[6px] px-4 py-3 text-left text-[15px] ${
+                  className={`flex w-full items-center justify-between gap-4 rounded-[18px] px-4 py-3 text-left text-[15px] ${
                     i === active ? 'bg-ink text-paper' : ''
                   }`}>
                   <span>{a.label}</span>

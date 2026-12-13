@@ -70,7 +70,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className='label fade-in'>
               {String(i + 1).padStart(2, '0')} — {w.kind} · {w.org}
             </p>
-            <h1 className='display fade-in mt-4 max-w-4xl'>{w.title}</h1>
+            <h1 className='display fade-in mt-4 max-w-[16ch] text-balance'>{w.title}</h1>
             <p className='lede fade-in mt-6 max-w-2xl text-ink-2'>{w.description}</p>
             {w.similarTo.length > 0 && (
               <p className='mt-5 text-[14px] text-ink-2'>
@@ -78,16 +78,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </p>
             )}
             {postForCase(w.slug) && (
-              <Link href={`/writing/${postForCase(w.slug)!.slug}`} className='btn group mt-6'>
+              <Link href={`/writing/${postForCase(w.slug)!.slug}`} className='pill group mt-6'>
                 Read the in-depth article <span className='arrow'>↗</span>
               </Link>
             )}
           </header>
 
-          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-line bg-line lg:grid-cols-4'>
+          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-line bg-line lg:grid-cols-4'>
             <div className='bg-paper p-6'>
               <dt className='label'>Result</dt>
-              <dd className='mt-4 font-serif text-[clamp(2rem,3vw,2.75rem)] leading-none'>
+              <dd className='mt-4 font-semibold tracking-[-0.035em] text-[clamp(2rem,3vw,2.75rem)] leading-none'>
                 {w.metric.value}
               </dd>
               <dd className='mt-2 text-[13px] text-ink-2'>{w.metric.label}</dd>
@@ -156,7 +156,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <div className='mt-6 space-y-10'>
                   {w.approach.map((a) => (
                     <div key={a.heading}>
-                      <h3 className='font-serif text-[22px]'>{a.heading}</h3>
+                      <h3 className='font-semibold tracking-[-0.035em] text-[22px]'>{a.heading}</h3>
                       <div className='prose-body mt-3'>
                         <p>{a.body}</p>
                       </div>
@@ -169,13 +169,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <h2 id='outcome' className='label'>
                   Outcome
                 </h2>
-                <p className='mt-4 font-serif text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.25]'>{w.outcome}</p>
+                <p className='mt-4 font-semibold tracking-[-0.035em] text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.25]'>{w.outcome}</p>
                 {w.link && (
                   <a
                     href={w.link.href}
                     target='_blank'
                     rel='noopener'
-                    className='btn group mt-8'>
+                    className='pill group mt-8'>
                     {w.link.label} <span className='arrow'>↗</span>
                   </a>
                 )}

@@ -36,7 +36,7 @@ export default function ThemePicker({ align = 'right' }: { align?: 'left' | 'rig
         aria-haspopup='menu'
         aria-expanded={open}
         aria-label={`Colour theme: ${active.label}`}
-        className='flex h-9 items-center gap-2 rounded-[4px] px-2.5 text-[13px] text-ink-2 transition-colors duration-300 hover:bg-paper-2 hover:text-ink'>
+        className='flex h-9 items-center gap-2 rounded-full px-2.5 text-[13px] text-ink-2 transition-colors duration-300 hover:bg-paper-2 hover:text-ink'>
         <Swatch colors={active.swatch} />
         <span className='hidden md:inline'>{active.label}</span>
       </button>
@@ -45,7 +45,7 @@ export default function ThemePicker({ align = 'right' }: { align?: 'left' | 'rig
         <ul
           role='menu'
           aria-label='Colour themes'
-          className={`absolute top-11 z-50 w-48 overflow-hidden rounded-[6px] border border-line bg-paper p-1.5 shadow-xl ${
+          className={`absolute top-11 z-50 w-48 overflow-hidden rounded-[18px] border border-line bg-paper p-1.5 shadow-xl ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}>
           {THEMES.map((t) => (
@@ -58,7 +58,7 @@ export default function ThemePicker({ align = 'right' }: { align?: 'left' | 'rig
                   applyTheme(t.id)
                   setOpen(false)
                 }}
-                className={`flex w-full items-center gap-3 rounded-[4px] px-3 py-2.5 text-left text-[14px] transition-colors hover:bg-paper-2 ${
+                className={`flex w-full items-center gap-3 rounded-full px-3 py-2.5 text-left text-[14px] transition-colors hover:bg-paper-2 ${
                   t.id === current ? 'text-ink' : 'text-ink-2'
                 }`}>
                 <Swatch colors={t.swatch} />

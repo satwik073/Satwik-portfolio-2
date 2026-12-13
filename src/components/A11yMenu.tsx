@@ -61,7 +61,7 @@ export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right'
         aria-haspopup='dialog'
         aria-expanded={open}
         aria-label='Accessibility options'
-        className='relative grid h-9 w-9 place-items-center rounded-[4px] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink'>
+        className='relative grid h-9 w-9 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink'>
         <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
           <path d={ICONS.a11y} />
         </svg>
@@ -72,7 +72,7 @@ export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right'
         <div
           role='dialog'
           aria-label='Accessibility options'
-          className={`absolute top-11 z-50 w-[min(320px,calc(100vw-24px))] rounded-[6px] border border-line bg-paper p-4 shadow-xl ${
+          className={`absolute top-11 z-50 w-[min(320px,calc(100vw-24px))] rounded-[18px] border border-line bg-paper p-4 shadow-xl ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}>
           <p className='text-[15px] text-ink'>Accessibility</p>
@@ -87,7 +87,7 @@ export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right'
                   type='button'
                   aria-pressed={prefs.text === i}
                   onClick={() => update((p) => ({ ...p, text: i as A11yPrefs['text'] }))}
-                  className={`h-9 rounded-[4px] border text-[13px] transition-colors ${
+                  className={`h-9 rounded-full border text-[13px] transition-colors ${
                     prefs.text === i ? 'border-accent bg-accent text-accent-ink' : 'border-line hover:border-ink'
                   }`}>
                   {l}
@@ -104,7 +104,7 @@ export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right'
                   role='switch'
                   aria-checked={prefs[t.key]}
                   onClick={() => update((p) => ({ ...p, [t.key]: !p[t.key] }))}
-                  className='flex w-full items-center justify-between gap-4 rounded-[4px] px-2 py-2 text-left transition-colors hover:bg-paper-2'>
+                  className='flex w-full items-center justify-between gap-4 rounded-full px-2 py-2 text-left transition-colors hover:bg-paper-2'>
                   <span>
                     <span className='block text-[14px] text-ink'>{t.label}</span>
                     <span className='block text-[12px] text-ink-2'>{t.hint}</span>
@@ -127,7 +127,7 @@ export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right'
             type='button'
             disabled={!active}
             onClick={() => update(() => A11Y_DEFAULTS)}
-            className='btn mt-4 h-9 w-full text-[13px] disabled:opacity-40'>
+            className='pill mt-4 h-9 w-full text-[13px] disabled:opacity-40'>
             Reset to default
           </button>
         </div>

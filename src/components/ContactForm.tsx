@@ -45,7 +45,7 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
 
   if (status === 'sent') {
     return (
-      <div role='status' className='rounded-[6px] bg-accent p-10 text-accent-ink'>
+      <div role='status' className='rounded-[18px] bg-accent p-10 text-accent-ink'>
         <p className='h-sub'>
           Thanks — message received.
         </p>
@@ -69,7 +69,7 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
                 type='button'
                 aria-pressed={g.value === r}
                 onClick={() => g.set(r)}
-                className={`rounded-[4px] border px-4 py-2 text-[14px] transition-colors ${
+                className={`rounded-full border px-4 py-2 text-[14px] transition-colors ${
                   g.value === r ? 'border-ink bg-ink text-paper' : 'border-line hover:border-ink'
                 }`}>
                 {r}
@@ -115,7 +115,7 @@ export default function ContactForm({ submitLabel = 'Send message' }: { submitLa
       <input type='text' name='_honey' tabIndex={-1} autoComplete='off' className='hidden' aria-hidden />
 
       <div className='flex flex-wrap items-center gap-6'>
-        <button type='submit' disabled={status === 'sending'} className='btn btn-solid group disabled:opacity-60'>
+        <button type='submit' disabled={status === 'sending'} className='pill pill-solid group disabled:opacity-60'>
           {status === 'sending' ? 'Sending…' : submitLabel} <span className='arrow'>↗</span>
         </button>
         {status === 'error' && (

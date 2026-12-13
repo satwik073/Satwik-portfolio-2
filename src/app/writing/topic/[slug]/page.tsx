@@ -78,7 +78,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                     <p className='text-[13px] text-ink-2'>
                       {readingMinutes(p)} min read · {p.tags.slice(0, 3).join(' · ')}
                     </p>
-                    <h2 className='mt-2 font-serif text-[clamp(1.4rem,2.2vw,1.85rem)] leading-tight group-hover:text-accent'>{p.title}</h2>
+                    <h2 className='mt-2 font-semibold tracking-[-0.035em] text-[clamp(1.4rem,2.2vw,1.85rem)] leading-tight group-hover:text-accent'>{p.title}</h2>
                     <p className='mt-2 max-w-[70ch] text-[16px] leading-[1.65] text-ink-2'>{p.description}</p>
                   </article>
                 </Link>

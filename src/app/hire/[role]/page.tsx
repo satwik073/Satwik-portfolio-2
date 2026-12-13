@@ -76,13 +76,13 @@ export default async function RolePage({ params }: { params: Promise<{ role: str
           }
           title={`Hire a ${role.title} in ${PROFILE.location.city}`}
           lede={`${PROFILE.name} — ${role.title} (${role.aliases.slice(0, 2).join(', ')}) with ${PROFILE.yearsExperience} years of production experience. Based in ${PROFILE.location.city} (IST), open to on-site, hybrid or remote roles worldwide.`}>
-          <a href={`mailto:${PROFILE.email}?subject=${subject}`} className='btn btn-solid'>
+          <a href={`mailto:${PROFILE.email}?subject=${subject}`} className='pill pill-solid'>
             Email me about a role
           </a>
-          <a href={PROFILE.resumePdf} className='btn' download>
+          <a href={PROFILE.resumePdf} className='pill' download>
             Download résumé
           </a>
-          <Link href='/contact' className='btn'>
+          <Link href='/contact' className='pill'>
             Send role details
           </Link>
         </PageHero>
@@ -99,7 +99,7 @@ export default async function RolePage({ params }: { params: Promise<{ role: str
             </div>
             <ul className='mt-8 flex flex-wrap gap-2' aria-label='Relevant skills'>
               {role.skills.map((s) => (
-                <li key={s} className='rounded-[4px] border border-line px-3 py-1.5 text-[14px] text-ink'>
+                <li key={s} className='rounded-full border border-line px-3 py-1.5 text-[14px] text-ink'>
                   {s}
                 </li>
               ))}
@@ -118,7 +118,7 @@ export default async function RolePage({ params }: { params: Promise<{ role: str
                       {w.org} · {w.kind}
                     </span>
                     <span className='mt-2 text-[18px] text-ink'>{w.title}</span>
-                    <span className='mt-3 font-serif text-[1.8rem] leading-none'>{w.metric.value}</span>
+                    <span className='mt-3 font-semibold tracking-[-0.035em] text-[1.8rem] leading-none'>{w.metric.value}</span>
                     <span className='mt-1 text-[14px] text-ink-2'>{w.metric.label}</span>
                     <span className='mt-auto pt-5 text-[14px] text-ink-2 group-hover:text-ink'>
                       {w.stack.slice(0, 4).join(' · ')} <span className='arrow'>↗</span>

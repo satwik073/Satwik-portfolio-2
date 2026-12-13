@@ -48,7 +48,7 @@ export default function AboutPage() {
                 height={256}
                 decoding='sync'
                 fetchPriority='high'
-                className='aspect-square w-full max-w-[320px] rounded-[6px] object-cover'
+                className='aspect-square w-full max-w-[320px] rounded-[18px] object-cover'
               />
             </picture>
             <dl className='mt-8 space-y-5 text-[15px]'>
@@ -98,7 +98,7 @@ export default function AboutPage() {
               {EXPERIENCE.map((e) => (
                 <li key={e.company} className='grid gap-2 border-t border-line py-6 sm:grid-cols-[1fr_auto]'>
                   <div>
-                    <p className='font-serif text-[21px]'>
+                    <p className='font-semibold tracking-[-0.035em] text-[21px]'>
                       {e.role} · {e.company}
                     </p>
                     <p className='text-[14px] text-ink-2'>{e.location}</p>
@@ -108,7 +108,7 @@ export default function AboutPage() {
               ))}
               <li className='grid gap-2 border-t border-line py-6 sm:grid-cols-[1fr_auto]'>
                 <div>
-                  <p className='font-serif text-[21px]'>
+                  <p className='font-semibold tracking-[-0.035em] text-[21px]'>
                     {EDUCATION.degree} · {EDUCATION.short}
                   </p>
                   <p className='text-[14px] text-ink-2'>{EDUCATION.location}</p>
@@ -118,10 +118,10 @@ export default function AboutPage() {
             </ol>
 
             <div className='mt-12 flex flex-wrap gap-3'>
-              <Link href='/work' className='btn btn-solid group'>
+              <Link href='/work' className='pill pill-solid group'>
                 Read the case studies <span className='arrow'>↗</span>
               </Link>
-              <Link href='/resume' className='btn group'>
+              <Link href='/resume' className='pill group'>
                 Résumé <span className='arrow'>↗</span>
               </Link>
             </div>

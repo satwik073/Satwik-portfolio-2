@@ -13,13 +13,13 @@ export default function NotFound() {
       <p className='lede mt-8 max-w-2xl text-ink-2'>That page doesn’t exist — maybe one of these is what you were after.</p>
       <ul className='mt-10 flex flex-wrap gap-3'>
         <li>
-          <Link href='/' className='btn btn-solid group'>
+          <Link href='/' className='pill pill-solid group'>
             Home <span className='arrow'>↗</span>
           </Link>
         </li>
         {WORK.slice(0, 3).map((w) => (
           <li key={w.slug}>
-            <Link href={`/work/${w.slug}`} className='btn group'>
+            <Link href={`/work/${w.slug}`} className='pill group'>
               {w.title} <span className='arrow'>↗</span>
             </Link>
           </li>

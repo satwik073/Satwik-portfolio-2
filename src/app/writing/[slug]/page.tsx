@@ -51,7 +51,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <Haze from='top' className='inset-x-0 top-0 h-[560px]' />
         <main id='main' className='wrap pt-32'>
           {p.draft && (
-            <p role='status' className='mb-8 rounded-[6px] border border-accent/40 bg-accent/10 px-5 py-3 text-[14px] text-ink'>
+            <p role='status' className='mb-8 rounded-[18px] border border-accent/40 bg-accent/10 px-5 py-3 text-[14px] text-ink'>
               Draft — not indexed or listed. Review it, then set <code>draft: false</code> in src/content/writing.ts to publish.
             </p>
           )}
@@ -74,7 +74,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
           <article className='mx-auto mt-10 max-w-[760px]'>
             <header>
-              <h1 className='display'>{p.title}</h1>
+              <h1 className='text-balance text-[clamp(2.4rem,4.6vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.05em]'>{p.title}</h1>
               <p className='lede mt-6'>{p.description}</p>
               <p className='mt-6 text-[14px] text-ink-2'>
                 By{' '}
@@ -108,7 +108,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </header>
 
             {toc.length > 2 && (
-              <nav aria-label='Contents' className='mt-12 rounded-[6px] border border-line p-6'>
+              <nav aria-label='Contents' className='mt-12 rounded-[18px] border border-line p-6'>
                 <p className='label'>Contents</p>
                 <ol className='mt-3 space-y-1.5 text-[15px]'>
                   {toc.map((h) => (
@@ -171,13 +171,13 @@ function renderBlock(b: Block, i: number) {
       )
     case 'h2':
       return (
-        <h2 key={i} id={b.id} className='h-section mt-14 scroll-mt-24'>
+        <h2 key={i} id={b.id} className='mt-16 scroll-mt-28 text-[clamp(1.7rem,2.6vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.04em]'>
           {b.text}
         </h2>
       )
     case 'h3':
       return (
-        <h3 key={i} className='h-sub mt-10'>
+        <h3 key={i} className='mt-10 text-[clamp(1.25rem,1.8vw,1.5rem)] font-semibold leading-[1.2] tracking-[-0.03em]'>
           {b.text}
         </h3>
       )
@@ -191,13 +191,13 @@ function renderBlock(b: Block, i: number) {
       )
     case 'code':
       return (
-        <pre key={i} className='mt-6 overflow-x-auto rounded-[6px] border border-line bg-paper-2 p-5 font-mono text-[13px] leading-[1.6] text-ink'>
+        <pre key={i} className='mt-6 overflow-x-auto rounded-[18px] border border-line bg-paper-2 p-5 font-mono text-[13px] leading-[1.6] text-ink'>
           <code data-lang={b.lang}>{b.code}</code>
         </pre>
       )
     case 'note':
       return (
-        <p key={i} className='mt-6 rounded-[6px] border-l-2 border-accent bg-paper-2 px-5 py-4 text-[15px] text-ink'>
+        <p key={i} className='mt-6 rounded-[18px] border-l-2 border-accent bg-paper-2 px-5 py-4 text-[15px] text-ink'>
           {b.text}
         </p>
       )

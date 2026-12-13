@@ -59,7 +59,7 @@ export default function HireBar() {
                   aria-label={c.label}
                   title={c.label}
                   {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}
-                  className='grid h-10 w-10 place-items-center rounded-[4px] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink'>
+                  className='grid h-10 w-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink'>
                   <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
                     <path d={ICONS[c.id]} />
                   </svg>
@@ -74,7 +74,7 @@ export default function HireBar() {
             target='_blank'
             rel='noopener'
             aria-label='WhatsApp'
-            className='grid h-10 w-10 place-items-center rounded-[4px] border border-line text-ink sm:hidden'>
+            className='grid h-10 w-10 place-items-center rounded-full border border-line text-ink sm:hidden'>
             <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
               <path d={ICONS.whatsapp} />
             </svg>
@@ -82,23 +82,23 @@ export default function HireBar() {
           <a
             href={`mailto:${PROFILE.email}`}
             aria-label='Email'
-            className='grid h-10 w-10 place-items-center rounded-[4px] border border-line text-ink sm:hidden'>
+            className='grid h-10 w-10 place-items-center rounded-full border border-line text-ink sm:hidden'>
             <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
               <path d={ICONS.mail} />
             </svg>
           </a>
 
-          <a href={PROFILE.resumePdf} download className='btn hidden h-10 px-4 text-[14px] md:inline-flex'>
+          <a href={PROFILE.resumePdf} download className='pill hidden h-10 px-4 text-[14px] md:inline-flex'>
             Résumé
           </a>
-          <Link href='/hire' className='btn btn-solid h-10 px-4 text-[14px]'>
+          <Link href='/hire' className='pill pill-solid h-10 px-4 text-[14px]'>
             Hire me
           </Link>
           <button
             type='button'
             onClick={hide}
             aria-label='Hide this bar'
-            className='hidden h-10 w-8 place-items-center rounded-[4px] text-ink-2 hover:text-ink sm:grid'>
+            className='hidden h-10 w-8 place-items-center rounded-full text-ink-2 hover:text-ink sm:grid'>
             <span aria-hidden className='text-[18px] leading-none'>
               ×
             </span>

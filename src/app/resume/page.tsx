@@ -39,13 +39,13 @@ export default function ResumePage() {
       <main id='main' className='wrap max-w-[1000px] pt-36 print:pt-0'>
         <div className='no-print flex flex-wrap items-center justify-between gap-4'>
           <p className='label'>Résumé</p>
-          <a href={PROFILE.resumePdf} className='btn group' download>
+          <a href={PROFILE.resumePdf} className='pill group' download>
             Download PDF <span className='arrow'>↓</span>
           </a>
         </div>
 
         <header className='mt-10 border-b border-line pb-10'>
-          <h1 className='text-[clamp(2.8rem,8vw,6rem)] font-serif leading-[0.95] tracking-[-0.03em]'>{PROFILE.name}</h1>
+          <h1 className='text-[clamp(2.8rem,8vw,6rem)] font-semibold tracking-[-0.035em] leading-[0.95] tracking-[-0.03em]'>{PROFILE.name}</h1>
           <p className='mt-4 text-[20px]'>
             {PROFILE.role} · <span className='text-ink-2'>{PROFILE.headline}</span>
           </p>
@@ -82,7 +82,7 @@ export default function ResumePage() {
           {EXPERIENCE.map((e) => (
             <article key={e.company} className='mt-8'>
               <div className='flex flex-wrap items-baseline justify-between gap-2'>
-                <h3 className='font-serif text-[22px] leading-snug'>
+                <h3 className='font-semibold tracking-[-0.035em] text-[22px] leading-snug'>
                   {e.role} — {e.legal === e.company ? e.company : `${e.legal} (${e.company})`}
                 </h3>
                 <p className='text-[13px] text-ink-2'>
@@ -118,7 +118,7 @@ export default function ResumePage() {
           </h2>
           {sideProjects.map((p) => (
             <article key={p.slug} className='mt-8'>
-              <h3 className='font-serif text-[22px] leading-snug'>
+              <h3 className='font-semibold tracking-[-0.035em] text-[22px] leading-snug'>
                 <Link href={`/work/${p.slug}`} className='link'>
                   {p.title}
                 </Link>
@@ -152,7 +152,7 @@ export default function ResumePage() {
             Education & publication
           </h2>
           <div className='mt-6 flex flex-wrap items-baseline justify-between gap-2'>
-            <h3 className='font-serif text-[22px] leading-snug'>
+            <h3 className='font-semibold tracking-[-0.035em] text-[22px] leading-snug'>
               {EDUCATION.degree} — {EDUCATION.school}
             </h3>
             <p className='text-[13px] text-ink-2'>

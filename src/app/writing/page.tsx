@@ -60,7 +60,7 @@ export default function WritingPage() {
             </nav>
           )}
           {PUBLISHED_POSTS.length === 0 ? (
-            <p className='rounded-[6px] border border-line p-8 text-center text-[16px] text-ink-2'>The first articles are on their way.</p>
+            <p className='rounded-[18px] border border-line p-8 text-center text-[16px] text-ink-2'>The first articles are on their way.</p>
           ) : (
             <ol className='border-b border-line'>
               {PUBLISHED_POSTS.map((p) => (
@@ -70,7 +70,7 @@ export default function WritingPage() {
                       <p className='text-[13px] text-ink-2'>
                         <time dateTime={p.published}>{fmt(p.published)}</time> · {p.tags.slice(0, 3).join(' · ')}
                       </p>
-                      <h2 className='mt-3 font-serif text-[clamp(1.5rem,2.4vw,2rem)] leading-tight group-hover:text-accent'>{p.title}</h2>
+                      <h2 className='mt-3 font-semibold tracking-[-0.035em] text-[clamp(1.5rem,2.4vw,2rem)] leading-tight group-hover:text-accent'>{p.title}</h2>
                       <p className='mt-3 max-w-[70ch] text-[16px] leading-[1.65] text-ink-2'>{p.description}</p>
                     </article>
                   </Link>

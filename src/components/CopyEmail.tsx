@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { PROFILE } from '@/content/profile'
 
 /** Copies the email address; falls back to opening the mail app. */
-export default function CopyEmail({ className = 'btn' }: { className?: string }) {
+export default function CopyEmail({ className = 'pill' }: { className?: string }) {
   const [copied, setCopied] = useState(false)
   return (
     <button

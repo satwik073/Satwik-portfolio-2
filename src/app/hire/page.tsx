@@ -121,13 +121,13 @@ export default function HirePage() {
           }
           title='Hire Satwik Kanhere'
           lede={`${PROFILE.role} in ${PROFILE.location.city} with ${PROFILE.yearsExperience} years shipping enterprise products in ${PROFILE.headline}. Here’s what I’m looking for and the fastest ways to reach me.`}>
-          <a href={`mailto:${PROFILE.email}?subject=Opportunity%20for%20Satwik%20Kanhere`} className='btn btn-solid'>
+          <a href={`mailto:${PROFILE.email}?subject=Opportunity%20for%20Satwik%20Kanhere`} className='pill pill-solid'>
             Email me
           </a>
-          <a href={PROFILE.resumePdf} className='btn' download>
+          <a href={PROFILE.resumePdf} className='pill' download>
             Download résumé
           </a>
-          <a href='/satwik-kanhere.vcf' className='btn' download>
+          <a href='/satwik-kanhere.vcf' className='pill' download>
             Save contact
           </a>
         </PageHero>
@@ -138,7 +138,7 @@ export default function HirePage() {
             <h2 id='glance' className='h-section'>
               At a glance
             </h2>
-            <dl className='mt-8 grid overflow-hidden rounded-[6px] border border-line sm:grid-cols-2'>
+            <dl className='mt-8 grid overflow-hidden rounded-[18px] border border-line sm:grid-cols-2'>
               {AT_A_GLANCE.map((r, i) => (
                 <div key={r.k} className={`flex flex-col gap-1 border-line p-5 ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''}`}>
                   <dt className='text-[13px] text-ink-2'>{r.k}</dt>
@@ -214,11 +214,11 @@ export default function HirePage() {
             <h2 id='why' className='h-section'>
               Why hire me
             </h2>
-            <dl className='mt-8 grid grid-cols-2 overflow-hidden rounded-[6px] border border-line lg:grid-cols-4'>
+            <dl className='mt-8 grid grid-cols-2 overflow-hidden rounded-[18px] border border-line lg:grid-cols-4'>
               {STATS.map((s, i) => (
                 <div key={s.label} className={`flex flex-col-reverse justify-end border-line p-6 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
                   <dt className='mt-2 text-[13px] text-ink-2'>{s.label}</dt>
-                  <dd className='font-serif text-[2.4rem] leading-none'>{s.value}</dd>
+                  <dd className='font-semibold tracking-[-0.035em] text-[2.4rem] leading-none'>{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -271,7 +271,7 @@ export default function HirePage() {
               </ul>
               <div className='mt-6 flex flex-wrap gap-3'>
                 <CopyEmail />
-                <a href='/satwik-kanhere.vcf' className='btn' download>
+                <a href='/satwik-kanhere.vcf' className='pill' download>
                   Save contact (.vcf)
                 </a>
               </div>
