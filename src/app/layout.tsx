@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
 import HirePopup from '@/components/HirePopup'
+import ClickNotify from '@/components/ClickNotify'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import SmoothScroll from '@/components/SmoothScroll'
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <ClickNotify />
         <HirePopup photo={PROFILE.photo} status={PROFILE.status} resume={PROFILE.resumePdf} email={PROFILE.email} />
         <CommandPaletteLoader />
         <SmoothScroll />

@@ -311,7 +311,8 @@
   }
 
   /* Inner pages share the product-site content width (footer sits outside <main>) */
-  main .wrap {
+  main .wrap,
+  main.wrap:not([class*='max-w-']) {
     max-width: 1160px;
   }
 

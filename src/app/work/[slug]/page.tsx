@@ -7,6 +7,8 @@ import { WORK, getCaseStudy, relatedCaseStudies } from '@/content/work'
 import { postForCase } from '@/content/writing'
 import { postsForCase } from '@/content/writing-utils'
 import ProjectCover from '@/components/ProjectCover'
+import CasePreview from '@/components/CasePreview'
+import OrgMark from '@/components/OrgMark'
 import { breadcrumbSchema, caseStudySchema, graph, pageMetadata } from '@/lib/seo'
 
 export const dynamicParams = false
@@ -65,54 +67,67 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </nav>
 
         <article>
-          <header className='mt-10'>
-            <p className='label fade-in'>
-              {String(i + 1).padStart(2, '0')} — {w.kind} · {w.org}
-            </p>
-            <h1 className='display fade-in mt-4 max-w-[16ch] text-balance'>{w.title}</h1>
-            <p className='lede fade-in mt-6 max-w-2xl text-ink-2'>{w.description}</p>
-            {w.similarTo.length > 0 && (
-              <p className='mt-5 text-[14px] text-ink-2'>
-                Similar in concept to <span className='text-ink'>{w.similarTo.join(', ')}</span>
-              </p>
-            )}
-            {postForCase(w.slug) && (
-              <Link href={`/writing/${postForCase(w.slug)!.slug}`} className='pill group mt-6'>
-                Read the in-depth article <span className='arrow'>↗</span>
-              </Link>
-            )}
+          <header className='mt-8 overflow-hidden rounded-[32px] bg-paper-2'>
+            <div className='grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-14'>
+              <div>
+                <p className='flex items-center gap-3 text-[13.5px] text-ink-2'>
+                  <OrgMark org={w.org} slug={w.slug} size={36} />
+                  <span>
+                    <span className='font-medium text-ink'>{w.org}</span> · {w.kind} · Case study {String(i + 1).padStart(2, '0')}
+                  </span>
+                </p>
+                <h1 className='mt-6 text-balance text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em]'>{w.title}</h1>
+                <p className='lede mt-5 max-w-[52ch] text-ink-2'>{w.description}</p>
+                {w.similarTo.length > 0 && (
+                  <p className='mt-4 text-[14px] text-ink-2'>
+                    Similar in concept to <span className='text-ink'>{w.similarTo.join(', ')}</span>
+                  </p>
+                )}
+                <div className='mt-7 flex flex-wrap gap-2.5'>
+                  {postForCase(w.slug) && (
+                    <Link href={`/writing/${postForCase(w.slug)!.slug}`} className='pill pill-solid group'>
+                      Read the in-depth article <span className='arrow'>→</span>
+                    </Link>
+                  )}
+                  <Link href='/hire' className='pill pill-line'>
+                    Hire me for work like this
+                  </Link>
+                </div>
+              </div>
+              <div className='glow tile relative bg-paper p-4 shadow-[0_30px_60px_-30px_rgb(16_24_40/0.35)] sm:p-6'>
+                <CasePreview slug={w.slug} />
+              </div>
+            </div>
+
+            <dl className='grid grid-cols-2 border-t border-line lg:grid-cols-4'>
+              <div className='border-line p-6 sm:p-8 max-lg:border-b max-lg:odd:border-r lg:border-r'>
+                <dt className='label'>Result</dt>
+                <dd className='mt-3 text-[clamp(1.8rem,2.6vw,2.4rem)] font-semibold leading-none tracking-[-0.04em]'>{w.metric.value}</dd>
+                <dd className='mt-2 text-[13px] text-ink-2'>{w.metric.label}</dd>
+              </div>
+              <div className='border-line p-6 sm:p-8 max-lg:border-b lg:border-r'>
+                <dt className='label'>Role</dt>
+                <dd className='mt-3 text-[16px] leading-snug'>{w.role}</dd>
+              </div>
+              <div className='border-line p-6 sm:p-8 max-lg:border-r lg:border-r'>
+                <dt className='label'>When</dt>
+                <dd className='mt-3 text-[16px]'>{w.year}</dd>
+              </div>
+              <div className='p-6 sm:p-8'>
+                <dt className='label'>Stack</dt>
+                <dd className='mt-3 flex flex-wrap gap-1.5'>
+                  {w.stack.map((s) => (
+                    <span key={s} className='chip bg-paper'>
+                      <TechIcon name={s} />
+                      {s}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
           </header>
 
-          <dl className='fade-in mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[18px] border border-line bg-line lg:grid-cols-4'>
-            <div className='bg-paper p-6'>
-              <dt className='label'>Result</dt>
-              <dd className='mt-4 font-semibold tracking-[-0.035em] text-[clamp(2rem,3vw,2.75rem)] leading-none'>
-                {w.metric.value}
-              </dd>
-              <dd className='mt-2 text-[13px] text-ink-2'>{w.metric.label}</dd>
-            </div>
-            <div className='bg-paper p-6'>
-              <dt className='label'>Role</dt>
-              <dd className='mt-4 text-[17px]'>{w.role}</dd>
-            </div>
-            <div className='bg-paper p-6'>
-              <dt className='label'>When</dt>
-              <dd className='mt-4 text-[17px]'>{w.year}</dd>
-            </div>
-            <div className='bg-paper p-6'>
-              <dt className='label'>Stack</dt>
-              <dd className='mt-4 flex flex-wrap gap-1.5'>
-                {w.stack.map((s) => (
-                  <span key={s} className='chip'>
-                    <TechIcon name={s} />
-                    {s}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          </dl>
-
-          <div className='mt-24 grid gap-16 lg:grid-cols-12'>
+          <div className='mt-20 grid gap-12 lg:grid-cols-12 lg:gap-16'>
             <aside className='label lg:col-span-3'>
               <p>Author</p>
               <p className='mt-2 normal-case tracking-normal text-ink'>

@@ -1,0 +1,96 @@
+import { PROFILE } from '@/content/profile'
+
+/**
+ * Emails the site owner when a visitor clicks a hiring link (Hire me, résumé,
+ * email, LinkedIn…). Needs RESEND_API_KEY in the environment; NOTIFY_EMAIL
+ * overrides the recipient. Without a key it quietly does nothing.
+ */
+
+const BOT = /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|preview|monitor|curl|wget|python|axios/i
+const recent = new Map<string, number>()
+
+const clip = (v: unknown, n = 300) => (typeof v === 'string' ? v.slice(0, n) : '')
+const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+
+function sourceOf(ref: string, utm: string) {
+  if (utm) return utm
+  if (!ref) return 'Direct / unknown'
+  try {
+    const h = new URL(ref).hostname.replace(/^www\./, '')
+    if (/google\./.test(h)) return `Google search (${h})`
+    if (/bing\.com|duckduckgo|yahoo\./.test(h)) return `Search (${h})`
+    if (/linkedin|lnkd\.in/.test(h)) return 'LinkedIn'
+    if (/t\.co$|twitter|x\.com/.test(h)) return 'X / Twitter'
+    if (/github/.test(h)) return 'GitHub'
+    if (/dev\.to|hashnode|medium/.test(h)) return `Blog (${h})`
+    return h
+  } catch {
+    return ref
+  }
+}
+
+export async function POST(req: Request) {
+  const key = process.env.RESEND_API_KEY
+  if (!key) return new Response(null, { status: 204 })
+
+  const ua = req.headers.get('user-agent') || ''
+  if (BOT.test(ua)) return new Response(null, { status: 204 })
+
+  let d: Record<string, unknown>
+  try {
+    const text = await req.text()
+    if (text.length > 4000) return new Response(null, { status: 413 })
+    d = JSON.parse(text)
+  } catch {
+    return new Response(null, { status: 400 })
+  }
+
+  // Best-effort throttle: one email per visitor + link per 10 minutes.
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim()
+  const dedupe = `${ip}|${clip(d.href)}`
+  const now = Date.now()
+  if ((recent.get(dedupe) || 0) > now - 10 * 60_000) return new Response(null, { status: 204 })
+  recent.set(dedupe, now)
+  if (recent.size > 500) recent.clear()
+
+  const h = (n: string) => decodeURIComponent(req.headers.get(n) || '')
+  const where = [h('x-vercel-ip-city'), h('x-vercel-ip-country-region'), h('x-vercel-ip-country')].filter(Boolean).join(', ') || 'Unknown'
+  const device = /mobile|android|iphone/i.test(ua) ? 'Mobile' : /ipad|tablet/i.test(ua) ? 'Tablet' : 'Desktop'
+  const browser = /edg\//i.test(ua) ? 'Edge' : /chrome|crios/i.test(ua) ? 'Chrome' : /firefox|fxios/i.test(ua) ? 'Firefox' : /safari/i.test(ua) ? 'Safari' : 'Other'
+  const os = /windows/i.test(ua) ? 'Windows' : /mac os/i.test(ua) && !/iphone|ipad/i.test(ua) ? 'macOS' : /iphone|ipad/i.test(ua) ? 'iOS' : /android/i.test(ua) ? 'Android' : /linux/i.test(ua) ? 'Linux' : 'Other'
+
+  const label = clip(d.label, 80) || 'link'
+  const firstSource = sourceOf(clip(d.firstRef), clip(d.firstUtm))
+  const rows: [string, string][] = [
+    ['Clicked', `${label} → ${clip(d.href)}`],
+    ['On page', clip(d.page)],
+    ['Came from (this visit)', sourceOf(clip(d.ref), clip(d.utm))],
+    ['First found the site via', `${firstSource}${d.firstLanding ? ` · landed on ${clip(d.firstLanding)}` : ''}`],
+    ['Visits so far', String(Number(d.visits) || 1)],
+    ['Pages this visit', clip(d.trail, 600) || clip(d.page)],
+    ['Location (approx.)', where],
+    ['Device', `${device} · ${browser} · ${os}${d.screen ? ` · ${clip(d.screen, 20)}` : ''}`],
+    ['Language / timezone', `${clip(d.lang, 20)} · ${clip(d.tz, 40)}`],
+    ['Time', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'],
+  ]
+
+  const html = `<div style="font:14px/1.5 -apple-system,Segoe UI,sans-serif;color:#111">
+<h2 style="margin:0 0 4px;font-size:18px">Someone clicked “${esc(label)}”</h2>
+<p style="margin:0 0 16px;color:#555">on satwik-kanhere.in</p>
+<table style="border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#666;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0">${esc(v)}</td></tr>`)
+    .join('')}</table></div>`
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.NOTIFY_FROM || 'Portfolio <onboarding@resend.dev>',
+      to: [process.env.NOTIFY_EMAIL || PROFILE.email],
+      subject: `🔔 ${label} clicked · ${where} · via ${firstSource}`,
+      html,
+      text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
+    }),
+  })
+  return new Response(null, { status: res.ok ? 204 : 502 })
+}
