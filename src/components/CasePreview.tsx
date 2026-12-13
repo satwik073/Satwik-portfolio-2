@@ -60,18 +60,65 @@ function Catalog() {
   )
 }
 
+/** Dark editor shell: title bar, file tree, tab strip and a line-numbered body. */
+function Editor({ files, active, tab, children }: { files: string[]; active: number; tab: string; children: React.ReactNode }) {
+  return (
+    <div className='flex h-full flex-col bg-[#0d1117] font-mono text-[9px] text-[#e6edf3]'>
+      <div className='flex items-center gap-1.5 border-b border-[#21262d] bg-[#161b22] px-3 py-1.5'>
+        <span className='h-2 w-2 rounded-full bg-[#ff5f57]' />
+        <span className='h-2 w-2 rounded-full bg-[#febc2e]' />
+        <span className='h-2 w-2 rounded-full bg-[#28c840]' />
+        <span className='ml-3 flex items-center gap-1 rounded-t-[4px] border-x border-t border-[#30363d] bg-[#0d1117] px-2 py-[3px] text-[8.5px]'>
+          <span className='h-1.5 w-1.5 rounded-full bg-[#2f81f7]' />
+          {tab}
+        </span>
+      </div>
+      <div className='flex min-h-0 flex-1'>
+        <ul className='w-[72px] shrink-0 space-y-[3px] border-r border-[#21262d] bg-[#010409] px-2 py-2 text-[8px] text-[#9ea7b3]'>
+          {files.map((f, i) => (
+            <li key={f} className={`truncate rounded-[3px] px-1 py-[1px] ${i === active ? 'bg-[#1f6feb33] text-[#e6edf3]' : ''}`}>
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div className='min-w-0 flex-1 py-2'>{children}</div>
+      </div>
+    </div>
+  )
+}
+
+type Tok = [string, string]
+/** One code line with a gutter number and an optional diff marker (+ / -). */
+function Ln({ n, mark, toks }: { n: number; mark?: '+' | '-'; toks: Tok[] }) {
+  const bg = mark === '+' ? 'bg-[#2ea04326]' : mark === '-' ? 'bg-[#f8514926]' : ''
+  return (
+    <div className={`flex items-center whitespace-pre leading-[15px] ${bg}`}>
+      <span className='w-6 shrink-0 select-none pr-1.5 text-right text-[#7d8590]'>{n}</span>
+      <span className={`w-2.5 shrink-0 ${mark === '+' ? 'text-[#3fb950]' : 'text-[#f85149]'}`}>{mark ?? ' '}</span>
+      <span className='truncate'>
+        {toks.map(([c, t], i) => (
+          <span key={i} style={{ color: c }}>
+            {t}
+          </span>
+        ))}
+      </span>
+    </div>
+  )
+}
+const K = '#ff7b72', F = '#d2a8ff', S = '#a5d6ff', V = '#e6edf3', C = '#8b949e', N = '#79c0ff', G = '#7ee787'
+
 function Migration() {
   return (
-    <Chrome title='app/products/page.tsx'>
-      <div className='space-y-[5px] font-mono text-[9px] leading-none'>
-        <p className='rounded-[3px] bg-[#ffecec] px-1.5 py-1 text-[#b42318]'>- &lt;?php get_template_part(&apos;loop&apos;) ?&gt;</p>
-        <p className='rounded-[3px] bg-[#ffecec] px-1.5 py-1 text-[#b42318]'>- &lt;?php wp_footer(); ?&gt;</p>
-        <p className='rounded-[3px] bg-[#e8f7ee] px-1.5 py-1 text-[#067647]'>+ export default async function Page() {'{'}</p>
-        <p className='rounded-[3px] bg-[#e8f7ee] px-1.5 py-1 text-[#067647]'>+ &nbsp;&nbsp;const items = await getProducts()</p>
-        <p className='rounded-[3px] bg-[#e8f7ee] px-1.5 py-1 text-[#067647]'>+ &nbsp;&nbsp;return &lt;ProductGrid items={'{items}'} /&gt;</p>
-        <p className='rounded-[3px] bg-[#e8f7ee] px-1.5 py-1 text-[#067647]'>+ {'}'}</p>
-      </div>
-    </Chrome>
+    <Editor files={['app', 'products', 'page.tsx', 'layout.tsx', 'lib', 'api.ts']} active={2} tab='page.tsx'>
+      <Ln n={1} mark='-' toks={[[C, '<?php '], [F, 'get_template_part'], [V, '('], [S, "'loop'"], [V, ') ?>']]} />
+      <Ln n={2} mark='-' toks={[[C, '<?php '], [F, 'wp_footer'], [V, '(); ?>']]} />
+      <Ln n={1} mark='+' toks={[[K, 'export default async function '], [F, 'Page'], [V, '() {']]} />
+      <Ln n={2} mark='+' toks={[[K, '  const '], [V, 'items = '], [K, 'await '], [F, 'getProducts'], [V, '()']]} />
+      <Ln n={3} mark='+' toks={[[K, '  return '], [G, '<ProductGrid '], [N, 'items'], [V, '={items} />']]} />
+      <Ln n={4} mark='+' toks={[[V, '}']]} />
+      <Ln n={5} toks={[[C, '// ISR: revalidate hourly']]} />
+      <Ln n={6} toks={[[K, 'export const '], [N, 'revalidate'], [V, ' = '], [N, '3600']]} />
+    </Editor>
   )
 }
 
@@ -192,24 +239,20 @@ function Builder() {
 
 function Ide() {
   return (
-    <div className='flex h-full flex-col bg-[#0d1117] text-[#c9d1d9]'>
-      <div className='flex items-center gap-1.5 border-b border-white/10 px-3 py-2'>
-        <span className='h-2 w-2 rounded-full bg-[#ff5f57]' />
-        <span className='h-2 w-2 rounded-full bg-[#febc2e]' />
-        <span className='h-2 w-2 rounded-full bg-[#28c840]' />
-        <span className='ml-2 font-mono text-[9.5px] text-[#a5aeb8]'>flux · index.ts</span>
-      </div>
-      <div className='space-y-[5px] p-3 font-mono text-[9px] leading-none'>
-        <p>
-          <span className='text-[#ff7b72]'>import</span> {'{ serve }'} <span className='text-[#ff7b72]'>from</span> <span className='text-[#a5d6ff]'>&apos;./server&apos;</span>
+    <Editor files={['src', 'server.ts', 'index.ts', 'ai.ts', 'package.json']} active={2} tab='index.ts'>
+      <Ln n={1} toks={[[K, 'import '], [V, '{ serve } '], [K, 'from '], [S, "'./server'"]]} />
+      <Ln n={2} toks={[]} />
+      <Ln n={3} toks={[[C, '// ✦ AI: start a dev server on :3000']]} />
+      <Ln n={4} toks={[[F, 'serve'], [V, '({ '], [N, 'port'], [V, ': '], [N, '3000'], [V, ' })']]} />
+      <Ln n={5} toks={[]} />
+      <div className='mx-2 mt-1.5 rounded-[4px] border border-[#30363d] bg-[#010409] px-2 py-1.5'>
+        <p className='text-[8px] uppercase tracking-[0.1em] text-[#9ea7b3]'>Terminal</p>
+        <p className='mt-1 text-[#e6edf3]'>
+          <span className='text-[#3fb950]'>➜</span> npm run dev
         </p>
-        <p className='text-[#8b949e]'>{'// ✦ AI: start a dev server on :3000'}</p>
-        <p>
-          <span className='text-[#d2a8ff]'>serve</span>({'{'} port: <span className='text-[#79c0ff]'>3000</span> {'}'})
-        </p>
-        <p className='mt-2 rounded-[3px] bg-white/5 px-1.5 py-1 text-[#7ee787]'>$ ready on http://localhost:3000</p>
+        <p className='text-[#7ee787]'>✓ ready on http://localhost:3000</p>
       </div>
-    </div>
+    </Editor>
   )
 }
 

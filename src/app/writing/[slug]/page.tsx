@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import CodeBlock from '@/components/CodeBlock'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import ProjectCover from '@/components/ProjectCover'
@@ -189,9 +190,7 @@ function renderBlock(b: Block, i: number) {
       )
     case 'code':
       return (
-        <pre key={i} className='mt-6 overflow-x-auto rounded-[18px] border border-line bg-paper-2 p-5 font-mono text-[13px] leading-[1.6] text-ink'>
-          <code data-lang={b.lang}>{b.code}</code>
-        </pre>
+        <CodeBlock key={i} code={b.code} lang={b.lang} />
       )
     case 'note':
       return (
