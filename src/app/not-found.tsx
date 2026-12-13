@@ -5,7 +5,7 @@ export const metadata = { title: 'Page not found', robots: { index: false } }
 
 export default function NotFound() {
   return (
-    <main id='main' className='wrap flex min-h-[80svh] flex-col justify-end pb-10 pt-36'>
+    <main id='main' className='wrap flex min-h-[80svh] flex-col justify-end pb-10 pt-20'>
       <p className='label'>Error 404</p>
       <h1 className='display mt-6'>
         Lost?

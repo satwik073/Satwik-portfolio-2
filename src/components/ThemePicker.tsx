@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { DEFAULT_THEME, THEMES, applyTheme, type ThemeId } from '@/content/themes'
 
 /** Header control: a swatch button that opens a small menu of colour themes. */
-export default function ThemePicker({ align = 'right' }: { align?: 'left' | 'right' }) {
+export default function ThemePicker({ align = 'right', placement = 'down' }: { align?: 'left' | 'right'; placement?: 'up' | 'down' }) {
   const [open, setOpen] = useState(false)
   const [current, setCurrent] = useState<ThemeId>(DEFAULT_THEME)
   const root = useRef<HTMLDivElement>(null)
@@ -38,14 +38,14 @@ export default function ThemePicker({ align = 'right' }: { align?: 'left' | 'rig
         aria-label={`Colour theme: ${active.label}`}
         className='flex h-9 items-center gap-2 rounded-full px-2.5 text-[13px] text-ink-2 transition-colors duration-300 hover:bg-paper-2 hover:text-ink'>
         <Swatch colors={active.swatch} />
-        <span className='hidden md:inline'>{active.label}</span>
+        <span className={placement === 'up' ? 'sr-only' : 'hidden md:inline'}>{active.label}</span>
       </button>
 
       {open && (
         <ul
           role='menu'
           aria-label='Colour themes'
-          className={`absolute top-11 z-50 w-48 overflow-hidden rounded-[18px] border border-line bg-paper p-1.5 shadow-xl ${
+          className={`absolute z-50 ${placement === 'up' ? 'bottom-14' : 'top-11'} w-48 overflow-hidden rounded-[18px] border border-line bg-paper p-1.5 shadow-xl ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}>
           {THEMES.map((t) => (

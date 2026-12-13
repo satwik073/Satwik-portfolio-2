@@ -31,23 +31,27 @@ const COLUMNS = [
  */
 export default function Footer() {
   return (
-    <footer className='relative mt-32 overflow-hidden border-t border-line bg-paper'>
+    <footer className='relative overflow-hidden bg-paper'>
       {/* Call to action */}
-      <div className='wrap flex flex-col items-center py-24 text-center'>
-        <h2 className='font-serif text-[clamp(2.2rem,4vw,3.25rem)] leading-[1.15]'>
-          Open to Software Engineer roles
-        </h2>
-        <p className='mt-4 max-w-xl text-[18px] leading-[26px] text-ink-2'>
-          Based in {PROFILE.location.city}. Available for on-site, hybrid or remote positions building production web
-          applications.
-        </p>
-        <div className='mt-9 flex flex-wrap justify-center gap-3'>
-          <Link href='/hire' className='btn btn-solid'>
-            Hire me
-          </Link>
-          <a href={PROFILE.resumePdf} className='btn' download>
-            Download résumé
-          </a>
+      <div className='shell py-24 sm:py-32'>
+        <div className='rounded-[32px] bg-paper-2 px-6 py-16 text-center sm:px-12 sm:py-20'>
+          <p className='inline-flex items-center gap-2 rounded-full bg-paper px-3.5 py-1 text-[13px] font-medium'>
+            <span className='pulse-dot' aria-hidden /> {PROFILE.status}
+          </p>
+          <h2 className='mx-auto mt-6 max-w-[18ch] text-balance text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.045em]'>
+            Hiring a software engineer? Let&apos;s talk.
+          </h2>
+          <p className='mx-auto mt-5 max-w-xl text-[17px] leading-[1.6] text-ink-2'>
+            Based in {PROFILE.location.city}. Open to on-site, hybrid or remote roles building production web applications.
+          </p>
+          <div className='mt-9 flex flex-wrap justify-center gap-2.5'>
+            <Link href='/hire' className='pill pill-solid'>
+              Hire me
+            </Link>
+            <a href={PROFILE.resumePdf} className='pill bg-paper' download>
+              Download résumé
+            </a>
+          </div>
         </div>
       </div>
 
@@ -65,15 +69,18 @@ export default function Footer() {
         </div>
 
       {/* Columns */}
-      <div className='wrap relative z-10 grid gap-14 pb-16 pt-16 lg:grid-cols-12'>
+      <div className='shell relative z-10 grid gap-14 pb-16 pt-16 lg:grid-cols-12'>
         <div className='lg:col-span-4'>
-          <p className='font-serif text-[26px] leading-none'>{PROFILE.name}</p>
+          <p className='flex items-center gap-2.5 text-[18px] font-semibold tracking-[-0.03em]'>
+            <span aria-hidden className='inline-flex h-8 w-8 items-center justify-center rounded-[9px] bg-ink text-[12px] font-bold text-paper'>SK</span>
+            {PROFILE.name}
+          </p>
           <p className='mt-4 max-w-[34ch] text-[14px] leading-[22px] text-ink-2'>
             Satwik Kanhere (also spelled Satvik) — software engineer building fast, data-heavy web products with{' '}
             {PROFILE.headline}.
           </p>
 
-          <p className='mt-10 text-[18px]'>Talk with Satwik</p>
+          <p className='mt-10 text-[15px] font-semibold'>Talk with Satwik</p>
           <div className='mt-4 flex items-center gap-3'>
             <div className='relative h-10 w-10 overflow-hidden rounded-full'>
               <Image src={PROFILE.photo} alt='Satwik Kanhere, software engineer' fill sizes='40px' className='object-cover' />
@@ -102,7 +109,7 @@ export default function Footer() {
         <nav aria-label='Footer' className='grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8'>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h2 className='text-[15px] text-ink'>{col.title}</h2>
+              <h2 className='text-[14px] font-semibold text-ink'>{col.title}</h2>
               <ul className='mt-5 space-y-3.5'>
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -135,7 +142,7 @@ export default function Footer() {
       </div>
 
         {/* Legal row sits on the haze, before the grass, so it stays readable */}
-        <div className='wrap relative z-10 flex items-center justify-between border-t border-ink/10 py-6 text-[13px] text-ink-2'>
+        <div className='shell relative z-10 flex items-center justify-between border-t border-ink/10 py-6 text-[13px] text-ink-2'>
           <p>
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location.city}, India
           </p>

@@ -16,7 +16,7 @@ const TOGGLES: { key: Exclude<keyof A11yPrefs, 'text'>; label: string; hint: str
 ]
 
 /** Accessibility menu: text size, contrast, links, font, spacing, motion and colour. Saved per visitor. */
-export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right' }) {
+export default function A11yMenu({ align = 'right', placement = 'down' }: { align?: 'left' | 'right'; placement?: 'up' | 'down' }) {
   const [open, setOpen] = useState(false)
   const [prefs, setPrefs] = useState<A11yPrefs>(A11Y_DEFAULTS)
   const root = useRef<HTMLDivElement>(null)
@@ -72,7 +72,7 @@ export default function A11yMenu({ align = 'right' }: { align?: 'left' | 'right'
         <div
           role='dialog'
           aria-label='Accessibility options'
-          className={`absolute top-11 z-50 w-[min(320px,calc(100vw-24px))] rounded-[18px] border border-line bg-paper p-4 shadow-xl ${
+          className={`absolute z-50 ${placement === 'up' ? 'bottom-14' : 'top-11'} w-[min(320px,calc(100vw-24px))] rounded-[18px] border border-line bg-paper p-4 shadow-xl ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}>
           <p className='text-[15px] text-ink'>Accessibility</p>

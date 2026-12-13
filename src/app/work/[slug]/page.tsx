@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
-import Haze from '@/components/Haze'
 import { PROFILE } from '@/content/profile'
 import { WORK, getCaseStudy, relatedCaseStudies } from '@/content/work'
 import { postForCase } from '@/content/writing'
@@ -42,9 +41,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       />
       <div className='relative isolate overflow-hidden'>
         <div className='no-print'>
-          <Haze from='top' className='inset-x-0 top-0 h-[640px]' />
         </div>
-      <main id='main' className='wrap pt-32'>
+      <main id='main' className='wrap pt-10'>
         <nav aria-label='Breadcrumb' className='label fade-in'>
           <ol className='flex flex-wrap gap-2'>
             <li>

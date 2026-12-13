@@ -45,7 +45,7 @@ export default function WorkPage() {
           title='Work'
           lede='Production systems I’ve built at WizCommerce, plus products of my own. Each case study covers the problem, what I built, and the result.'
         />
-        <div className='wrap grid gap-5 md:grid-cols-2 xl:grid-cols-3'>
+        <div className='wrap grid gap-x-5 gap-y-12 md:grid-cols-2 lg:grid-cols-3'>
           {WORK.map((w) => (
             <ProjectCover key={w.slug} w={w} headingLevel='h2' />
           ))}

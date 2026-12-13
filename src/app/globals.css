@@ -117,8 +117,8 @@
   }
   body {
     @apply font-sans antialiased;
-    font-weight: 300;
-    letter-spacing: 0.01em;
+    font-weight: 400;
+    letter-spacing: -0.006em;
     background: var(--paper);
     color: var(--ink);
     overflow-x: clip;
@@ -138,53 +138,60 @@
 }
 
 /* ───────────────────────── Components ─────────────────────────
-   Editorial type scale: oversized, tightly tracked Geist headings with an
-   italic serif accent (.serif-i), mono labels and generous rhythm.
-   NOTE: .btn, .btn-solid, .font-serif, .link and .wrap are also used by the
-   footer — keep them as they are so the footer stays unchanged.          */
+   Product-site design language: centred heavy headlines with inline icon
+   chips, black/grey pill buttons, soft grey tiles holding white "screens",
+   two-tone statements and quiet grey logo rows.                          */
 @layer components {
   .wrap {
     @apply mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 2xl:px-16;
   }
+  /* Main content width for every page (header, sections) */
+  .shell {
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8;
+  }
 
-  /* Hero name on the home page */
-  .display-xl {
+  .hero-title {
     font-family: var(--font-sans);
-    font-size: clamp(3.6rem, 12.5vw, 11.5rem);
-    line-height: 0.88;
-    letter-spacing: -0.065em;
+    font-size: clamp(2.7rem, 6.4vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.05em;
     font-weight: 600;
   }
-  /* Page titles */
   .display {
     font-family: var(--font-sans);
-    font-size: clamp(3rem, 8.2vw, 7.25rem);
-    line-height: 0.92;
-    letter-spacing: -0.06em;
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.048em;
     font-weight: 600;
   }
   .h-section {
     font-family: var(--font-sans);
-    font-size: clamp(2.3rem, 5vw, 4.25rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.042em;
     font-weight: 600;
   }
   .h-sub {
     font-family: var(--font-sans);
-    font-size: clamp(1.4rem, 2vw, 1.8rem);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+    line-height: 1.22;
+    letter-spacing: -0.028em;
     font-weight: 600;
   }
-  /* Italic serif accent for a word or two inside a heading */
+  /* Two-tone statement: dark first line, grey follow-up */
+  .statement {
+    @apply text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-ink;
+  }
+  .statement-mute {
+    @apply text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-ink-2;
+  }
   .serif-i {
     font-family: var(--font-instrument), Georgia, 'Times New Roman', serif;
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.02em;
   }
-  /* Every heading-face use gets the same medium weight and tight tracking */
+  /* Footer keeps using the heading face hook */
   .font-serif {
     font-weight: 500;
     letter-spacing: -0.035em;
@@ -193,13 +200,13 @@
     font-family: var(--font-sans);
   }
   .label {
-    @apply font-mono text-[12px] font-normal uppercase tracking-[0.14em] text-ink-2;
+    @apply text-[13px] font-medium text-ink-2;
+  }
+  .mono {
+    @apply font-mono text-[12px] uppercase tracking-[0.12em] text-ink-2;
   }
   .lede {
-    @apply text-[clamp(1.15rem,1.55vw,1.4rem)] leading-[1.5] text-ink-2;
-  }
-  .statement {
-    @apply text-[clamp(1.5rem,2.8vw,2.5rem)] font-medium leading-[1.18] tracking-[-0.035em] text-ink;
+    @apply text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.6] text-ink-2;
   }
   .prose-body p {
     @apply text-[17px] leading-[1.7] text-ink-2;
@@ -211,6 +218,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Inline icon chip inside a headline (rounded square) */
+  .chip-icon {
+    @apply mx-[0.08em] inline-flex h-[0.86em] w-[0.86em] -translate-y-[0.06em] items-center justify-center overflow-hidden rounded-[0.22em] align-middle shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)];
+  }
+
   .link {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     transition: background-size 0.4s var(--ease-out-expo), color 0.3s;
@@ -218,106 +230,91 @@
   .link:hover {
     background-size: 100% 1px;
   }
-
   .arrow {
     display: inline-block;
     transition: transform 0.4s var(--ease-out-expo);
   }
   .group:hover .arrow {
-    transform: translate(2px, -2px);
-  }
-  /* Round arrow badge on cards; fills with the accent on hover */
-  .arrow-badge {
-    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-[15px] text-ink transition-[background-color,border-color,color,transform] duration-500;
-  }
-  .group:hover .arrow-badge {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    transform: rotate(45deg);
+    transform: translateX(3px);
   }
 
-  /* Footer buttons (unchanged) */
+  /* Legacy buttons (kept for any remaining use) */
   .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-[rgb(11_11_11/0.14)] bg-paper px-6 text-[15px] font-normal transition-[background-color,border-color,color] duration-300;
-  }
-  .dark .btn {
-    border-color: var(--line);
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-paper px-6 text-[15px] font-medium transition-colors duration-300;
   }
   .btn:hover {
     border-color: var(--ink);
   }
   .btn-solid {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-  .btn-solid:hover {
-    background: color-mix(in srgb, var(--accent) 86%, black);
-    border-color: color-mix(in srgb, var(--accent) 86%, black);
-    color: var(--accent-ink);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
   }
 
-  /* Site buttons */
+  /* Buttons */
   .pill {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border bg-paper px-6 text-[15px] font-medium tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-300;
-    border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-paper-2 px-5 text-[14.5px] font-medium text-ink transition-[background-color,color,transform] duration-300;
   }
   .pill:hover {
-    border-color: var(--ink);
+    background: color-mix(in srgb, var(--paper-2) 80%, var(--ink));
   }
   .pill:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .pill-solid {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
+    background: var(--ink);
+    color: var(--paper);
   }
   .pill-solid:hover {
-    background: color-mix(in srgb, var(--accent) 84%, black);
-    border-color: color-mix(in srgb, var(--accent) 84%, black);
-    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--ink) 82%, var(--paper));
+    color: var(--paper);
+  }
+  .pill-line {
+    @apply bg-paper;
+    box-shadow: inset 0 0 0 1px var(--line);
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-paper px-3 py-1 text-[12.5px] text-ink-2;
+    @apply inline-flex items-center rounded-full bg-paper-2 px-2.5 py-1 text-[12px] font-medium text-ink-2;
   }
 
   .pulse-dot {
-    @apply relative inline-flex h-2 w-2 rounded-full bg-[#2f8f55];
+    @apply relative inline-flex h-2 w-2 rounded-full bg-[#22a35a];
   }
   .pulse-dot::after {
     content: '';
     position: absolute;
     inset: -4px;
     border-radius: 9999px;
-    background: #2f8f55;
+    background: #22a35a;
     opacity: 0.25;
     animation: ping 2.4s var(--ease-out-expo) infinite;
   }
 
+  /* Soft grey tile that frames a white "screen" */
+  .tile {
+    @apply rounded-[24px] bg-paper-2 transition-[background-color] duration-500;
+  }
+  .screen {
+    @apply overflow-hidden rounded-[12px] bg-paper shadow-[0_1px_2px_rgb(16_24_40/0.06),0_12px_32px_-12px_rgb(16_24_40/0.18)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)];
+  }
+  .group:hover .screen {
+    transform: translateY(-4px) scale(1.012);
+  }
+
   .card {
-    @apply rounded-[20px] border border-line bg-paper-2/45 transition-[border-color,box-shadow,transform,background-color] duration-500;
+    @apply rounded-[20px] border border-line bg-paper transition-[border-color,box-shadow,transform] duration-500;
   }
-  a.card:hover,
-  .card:has(a:hover) {
-    border-color: color-mix(in srgb, var(--ink) 22%, transparent);
-    background: var(--paper);
-    box-shadow: 0 30px 60px -36px rgb(16 24 40 / 0.35);
-  }
-  @media (hover: hover) {
-    a.card:hover {
-      transform: translateY(-4px);
-    }
+  a.card:hover {
+    border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+    box-shadow: 0 22px 44px -30px rgb(16 24 40 / 0.35);
   }
 
-  /* Strong editorial rule above sections */
-  .rule {
-    border-top: 1px solid var(--ink);
+  /* Inner pages share the product-site content width (footer sits outside <main>) */
+  main .wrap {
+    max-width: 1160px;
   }
 
-  /* List rows (work / writing indexes) */
   .row-fill {
     transition: background-color 0.4s;
   }
@@ -362,8 +359,23 @@
     transform: none;
   }
 }
+@keyframes blur-in {
+  from {
+    filter: blur(6px);
+    transform: translateY(6px);
+  }
+  to {
+    filter: none;
+    transform: none;
+  }
+}
 .fade-in {
-  animation: settle 0.9s var(--ease-out-expo) both;
+  animation: blur-in 0.7s var(--ease-out-expo) both;
+}
+/* Staggered soft blur on load; set style={{ '--i': n }} for the delay step. */
+.blur-in {
+  animation: blur-in 0.7s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 .page-in {
   animation: settle 0.6s var(--ease-out-expo) both;
@@ -423,7 +435,7 @@ html.a11y-font .font-serif,
 html.a11y-font .display,
 html.a11y-font .h-section,
 html.a11y-font .h-sub,
-html.a11y-font .display-xl,
+html.a11y-font .hero-title,
 html.a11y-font .serif-i {
   font-family: Verdana, Tahoma, 'Segoe UI', system-ui, sans-serif !important;
   font-weight: 400 !important;

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
-import Haze from '@/components/Haze'
 import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS } from '@/content/profile'
 import { WIZCOMMERCE_POINT_CASES, WORK } from '@/content/work'
 import { graph, pageMetadata, webPageSchema } from '@/lib/seo'
@@ -34,9 +33,8 @@ export default function ResumePage() {
       />
       <div className='relative isolate overflow-hidden'>
         <div className='no-print'>
-          <Haze from='top' className='inset-x-0 top-0 h-[560px]' />
         </div>
-      <main id='main' className='wrap max-w-[1000px] pt-36 print:pt-0'>
+      <main id='main' className='wrap max-w-[1000px] pt-16 print:pt-0'>
         <div className='no-print flex flex-wrap items-center justify-between gap-4'>
           <p className='label'>Résumé</p>
           <a href={PROFILE.resumePdf} className='pill group' download>

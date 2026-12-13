@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
-import Haze from '@/components/Haze'
 import ProjectCover from '@/components/ProjectCover'
 import AuthorBox from '@/components/AuthorBox'
 import { hubForTag, readingMinutes, wordCount } from '@/content/writing-utils'
@@ -48,8 +47,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         />
       )}
       <div className='relative isolate overflow-hidden'>
-        <Haze from='top' className='inset-x-0 top-0 h-[560px]' />
-        <main id='main' className='wrap pt-32'>
+        <main id='main' className='wrap pt-10'>
           {p.draft && (
             <p role='status' className='mb-8 rounded-[18px] border border-accent/40 bg-accent/10 px-5 py-3 text-[14px] text-ink'>
               Draft — not indexed or listed. Review it, then set <code>draft: false</code> in src/content/writing.ts to publish.

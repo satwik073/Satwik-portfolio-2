@@ -7,7 +7,6 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
 import SmoothScroll from '@/components/SmoothScroll'
-import HireBar from '@/components/HireBar'
 import { DEFAULT_THEME, THEME_BOOT_SCRIPT, isDarkTheme } from '@/content/themes'
 import { A11Y_BOOT_SCRIPT } from '@/content/a11y'
 import CommandPaletteLoader from '@/components/CommandPaletteLoader'
@@ -84,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
-        <HireBar />
         <CommandPaletteLoader />
         <SmoothScroll />
         <SpeedInsights />
