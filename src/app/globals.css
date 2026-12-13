@@ -477,3 +477,37 @@ html.a11y-grayscale {
     color: #000 !important;
   }
 }
+
+/* ───────── Mega menu (CSS only: hover or keyboard focus) ───────── */
+.mega-panel {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--ease-out-expo),
+    visibility 0s linear 0.2s;
+}
+.mega:hover .mega-panel,
+.mega:focus-within .mega-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.06s, 0.06s, 0s;
+}
+.mega:hover .mega-trigger,
+.mega:focus-within .mega-trigger {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.mega:hover .mega-chevron,
+.mega:focus-within .mega-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega-panel {
+    transition: none;
+  }
+}
