@@ -1,9 +1,30 @@
 import { PROFILE } from '@/content/profile'
 
 /**
- * Emails the site owner when a visitor clicks a hiring link (Hire me, résumé,
- * email, LinkedIn…). Needs RESEND_API_KEY in the environment; NOTIFY_EMAIL
- * overrides the recipient. Without a key it quietly does nothing.
+ * POST /api/notify — emails the site owner when a visitor clicks a hiring link
+ * (Hire me, résumé, email, phone, WhatsApp, LinkedIn, GitHub, X).
+ * The browser side lives in src/components/ClickNotify.tsx.
+ *
+ * ── Setup (Vercel → Project → Settings → Environment Variables) ──────────────
+ *   RESEND_API_KEY  required  API key from https://resend.com/api-keys (starts with "re_")
+ *   NOTIFY_EMAIL    optional  Where alerts go. Default: PROFILE.email
+ *   NOTIFY_FROM     optional  Sender, e.g. "Portfolio <alerts@satwik-kanhere.in>".
+ *                             Needs the domain verified in Resend. Default: onboarding@resend.dev
+ *                             (which can only send to the email your Resend account uses).
+ * After adding or changing a variable, redeploy — Vercel only reads them at deploy time.
+ *
+ * ── When an email is sent ─────────────────────────────────────────────────────
+ *   • Only on a hiring-link click — plain page visits never send mail.
+ *   • Skipped for bots / PageSpeed / crawlers (user-agent check).
+ *   • At most one per visitor + link every 10 minutes (best-effort, per server instance),
+ *     and the browser sends each link only once per session.
+ *   • Without RESEND_API_KEY the route returns 204 and does nothing.
+ *
+ * ── What it contains ──────────────────────────────────────────────────────────
+ *   Link clicked, page, this visit's source, first-ever source + landing page,
+ *   pages viewed this visit, visit count, approx. city/country (Vercel geo headers),
+ *   device / browser / OS, language, timezone and time (IST).
+ *   It cannot identify the person — there is no login — only where they came from.
  */
 
 const BOT = /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|preview|monitor|curl|wget|python|axios/i

@@ -29,8 +29,16 @@ const utmOf = (search: string) => {
 const external = (ref: string) => (ref && !ref.startsWith(location.origin) ? ref : '')
 
 /**
- * Remembers where a visitor came from and, when they click a hiring link,
- * sends one small beacon to /api/notify (which emails the owner).
+ * Click alerts — browser side.
+ *
+ * 1. On every page view it stores, in this visitor's own browser:
+ *    - localStorage "cn-first":   first-ever referrer / UTM, landing page, visit count
+ *    - sessionStorage "cn-session": this visit's referrer / UTM, page trail, links already sent
+ * 2. When a hiring link is clicked (see labelFor), it sends ONE small beacon to
+ *    /api/notify, which emails the owner. Same link twice in a session = no second email.
+ *
+ * Nothing is sent on plain visits. Add data-notify='Label' to any <a> to track it too.
+ * Server side + env setup: src/app/api/notify/route.ts
  */
 export default function ClickNotify() {
   const pathname = usePathname()
