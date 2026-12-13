@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import FooterScene from './FooterScene'
 import Link from 'next/link'
 import { CHANNELS, EDUCATION, EXPERIENCE, NAV, PROFILE } from '@/content/profile'
 import { ICONS } from './icons'
@@ -56,17 +57,6 @@ export default function Footer() {
       </div>
 
       <div className='relative isolate border-t border-line'>
-        {/* Landscape photo rising out of the cream page (Unsplash, free licence) */}
-        <div aria-hidden className='pointer-events-none absolute inset-x-0 bottom-0 top-[30%] -z-10'>
-          <Image
-            src='/images/footer-landscape.jpg'
-            alt='Green grassland and hills under a hazy sky'
-            fill
-            sizes='100vw'
-            className='object-cover object-[center_68%] [filter:var(--photo-filter)] dark:opacity-35'
-          />
-          <div className='absolute inset-0 bg-[linear-gradient(to_bottom,var(--paper)_0%,color-mix(in_srgb,var(--paper)_75%,transparent)_30%,color-mix(in_srgb,var(--paper)_20%,transparent)_62%,transparent_85%)]' />
-        </div>
 
       {/* Columns */}
       <div className='shell relative z-10 grid gap-14 pb-16 pt-16 lg:grid-cols-12'>
@@ -150,8 +140,13 @@ export default function Footer() {
         </div>
 
         {/* Oversized wordmark: fitted edge-to-edge, fading into the meadow and bleeding off the bottom */}
-        <div aria-hidden className='relative h-[22vw] max-h-[300px] min-h-[120px] overflow-hidden'>
-          <svg viewBox='0 0 1000 150' preserveAspectRatio='xMidYMin meet' className='absolute inset-x-0 top-[6%] mx-auto w-[96%] select-none'>
+        <div aria-hidden className='relative h-[30vw] max-h-[400px] min-h-[170px] overflow-hidden'>
+          {/* Dusk mountain illustration (inline SVG), fading up into the page */}
+          <div className='absolute inset-0 [filter:var(--photo-filter)] dark:opacity-60'>
+            <FooterScene />
+          </div>
+          <div className='absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(to_bottom,var(--paper),transparent)]' />
+          <svg viewBox='0 0 1000 150' preserveAspectRatio='xMidYMin meet' className='absolute inset-x-0 bottom-[-3%] mx-auto w-[96%] select-none'>
             <defs>
               <linearGradient id='wordmark-fade' x1='0' y1='0' x2='0' y2='1'>
                 <stop offset='0' stopColor='#ffffff' stopOpacity='0.82' />

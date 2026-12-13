@@ -55,98 +55,171 @@ export default function Home() {
       />
 
       <main id='main'>
-        {/* ─────────── Hero: personal intro ─────────── */}
-        <section className='shell grid items-center gap-12 pb-20 pt-12 sm:pt-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-24 lg:pt-24'>
-          <div>
-            <div className='fade-in flex flex-wrap items-center gap-4'>
-              <picture className='block h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[24px] bg-paper-2 shadow-[0_10px_30px_-12px_rgb(16_24_40/0.35)] ring-1 ring-black/5 sm:h-24 sm:w-24'>
-                <source type='image/avif' srcSet={PORTRAIT_AVIF_DATA_URI} />
-                <img src={PROFILE.photo} alt='Satwik Kanhere' width={96} height={96} decoding='sync' fetchPriority='high' className='h-full w-full object-cover' />
-              </picture>
-              <Link
-                href='/hire'
-                className='group inline-flex items-center gap-2 rounded-full bg-paper-2 px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-[color-mix(in_srgb,var(--paper-2)_85%,var(--ink))]'>
-                <span className='pulse-dot' aria-hidden />
-                {PROFILE.status}
-                <span className='arrow text-ink-2'>→</span>
-              </Link>
-            </div>
+        {/* ─────────── Hero banner ─────────── */}
+        <section className='shell pt-4 sm:pt-6'>
+          <div className='relative isolate overflow-hidden rounded-[28px] border border-line bg-paper-2 sm:rounded-[36px]'>
+            {/* backdrop: soft colour glows + dot grid fading out from the centre */}
+            <div
+              aria-hidden
+              className='absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_8%_0%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_70%),radial-gradient(50%_60%_at_100%_100%,rgb(47_107_255/0.14),transparent_70%)]'
+            />
+            <div
+              aria-hidden
+              className='absolute inset-0 -z-10 bg-[radial-gradient(circle,color-mix(in_srgb,var(--ink)_16%,transparent)_1px,transparent_1.4px)] [background-size:22px_22px] [mask-image:radial-gradient(70%_70%_at_60%_40%,#000_30%,transparent_80%)]'
+            />
 
-            <p className='fade-in mt-9 text-[clamp(1.25rem,2vw,1.6rem)] font-medium tracking-[-0.03em] text-ink-2'>Hi, I&apos;m</p>
-            <h1 className='hero-title fade-in mt-1'>
-              Satwik Kanhere<span className='text-ink-2'>.</span>
-              <span className='sr-only'> Software Engineer in Bengaluru, India.</span>
-            </h1>
+            <div className='grid items-center gap-12 px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:px-16 lg:py-20'>
+              <div>
+                <div className='fade-in flex flex-wrap items-center gap-4'>
+                  <picture className='block h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[22px] bg-paper shadow-[0_12px_30px_-12px_rgb(16_24_40/0.45)] ring-4 ring-paper sm:h-[88px] sm:w-[88px]'>
+                    <source type='image/avif' srcSet={PORTRAIT_AVIF_DATA_URI} />
+                    <img src={PROFILE.photo} alt='Satwik Kanhere' width={88} height={88} decoding='sync' fetchPriority='high' className='h-full w-full object-cover' />
+                  </picture>
+                  <Link
+                    href='/hire'
+                    className='group inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-sm transition-colors hover:border-ink/30'>
+                    <span className='pulse-dot' aria-hidden />
+                    {PROFILE.status}
+                    <span className='arrow text-ink-2'>→</span>
+                  </Link>
+                </div>
 
-            <p className='fade-in mt-6 max-w-[40ch] text-[clamp(1.15rem,1.6vw,1.35rem)] leading-[1.55] tracking-[-0.015em] text-ink-2'>
-              A <span className='text-ink'>software engineer</span> in {PROFILE.location.city} who builds fast, data-heavy web products. Right now I&apos;m at{' '}
-              <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link text-ink'>
-                {PROFILE.company.name}
-              </a>
-              , shipping 500K-row grids, 100K-SKU catalogs and pages that load 65% faster.
-            </p>
+                <p className='fade-in mt-9 text-[clamp(1.2rem,1.9vw,1.5rem)] font-medium tracking-[-0.03em] text-ink-2'>Hi, I&apos;m</p>
+                <h1 className='hero-title fade-in mt-1'>
+                  Satwik Kanhere<span className='text-accent'>.</span>
+                  <span className='sr-only'> Software Engineer in Bengaluru, India.</span>
+                </h1>
+                <p className='fade-in mt-3 text-[clamp(1.35rem,2.4vw,2rem)] font-semibold leading-[1.2] tracking-[-0.035em]'>
+                  I build <span className='serif-i text-[1.12em] font-normal'>fast,</span> data-heavy web products.
+                </p>
 
-            <div className='fade-in mt-9 flex flex-wrap items-center gap-2.5'>
-              <Link href='/hire' className='pill pill-solid'>
-                Hire me
-              </Link>
-              <Link href='/work' className='pill group'>
-                See my work <span className='arrow'>→</span>
-              </Link>
-              <ul className='ml-1 flex items-center gap-1' aria-label='Profiles'>
-                {CHANNELS.filter((c) => ['linkedin', 'github', 'x', 'mail'].includes(c.id)).map((c) => (
-                  <li key={c.id}>
-                    <a
-                      href={c.href}
-                      aria-label={c.label}
-                      title={c.label}
-                      {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}
-                      className='grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2'>
-                      <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
-                        <path d={ICONS[c.id]} />
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                <p className='fade-in mt-5 max-w-[46ch] text-[clamp(1.02rem,1.3vw,1.15rem)] leading-[1.6] text-ink-2'>
+                  {PROFILE.role} in {PROFILE.location.city}. At{' '}
+                  <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link text-ink'>
+                    {PROFILE.company.name}
+                  </a>{' '}
+                  I ship 500K-row grids, 100K-SKU catalogs and pages that load 65% faster.
+                </p>
+
+                <div className='fade-in mt-8 flex flex-wrap items-center gap-2.5'>
+                  <Link href='/hire' className='pill pill-solid'>
+                    Hire me
+                  </Link>
+                  <Link href='/work' className='pill pill-line group'>
+                    See my work <span className='arrow'>→</span>
+                  </Link>
+                  <ul className='ml-1 flex items-center gap-0.5' aria-label='Profiles'>
+                    {CHANNELS.filter((c) => ['linkedin', 'github', 'x', 'mail'].includes(c.id)).map((c) => (
+                      <li key={c.id}>
+                        <a
+                          href={c.href}
+                          aria-label={c.label}
+                          title={c.label}
+                          {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}
+                          className='grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper'>
+                          <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
+                            <path d={ICONS[c.id]} />
+                          </svg>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Composition: profile card with floating proof points */}
+              <div className='relative lg:py-10'>
+                {/* floating: PageSpeed */}
+                <div aria-hidden className='absolute -right-2 -top-6 z-10 hidden rotate-[4deg] items-center gap-3 rounded-[16px] border border-line bg-paper px-3.5 py-2.5 shadow-[0_16px_32px_-18px_rgb(16_24_40/0.45)] lg:flex'>
+                  <span className='relative grid h-10 w-10 place-items-center rounded-full bg-[conic-gradient(#0c9d58_100%,transparent_0)] p-[3px]'>
+                    <span className='grid h-full w-full place-items-center rounded-full bg-paper text-[12px] font-bold text-[#0a7a43]'>100</span>
+                  </span>
+                  <span className='text-[12px] leading-tight'>
+                    <span className='block font-semibold text-ink'>PageSpeed</span>
+                    <span className='text-ink-2'>this very site</span>
+                  </span>
+                </div>
+
+                <aside aria-label='At a glance' className='relative rounded-[26px] border border-line bg-paper/70 p-2 backdrop-blur'>
+                  <div className='rounded-[20px] bg-paper p-6 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_24px_48px_-28px_rgb(16_24_40/0.3)] sm:p-7'>
+                    <p className='flex items-center justify-between text-[13px] text-ink-2'>
+                      <span className='font-medium text-ink'>At a glance</span>
+                      <span className='font-mono text-[11px] uppercase tracking-[0.12em]'>{PROFILE.location.city}, IN</span>
+                    </p>
+                    <dl className='mt-4 divide-y divide-line text-[14.5px]'>
+                      {[
+                        { k: 'Role', v: `${PROFILE.role}` },
+                        { k: 'Company', v: PROFILE.company.name },
+                        { k: 'Experience', v: `${PROFILE.yearsExperience} years` },
+                        { k: 'Focus', v: 'Grids, catalogs, performance' },
+                        { k: 'Open to', v: 'On-site · Hybrid · Remote' },
+                      ].map((r) => (
+                        <div key={r.k} className='flex items-baseline justify-between gap-6 py-3'>
+                          <dt className='text-ink-2'>{r.k}</dt>
+                          <dd className='text-right font-medium text-ink'>{r.v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <ul className='mt-4 flex flex-wrap gap-1.5' aria-label='Core stack'>
+                      {['Next.js', 'React', 'TypeScript', 'FastAPI', 'Ag-Grid'].map((t) => (
+                        <li key={t} className='chip'>
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </aside>
+
+                {/* floating: code */}
+                <div aria-hidden className='absolute -bottom-16 -left-10 z-10 hidden -rotate-[3deg] overflow-hidden rounded-[14px] border border-[#30363d] bg-[#0d1117] font-mono text-[11px] leading-[1.7] shadow-[0_20px_40px_-20px_rgb(1_4_9/0.7)] lg:block'>
+                  <div className='flex items-center gap-1.5 border-b border-[#21262d] bg-[#161b22] px-3 py-1.5'>
+                    <span className='h-2 w-2 rounded-full bg-[#ff5f57]' />
+                    <span className='h-2 w-2 rounded-full bg-[#febc2e]' />
+                    <span className='h-2 w-2 rounded-full bg-[#28c840]' />
+                    <span className='ml-2 text-[10px] text-[#9ea7b3]'>grid.tsx</span>
+                  </div>
+                  <div className='px-3.5 py-2.5'>
+                    <p>
+                      <span className='text-[#ff7b72]'>const</span> <span className='text-[#e6edf3]'>grid = </span>
+                      <span className='text-[#d2a8ff]'>useServerSide</span>
+                      <span className='text-[#e6edf3]'>({'{'}</span>
+                    </p>
+                    <p className='pl-4'>
+                      <span className='text-[#79c0ff]'>rows</span>
+                      <span className='text-[#e6edf3]'>: </span>
+                      <span className='text-[#79c0ff]'>500_000</span>
+                      <span className='text-[#e6edf3]'>,</span>
+                    </p>
+                    <p className='pl-4'>
+                      <span className='text-[#79c0ff]'>blockSize</span>
+                      <span className='text-[#e6edf3]'>: </span>
+                      <span className='text-[#79c0ff]'>100</span>
+                      <span className='text-[#e6edf3]'>,</span>
+                    </p>
+                    <p className='text-[#e6edf3]'>{'})'}</p>
+                  </div>
+                </div>
+
+                {/* floating: metric */}
+                <div aria-hidden className='absolute -bottom-10 right-6 z-10 hidden rounded-[16px] border border-line bg-paper px-4 py-3 shadow-[0_16px_32px_-18px_rgb(16_24_40/0.45)] lg:block'>
+                  <p className='text-[11px] text-ink-2'>Page load</p>
+                  <p className='mt-0.5 flex items-end gap-2'>
+                    <span className='text-[22px] font-semibold leading-none tracking-[-0.04em] text-ink'>−65%</span>
+                    <span className='flex h-6 items-end gap-[3px]'>
+                      {[100, 92, 80, 58, 40, 34].map((h, i) => (
+                        <span key={i} className={`w-[5px] rounded-t-[2px] ${i < 3 ? 'bg-ink/20' : 'bg-[#16a34a]'}`} style={{ height: `${h}%` }} />
+                      ))}
+                    </span>
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Profile card */}
-          <aside aria-label='At a glance' className='rounded-[28px] bg-paper-2 p-2'>
-            <div className='rounded-[22px] bg-paper p-6 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_24px_48px_-28px_rgb(16_24_40/0.3)] sm:p-7'>
-              <p className='flex items-center justify-between text-[13px] text-ink-2'>
-                <span>At a glance</span>
-                <span className='font-mono text-[11px] uppercase tracking-[0.12em]'>{PROFILE.location.city}, IN</span>
-              </p>
-              <dl className='mt-5 divide-y divide-line text-[14.5px]'>
-                {[
-                  { k: 'Role', v: `${PROFILE.role}` },
-                  { k: 'Company', v: PROFILE.company.name },
-                  { k: 'Experience', v: `${PROFILE.yearsExperience} years` },
-                  { k: 'Focus', v: 'Data grids, catalogs, performance' },
-                  { k: 'Open to', v: 'On-site · Hybrid · Remote' },
-                ].map((r) => (
-                  <div key={r.k} className='flex items-baseline justify-between gap-6 py-3'>
-                    <dt className='text-ink-2'>{r.k}</dt>
-                    <dd className='text-right font-medium text-ink'>{r.v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Core stack'>
-                {['Next.js', 'React', 'TypeScript', 'FastAPI', 'Ag-Grid'].map((t) => (
-                  <li key={t} className='chip'>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
         </section>
 
         {/* logo row */}
         <section aria-label='Experience at a glance' className='shell'>
-          <div className='flex flex-col items-start gap-5 border-y border-line py-8 sm:flex-row sm:items-center sm:justify-between'>
+          <div className='flex flex-col items-start gap-5 border-b border-line py-8 sm:flex-row sm:items-center sm:justify-between'>
             <p className='text-[13px] text-ink-2'>Worked, studied and published with</p>
             <ul className='flex flex-wrap items-center gap-x-10 gap-y-3 text-ink-2'>
               <li className='text-[20px] font-bold tracking-[-0.04em]'>WizCommerce</li>
