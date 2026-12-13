@@ -39,6 +39,8 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { month: 'sho
  * of the work, a quiet logo row, a two-tone statement, then grouped case
  * studies, numbers, experience, writing, skills, education and FAQ.
  */
+const MARQUEE = ['Next.js', 'React', 'TypeScript', 'FastAPI', 'Ag-Grid', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'Prisma', 'MongoDB', 'Docker', 'GCP', 'Cloudflare', 'Python', 'Sentry', 'Zod'] as const
+
 export default function Home() {
   return (
     <>
@@ -60,11 +62,12 @@ export default function Home() {
         {/* ─────────── Hero banner ─────────── */}
         <section className='shell pt-4 sm:pt-6'>
           <div className='relative isolate overflow-hidden rounded-[28px] border border-line bg-paper-2 sm:rounded-[36px]'>
-            {/* backdrop: soft colour glows + dot grid fading out from the centre */}
-            <div
-              aria-hidden
-              className='absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_8%_0%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_70%),radial-gradient(50%_60%_at_100%_100%,rgb(47_107_255/0.14),transparent_70%)]'
-            />
+            {/* backdrop: drifting aurora + dot grid fading out from the centre */}
+            <div aria-hidden className='aurora'>
+              <span />
+              <span />
+              <span />
+            </div>
             <div
               aria-hidden
               className='absolute inset-0 -z-10 bg-[radial-gradient(circle,color-mix(in_srgb,var(--ink)_16%,transparent)_1px,transparent_1.4px)] [background-size:22px_22px] [mask-image:radial-gradient(70%_70%_at_60%_40%,#000_30%,transparent_80%)]'
@@ -88,7 +91,8 @@ export default function Home() {
 
                 <p className='fade-in mt-9 text-[clamp(1.2rem,1.9vw,1.5rem)] font-medium tracking-[-0.03em] text-ink-2'>Hi, I&apos;m</p>
                 <h1 className='hero-title fade-in mt-1'>
-                  Satwik Kanhere<span className='text-accent'>.</span>
+                  <span className='shimmer'>Satwik Kanhere</span>
+                  <span className='text-accent'>.</span>
                   <span className='sr-only'> Software Engineer in Bengaluru, India.</span>
                 </h1>
                 <p className='fade-in mt-3 text-[clamp(1.35rem,2.4vw,2rem)] font-semibold leading-[1.2] tracking-[-0.035em]'>
@@ -243,16 +247,54 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─────────── Numbers ─────────── */}
-        <section aria-label='Key numbers' className='shell pt-10'>
-          <dl className='grid grid-cols-2 gap-3 lg:grid-cols-4'>
-            {STATS.map((s) => (
-              <div key={s.label} className='flex flex-col-reverse justify-end gap-2 rounded-[24px] bg-paper-2 p-6 sm:p-8'>
-                <dt className='text-[14px] leading-snug text-ink-2'>{s.label}</dt>
-                <dd className='num text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-none tracking-[-0.05em]'>{s.value}</dd>
+        {/* ─────────── Tech marquee ─────────── */}
+        <section aria-label='Tech I work with' className='pt-10'>
+          <div className='marquee overflow-hidden py-2'>
+            <ul className='marquee-track gap-3'>
+              {[...MARQUEE, ...MARQUEE].map((t, i) => (
+                <li
+                  key={i}
+                  aria-hidden={i >= MARQUEE.length || undefined}
+                  className='flex items-center gap-2.5 whitespace-nowrap rounded-full border border-line bg-paper px-4 py-2.5 text-[14.5px] font-medium text-ink shadow-[0_1px_2px_rgb(16_24_40/0.04)]'>
+                  <TechIcon name={t} size={20} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ─────────── Numbers: dark bento ─────────── */}
+        <section aria-label='Key numbers' className='shell pt-16'>
+          <div className='bento-dark relative overflow-hidden rounded-[32px] p-3 sm:p-4'>
+            <div aria-hidden className='bento-grid absolute inset-0 [mask-image:radial-gradient(80%_80%_at_50%_40%,#000,transparent)]' />
+            <dl className='relative grid grid-cols-2 gap-3 lg:grid-cols-4 lg:grid-rows-2'>
+              {STATS.map((s, i) => (
+                <div
+                  key={s.label}
+                  className={`glow flex flex-col-reverse justify-end gap-3 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7 ${
+                    i === 0 ? 'col-span-2 lg:row-span-2 lg:justify-between lg:p-10' : ''
+                  } ${i === 3 ? 'col-span-2 lg:col-span-1' : ''}`}>
+                  <dt className='text-[14px] leading-snug text-white/70'>{s.label}</dt>
+                  <dd
+                    className={`num font-semibold leading-none tracking-[-0.05em] ${
+                      i === 0 ? 'text-[clamp(4rem,10vw,8rem)]' : 'text-[clamp(2.25rem,4.5vw,3.5rem)]'
+                    } bg-gradient-to-br from-white to-white/60 bg-clip-text text-transparent`}>
+                    {s.value}
+                  </dd>
+                </div>
+              ))}
+              <div className='glow col-span-2 flex items-center justify-between gap-4 rounded-[22px] border border-white/10 bg-white/[0.04] p-6 sm:p-7 lg:col-span-1'>
+                <p className='text-[14px] leading-snug text-white/70'>
+                  <span className='mb-2 flex items-center gap-2 font-medium text-white'>
+                    <span className='pulse-dot' aria-hidden /> Shipping now
+                  </span>
+                  PIM · CRM · AI Web Studio
+                </p>
+                <OrgMark org='WizCommerce' size={44} />
               </div>
-            ))}
-          </dl>
+            </dl>
+          </div>
         </section>
 
         {/* ─────────── Statement ─────────── */}
@@ -353,7 +395,7 @@ export default function Home() {
           <ul className='grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
             {FEATURED_POSTS.map((post) => (
               <li key={post.slug}>
-                <Link href={`/writing/${post.slug}`} className='card group flex h-full flex-col p-6'>
+                <Link href={`/writing/${post.slug}`} className='card glow group flex h-full flex-col p-6'>
                   <span className='flex items-start justify-between gap-3'>
                     <span className='flex flex-wrap gap-1.5'>
                       {post.tags.slice(0, 2).map((t) => (

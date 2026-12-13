@@ -15,7 +15,7 @@ export default function ProjectCover({ w, headingLevel = 'h3' }: { w: CaseStudy;
   return (
     <Link href={`/work/${w.slug}`} className='group block'>
       <article>
-        <div className='tile overflow-hidden px-6 pt-6 sm:px-8 sm:pt-8'>
+        <div className='tile glow overflow-hidden px-6 pt-6 sm:px-8 sm:pt-8'>
           <CasePreview slug={w.slug} className='rounded-b-none' />
         </div>
         <div className='mt-4 flex gap-3'>
