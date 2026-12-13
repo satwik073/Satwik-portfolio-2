@@ -183,7 +183,7 @@ function Builder() {
               <span key={i} className='aspect-[4/3] rounded-[4px] bg-paper-2' />
             ))}
           </div>
-          <span className='mt-2 inline-block rounded-full bg-[#5b8cff] px-2 py-0.5 text-[8px] font-medium text-white'>Publish</span>
+          <span className='mt-2 inline-block rounded-full bg-[#2f5bd3] px-2 py-0.5 text-[8px] font-medium text-white'>Publish</span>
         </div>
       </div>
     </Chrome>
@@ -197,13 +197,13 @@ function Ide() {
         <span className='h-2 w-2 rounded-full bg-[#ff5f57]' />
         <span className='h-2 w-2 rounded-full bg-[#febc2e]' />
         <span className='h-2 w-2 rounded-full bg-[#28c840]' />
-        <span className='ml-2 font-mono text-[9.5px] text-white/60'>flux · index.ts</span>
+        <span className='ml-2 font-mono text-[9.5px] text-[#a5aeb8]'>flux · index.ts</span>
       </div>
       <div className='space-y-[5px] p-3 font-mono text-[9px] leading-none'>
         <p>
           <span className='text-[#ff7b72]'>import</span> {'{ serve }'} <span className='text-[#ff7b72]'>from</span> <span className='text-[#a5d6ff]'>&apos;./server&apos;</span>
         </p>
-        <p className='text-white/40'>{'// ✦ AI: start a dev server on :3000'}</p>
+        <p className='text-[#8b949e]'>{'// ✦ AI: start a dev server on :3000'}</p>
         <p>
           <span className='text-[#d2a8ff]'>serve</span>({'{'} port: <span className='text-[#79c0ff]'>3000</span> {'}'})
         </p>
