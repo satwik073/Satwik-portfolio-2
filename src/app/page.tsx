@@ -62,12 +62,11 @@ export default function Home() {
         {/* ─────────── Hero banner ─────────── */}
         <section className='shell pt-4 sm:pt-6'>
           <div className='relative isolate overflow-hidden rounded-[28px] border border-line bg-paper-2 sm:rounded-[36px]'>
-            {/* backdrop: drifting aurora + dot grid fading out from the centre */}
-            <div aria-hidden className='aurora'>
-              <span />
-              <span />
-              <span />
-            </div>
+            {/* backdrop: soft colour glows + dot grid fading out from the centre */}
+            <div
+              aria-hidden
+              className='absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_8%_0%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_70%),radial-gradient(50%_60%_at_100%_100%,rgb(47_107_255/0.14),transparent_70%)]'
+            />
             <div
               aria-hidden
               className='absolute inset-0 -z-10 bg-[radial-gradient(circle,color-mix(in_srgb,var(--ink)_16%,transparent)_1px,transparent_1.4px)] [background-size:22px_22px] [mask-image:radial-gradient(70%_70%_at_60%_40%,#000_30%,transparent_80%)]'
@@ -91,8 +90,7 @@ export default function Home() {
 
                 <p className='fade-in mt-9 text-[clamp(1.2rem,1.9vw,1.5rem)] font-medium tracking-[-0.03em] text-ink-2'>Hi, I&apos;m</p>
                 <h1 className='hero-title fade-in mt-1'>
-                  <span className='shimmer'>Satwik Kanhere</span>
-                  <span className='text-accent'>.</span>
+                  Satwik Kanhere<span className='text-accent'>.</span>
                   <span className='sr-only'> Software Engineer in Bengaluru, India.</span>
                 </h1>
                 <p className='fade-in mt-3 text-[clamp(1.35rem,2.4vw,2rem)] font-semibold leading-[1.2] tracking-[-0.035em]'>
