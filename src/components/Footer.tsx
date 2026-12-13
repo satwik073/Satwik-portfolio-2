@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import FooterScene from './FooterScene'
 import Link from 'next/link'
 import { CHANNELS, EDUCATION, EXPERIENCE, NAV, PROFILE } from '@/content/profile'
 import { ICONS } from './icons'
@@ -135,16 +134,26 @@ export default function Footer() {
         <div className='shell relative z-10 flex items-center justify-between border-t border-ink/10 py-6 text-[13px] text-ink-2'>
           <p>
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location.city}, India
+            <span className='max-sm:hidden'>
+              {' · '}Photo:{' '}
+              <a href='https://unsplash.com/photos/view-of-mountain-PdGBci-4jR8' target='_blank' rel='noopener' className='link hover:text-ink'>
+                Alessio Soggetti / Unsplash
+              </a>
+            </span>
           </p>
           <BackToTop />
         </div>
 
         {/* Oversized wordmark: fitted edge-to-edge, fading into the meadow and bleeding off the bottom */}
         <div aria-hidden className='relative h-[30vw] max-h-[400px] min-h-[170px] overflow-hidden'>
-          {/* Dusk mountain illustration (inline SVG), fading up into the page */}
-          <div className='absolute inset-0 [filter:var(--photo-filter)] dark:opacity-60'>
-            <FooterScene />
-          </div>
+          {/* Mountain ridges photo (Alessio Soggetti, Unsplash License), fading up into the page */}
+          <Image
+            src='/images/footer-mountains.jpg'
+            alt=''
+            fill
+            sizes='100vw'
+            className='object-cover object-[center_62%] [filter:var(--photo-filter)] dark:opacity-60'
+          />
           <div className='absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(to_bottom,var(--paper),transparent)]' />
           <svg viewBox='0 0 1000 150' preserveAspectRatio='xMidYMin meet' className='absolute inset-x-0 bottom-[-3%] mx-auto w-[96%] select-none'>
             <defs>

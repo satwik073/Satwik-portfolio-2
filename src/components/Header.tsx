@@ -5,6 +5,7 @@ import { FEATURED_POSTS, PUBLISHED_POSTS } from '@/content/writing'
 import { TOPIC_HUBS, postsForTag } from '@/content/writing-utils'
 import { ICONS } from './icons'
 import CasePreview from './CasePreview'
+import OrgMark from './OrgMark'
 import ThemePicker from './ThemePicker'
 import A11yMenu from './A11yMenu'
 
@@ -38,12 +39,12 @@ export default function Header() {
                   <div className='grid gap-8 lg:grid-cols-[1fr_1fr_300px]'>
                     <Column title='At WizCommerce'>
                       {AT_WORK.map((w) => (
-                        <MenuItem key={w.slug} href={`/work/${w.slug}`} mark={w.org.charAt(0)} dark title={w.title} sub={`${w.metric.value} ${w.metric.label}`} />
+                        <MenuItem key={w.slug} href={`/work/${w.slug}`} org={w.org} title={w.title} sub={`${w.metric.value} ${w.metric.label}`} />
                       ))}
                     </Column>
                     <Column title='Side projects'>
                       {SIDE.map((w) => (
-                        <MenuItem key={w.slug} href={`/work/${w.slug}`} mark={w.org.charAt(0)} title={w.title} sub={w.metric.label} />
+                        <MenuItem key={w.slug} href={`/work/${w.slug}`} org={w.org} title={w.title} sub={w.metric.label} />
                       ))}
                       <li className='mt-3 border-t border-line pt-4'>
                         <Link href='/work' className='group flex items-center justify-between rounded-[12px] px-3 py-2 text-[14px] font-medium hover:bg-paper-2'>
@@ -207,15 +208,11 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   )
 }
 
-function MenuItem({ href, mark, dark, title, sub }: { href: string; mark: string; dark?: boolean; title: string; sub: string }) {
+function MenuItem({ href, org, title, sub }: { href: string; org: string; title: string; sub: string }) {
   return (
     <li>
       <Link href={href} className='flex items-start gap-3 rounded-[12px] px-3 py-2.5 transition-colors hover:bg-paper-2'>
-        <span
-          aria-hidden
-          className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] text-[12px] font-bold ${dark ? 'bg-ink text-paper' : 'bg-paper text-ink ring-1 ring-line'}`}>
-          {mark}
-        </span>
+        <OrgMark org={org} size={32} className='mt-0.5' />
         <span className='min-w-0'>
           <span className='block truncate text-[14px] font-medium text-ink'>{title}</span>
           <span className='block truncate text-[12.5px] text-ink-2'>{sub}</span>

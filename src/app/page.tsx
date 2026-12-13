@@ -4,6 +4,7 @@ import Faq from '@/components/Faq'
 import { ICONS } from '@/components/icons'
 import { PORTRAIT_AVIF_DATA_URI } from '@/content/portrait-inline'
 import ProjectCover from '@/components/ProjectCover'
+import OrgMark, { WORDMARKS } from '@/components/OrgMark'
 import { BIO, CHANNELS, EDUCATION, EXPERIENCE, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
 import { WIZCOMMERCE_POINT_CASES, WORK, type CaseStudy } from '@/content/work'
 import { FEATURED_POSTS } from '@/content/writing'
@@ -221,11 +222,21 @@ export default function Home() {
         <section aria-label='Experience at a glance' className='shell'>
           <div className='flex flex-col items-start gap-5 border-b border-line py-8 sm:flex-row sm:items-center sm:justify-between'>
             <p className='text-[13px] text-ink-2'>Worked, studied and published with</p>
-            <ul className='flex flex-wrap items-center gap-x-10 gap-y-3 text-ink-2'>
-              <li className='text-[20px] font-bold tracking-[-0.04em]'>WizCommerce</li>
-              <li className='text-[20px] font-semibold italic tracking-[-0.02em]'>Infosys</li>
-              <li className='serif-i text-[22px]'>Springer</li>
-              <li className='text-[17px] font-medium uppercase tracking-[0.08em]'>Chitkara</li>
+            <ul className='flex flex-wrap items-center gap-x-10 gap-y-5'>
+              {WORDMARKS.map((l) => (
+                <li key={l.name}>
+                  <img
+                    src={l.src}
+                    alt={l.name}
+                    width={Math.round((l.w / l.h) * l.height)}
+                    height={l.height}
+                    loading='lazy'
+                    decoding='async'
+                    style={{ height: l.height }}
+                    className='-my-3 w-auto opacity-80 grayscale transition-[filter,opacity] duration-300 hover:opacity-100 hover:grayscale-0'
+                  />
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -279,9 +290,7 @@ export default function Home() {
               <li key={e.company} className='py-8 sm:py-10'>
                 <article className='grid gap-6 md:grid-cols-[220px_1fr]'>
                   <div className='flex gap-3 md:block'>
-                    <span aria-hidden className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] bg-ink text-[14px] font-bold text-paper'>
-                      {e.company.charAt(0)}
-                    </span>
+                    <OrgMark org={e.company} size={48} />
                     <div className='md:mt-4'>
                       <h3 className='text-[17px] font-semibold tracking-[-0.02em]'>{e.company}</h3>
                       <p className='mt-0.5 text-[13.5px] text-ink-2'>{e.dates}</p>
@@ -385,7 +394,10 @@ export default function Home() {
         <Section id='education' title='Education & research'>
           <div className='grid gap-4 lg:grid-cols-2'>
             <article className='rounded-[24px] bg-paper-2 p-7 sm:p-9'>
-              <p className='text-[13px] text-ink-2'>{EDUCATION.dates}</p>
+              <p className='flex items-center justify-between text-[13px] text-ink-2'>
+                <span>{EDUCATION.dates}</span>
+                <OrgMark org='Chitkara' size={40} />
+              </p>
               <h3 className='h-sub mt-8'>{EDUCATION.degree}</h3>
               <p className='mt-2 text-[14.5px] text-ink-2'>
                 {EDUCATION.school}, {EDUCATION.location}
@@ -394,9 +406,14 @@ export default function Home() {
             </article>
             <a href={PUBLICATION.url} target='_blank' rel='noopener' className='group rounded-[24px] bg-paper-2 p-7 transition-colors sm:p-9'>
               <article>
-                <p className='flex justify-between text-[13px] text-ink-2'>
+                <p className='flex items-center justify-between text-[13px] text-ink-2'>
                   <span>Publication · {PUBLICATION.year}</span>
-                  <span className='arrow text-ink'>↗</span>
+                  <span className='flex items-center gap-3'>
+                    <span className='inline-flex h-10 items-center rounded-[12px] bg-white px-3 ring-1 ring-black/[0.07]'>
+                      <img src='/logos/springer.svg' alt='Springer' width={83} height={22} loading='lazy' decoding='async' className='h-[22px] w-auto' />
+                    </span>
+                    <span className='arrow text-ink'>↗</span>
+                  </span>
                 </p>
                 <h3 className='h-sub mt-8'>{PUBLICATION.title}</h3>
                 <p className='mt-2 text-[14.5px] text-ink-2'>{PUBLICATION.venue}</p>

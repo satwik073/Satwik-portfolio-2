@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { CaseStudy } from '@/content/work'
 import CasePreview from './CasePreview'
+import OrgMark from './OrgMark'
 
 /** Only show a headline number when the metric really is one (e.g. "500K+", "65%"). */
 const isNumeric = (v: string) => /^\d/.test(v)
@@ -18,13 +19,7 @@ export default function ProjectCover({ w, headingLevel = 'h3' }: { w: CaseStudy;
           <CasePreview slug={w.slug} className='rounded-b-none' />
         </div>
         <div className='mt-4 flex gap-3'>
-          <span
-            aria-hidden
-            className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[13px] font-bold ${
-              w.kind === 'Work' ? 'bg-ink text-paper' : 'bg-paper-2 text-ink ring-1 ring-line'
-            }`}>
-            {w.org.charAt(0)}
-          </span>
+          <OrgMark org={w.org} size={36} className='mt-0.5' />
           <div className='min-w-0'>
             <H className='text-[15.5px] font-semibold leading-snug tracking-[-0.02em] text-ink'>{w.title}</H>
             <p className='mt-0.5 line-clamp-2 text-[13.5px] leading-[1.5] text-ink-2'>{w.description}</p>
