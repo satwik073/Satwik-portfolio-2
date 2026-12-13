@@ -16,8 +16,7 @@ import { PROFILE } from '@/content/profile'
  * ── When an email is sent ─────────────────────────────────────────────────────
  *   • Only on a hiring-link click — plain page visits never send mail.
  *   • Skipped for bots / PageSpeed / crawlers (user-agent check).
- *   • At most one per visitor + link every 10 minutes (best-effort, per server instance),
- *     and the browser sends each link only once per session.
+ *   • At most one per visitor + link per minute (browser and server both enforce it).
  *   • Without RESEND_API_KEY the route returns 204 and does nothing.
  *
  * ── What it contains ──────────────────────────────────────────────────────────
@@ -69,11 +68,11 @@ export async function POST(req: Request) {
     return done('bad-json', 400)
   }
 
-  // Best-effort throttle: one email per visitor + link per 10 minutes.
+  // Best-effort throttle: one email per visitor + link per minute (stops double-click spam).
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim()
   const dedupe = `${ip}|${clip(d.href)}`
   const now = Date.now()
-  if ((recent.get(dedupe) || 0) > now - 10 * 60_000) return done('throttled')
+  if ((recent.get(dedupe) || 0) > now - 60_000) return done('throttled')
   recent.set(dedupe, now)
   if (recent.size > 500) recent.clear()
 
@@ -111,7 +110,9 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       from: process.env.NOTIFY_FROM || 'Portfolio <onboarding@resend.dev>',
       to: [process.env.NOTIFY_EMAIL || PROFILE.email],
-      subject: `🔔 ${label} clicked · ${where} · via ${firstSource}`,
+      // Time in the subject so Gmail never folds alerts into one old thread.
+      subject: `🔔 ${label} clicked · ${where} · via ${firstSource} · ${new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })} IST`,
+      headers: { 'X-Entity-Ref-ID': `${now}-${Math.random().toString(36).slice(2)}` },
       html,
       text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
     }),

@@ -51,7 +51,6 @@ export default function ClickNotify() {
         ref: external(document.referrer),
         utm: utmOf(location.search),
         trail: [] as string[],
-        sent: [] as string[],
       }
       if (ss.trail.at(-1) !== pathname) ss.trail = [...ss.trail, pathname].slice(-12)
       sessionStorage.setItem(SESSION, JSON.stringify(ss))
@@ -75,9 +74,10 @@ export default function ClickNotify() {
       try {
         const ss = JSON.parse(sessionStorage.getItem(SESSION) || '{}')
         const href = a.getAttribute('href') || ''
-        const sent: string[] = ss.sent || []
-        if (sent.includes(href)) return
-        ss.sent = [...sent, href]
+        // Same link again within a minute = ignore (double clicks); after that it alerts again.
+        const sent: Record<string, number> = ss.sentAt || {}
+        if (Date.now() - (sent[href] || 0) < 60_000) return
+        ss.sentAt = { ...sent, [href]: Date.now() }
         sessionStorage.setItem(SESSION, JSON.stringify(ss))
         const first = JSON.parse(localStorage.getItem(FIRST) || '{}')
         const body = JSON.stringify({
@@ -95,7 +95,10 @@ export default function ClickNotify() {
           tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
           screen: `${screen.width}×${screen.height}`,
         })
-        navigator.sendBeacon?.('/api/notify', new Blob([body], { type: 'application/json' }))
+        // keepalive fetch survives the page navigating away and is blocked less often than sendBeacon.
+        fetch('/api/notify', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'application/json' } }).catch(() =>
+          navigator.sendBeacon?.('/api/notify', new Blob([body], { type: 'application/json' }))
+        )
       } catch {}
     }
     document.addEventListener('click', onClick, { capture: true, passive: true })
