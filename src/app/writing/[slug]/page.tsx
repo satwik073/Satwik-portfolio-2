@@ -55,7 +55,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               Draft — not indexed or listed. Review it, then set <code>draft: false</code> in src/content/writing.ts to publish.
             </p>
           )}
-          <nav aria-label='Breadcrumb' className='label'>
+          <nav aria-label='Breadcrumb' className='label mx-auto max-w-[760px]'>
             <ol className='flex flex-wrap gap-2'>
               <li>
                 <Link href='/' className='link'>
