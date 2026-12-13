@@ -7,7 +7,6 @@ import { PORTRAIT_AVIF_DATA_URI } from '@/content/portrait-inline'
 import ProjectCover from '@/components/ProjectCover'
 import OrgMark, { WORDMARKS } from '@/components/OrgMark'
 import { BIO, CHANNELS, EDUCATION, EXPERIENCE, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
-import { ROLES } from '@/content/roles'
 import { WIZCOMMERCE_POINT_CASES, WORK, type CaseStudy } from '@/content/work'
 import { FEATURED_POSTS } from '@/content/writing'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
@@ -83,19 +82,10 @@ export default function Home() {
                   </picture>
                   <Link
                     href='/hire'
-                    className='group inline-flex items-center gap-3 rounded-full border border-[#16a34a]/25 bg-[#ecfdf3] py-1.5 pl-2 pr-4 text-[13.5px] font-medium text-[#065f46] shadow-[0_6px_20px_-10px_rgb(22_163_74/0.6)] transition-colors hover:border-[#16a34a]/50'>
-                    <span className='inline-flex items-center gap-1.5 rounded-full bg-[#16a34a] px-2.5 py-0.5 text-[12px] font-semibold text-white'>
-                      <span className='relative flex h-1.5 w-1.5'>
-                        <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75' />
-                        <span className='relative inline-flex h-1.5 w-1.5 rounded-full bg-white' />
-                      </span>
-                      Available
-                    </span>
-                    <span className='whitespace-nowrap'>
-                      {PROFILE.status}
-                      <span className='max-sm:hidden'> · Full-time</span>
-                    </span>
-                    <span className='arrow'>→</span>
+                    className='group inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-sm transition-colors hover:border-ink/30'>
+                    <span className='pulse-dot' aria-hidden />
+                    {PROFILE.status}
+                    <span className='arrow text-ink-2'>→</span>
                   </Link>
                 </div>
 
@@ -109,49 +99,21 @@ export default function Home() {
                   I build <span className='serif-i text-[1.12em] font-normal'>fast,</span> data-heavy web products.
                 </p>
 
-                <p className='fade-in mt-5 max-w-[48ch] text-[clamp(1.02rem,1.3vw,1.15rem)] leading-[1.6] text-ink-2'>
-                  {PROFILE.role} in {PROFILE.location.city} with {PROFILE.yearsExperience} years in production at{' '}
+                <p className='fade-in mt-5 max-w-[46ch] text-[clamp(1.02rem,1.3vw,1.15rem)] leading-[1.6] text-ink-2'>
+                  {PROFILE.role} in {PROFILE.location.city}. At{' '}
                   <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link text-ink'>
                     {PROFILE.company.name}
                   </a>{' '}
-                  — 500K-row grids, 100K-SKU catalogs, pages 65% faster. <span className='font-medium text-ink'>Looking for my next team.</span>
+                  I ship 500K-row grids, 100K-SKU catalogs and pages that load 65% faster.
                 </p>
 
                 <div className='fade-in mt-8 flex flex-wrap items-center gap-2.5'>
-                  <Link
-                    href='/hire'
-                    className='group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15.5px] font-semibold text-paper shadow-[0_10px_30px_-10px_rgb(16_24_40/0.6)] ring-1 ring-ink transition-transform hover:-translate-y-0.5'>
+                  <Link href='/hire' className='pill pill-solid'>
                     Hire me
-                    <span className='arrow'>→</span>
                   </Link>
-                  <a href={PROFILE.resumePdf} download className='pill pill-line h-12 px-5'>
-                    <svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden>
-                      <path d='M12 3v12M7 10l5 5 5-5M5 21h14' />
-                    </svg>
-                    Résumé (PDF)
-                  </a>
-                  <a href={`mailto:${PROFILE.email}`} className='pill h-12 px-5 max-sm:hidden'>
-                    Email me
-                  </a>
-                </div>
-
-                <div className='fade-in mt-7'>
-                  <p className='text-[12.5px] font-medium text-ink-2'>Hiring for one of these roles?</p>
-                  <ul className='mt-2.5 flex flex-wrap gap-1.5'>
-                    {ROLES.map((r) => (
-                      <li key={r.slug}>
-                        <Link
-                          href={`/hire/${r.slug}`}
-                          className='inline-flex items-center gap-1 rounded-full border border-line bg-paper/80 px-3 py-1.5 text-[13px] text-ink transition-colors hover:border-ink'>
-                          {r.title}
-                          <span aria-hidden className='text-ink-2'>↗</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className='fade-in mt-6 flex items-center gap-2'>
+                  <Link href='/work' className='pill pill-line group'>
+                    See my work <span className='arrow'>→</span>
+                  </Link>
                   <ul className='ml-1 flex items-center gap-0.5' aria-label='Profiles'>
                     {CHANNELS.filter((c) => ['linkedin', 'github', 'x', 'mail'].includes(c.id)).map((c) => (
                       <li key={c.id}>
@@ -187,12 +149,12 @@ export default function Home() {
                 <aside aria-label='At a glance' className='relative rounded-[26px] border border-line bg-paper/70 p-2 backdrop-blur'>
                   <div className='rounded-[20px] bg-paper p-6 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_24px_48px_-28px_rgb(16_24_40/0.3)] sm:p-7'>
                     <p className='flex items-center justify-between text-[13px] text-ink-2'>
-                      <span className='font-medium text-ink'>Hiring? The short version</span>
+                      <span className='font-medium text-ink'>At a glance</span>
                       <span className='font-mono text-[11px] uppercase tracking-[0.12em]'>{PROFILE.location.city}, IN</span>
                     </p>
                     <dl className='mt-4 divide-y divide-line text-[14.5px]'>
                       {[
-                        { k: 'Looking for', v: 'Software / Full-stack / Frontend' },
+                        { k: 'Role', v: `${PROFILE.role}` },
                         { k: 'Company', v: PROFILE.company.name },
                         { k: 'Experience', v: `${PROFILE.yearsExperience} years` },
                         { k: 'Focus', v: 'Grids, catalogs, performance' },
@@ -212,14 +174,6 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                    <div className='mt-5 grid grid-cols-2 gap-2'>
-                      <Link href='/hire' className='pill pill-solid h-10 text-[14px]'>
-                        Hire me
-                      </Link>
-                      <Link href='/resume' className='pill h-10 text-[14px]'>
-                        View résumé
-                      </Link>
-                    </div>
                   </div>
                 </aside>
 
