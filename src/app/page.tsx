@@ -1,10 +1,10 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
 import Faq from '@/components/Faq'
-import CasePreview from '@/components/CasePreview'
+import { ICONS } from '@/components/icons'
+import { PORTRAIT_AVIF_DATA_URI } from '@/content/portrait-inline'
 import ProjectCover from '@/components/ProjectCover'
-import { BIO, EDUCATION, EXPERIENCE, LINKS, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
+import { BIO, CHANNELS, EDUCATION, EXPERIENCE, PROFILE, PUBLICATION, SKILLS, STATS } from '@/content/profile'
 import { WIZCOMMERCE_POINT_CASES, WORK, type CaseStudy } from '@/content/work'
 import { FEATURED_POSTS } from '@/content/writing'
 import { faqSchema, graph, pageMetadata, publicationSchema, webPageSchema } from '@/lib/seo'
@@ -38,7 +38,6 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { month: 'sho
  * studies, numbers, experience, writing, skills, education and FAQ.
  */
 export default function Home() {
-  const showcase = WORK.slice(0, 3)
   return (
     <>
       <JsonLd
@@ -56,142 +55,125 @@ export default function Home() {
       />
 
       <main id='main'>
-        {/* ─────────── Hero ─────────── */}
-        <section className='shell pb-16 pt-14 text-center sm:pb-20 sm:pt-24'>
-          <Link
-            href='/hire'
-            className='fade-in group inline-flex items-center gap-2 rounded-full bg-paper-2 py-1 pl-1 pr-3.5 text-[13px] font-medium text-ink transition-colors hover:bg-[color-mix(in_srgb,var(--paper-2)_85%,var(--ink))]'>
-            <span className='relative h-6 w-6 overflow-hidden rounded-full'>
-              <Image src={PROFILE.photo} alt='' fill sizes='24px' loading='eager' className='object-cover' />
-            </span>
-            <span className='pulse-dot' aria-hidden />
-            {PROFILE.status} · {PROFILE.location.city}<span className='max-sm:hidden'> · Remote worldwide</span>
-            <span className='arrow text-ink-2'>→</span>
-          </Link>
+        {/* ─────────── Hero: personal intro ─────────── */}
+        <section className='shell grid items-center gap-12 pb-20 pt-12 sm:pt-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-24 lg:pt-24'>
+          <div>
+            <div className='fade-in flex flex-wrap items-center gap-4'>
+              <picture className='block h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[24px] bg-paper-2 shadow-[0_10px_30px_-12px_rgb(16_24_40/0.35)] ring-1 ring-black/5 sm:h-24 sm:w-24'>
+                <source type='image/avif' srcSet={PORTRAIT_AVIF_DATA_URI} />
+                <img src={PROFILE.photo} alt='Satwik Kanhere' width={96} height={96} decoding='sync' fetchPriority='high' className='h-full w-full object-cover' />
+              </picture>
+              <Link
+                href='/hire'
+                className='group inline-flex items-center gap-2 rounded-full bg-paper-2 px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors hover:bg-[color-mix(in_srgb,var(--paper-2)_85%,var(--ink))]'>
+                <span className='pulse-dot' aria-hidden />
+                {PROFILE.status}
+                <span className='arrow text-ink-2'>→</span>
+              </Link>
+            </div>
 
-          <h1 className='hero-title fade-in mx-auto mt-8 max-w-[15ch] text-balance'>
-            Satwik Kanhere builds fast
-            <Chip tone='#16a34a' label='bolt' /> data&#8209;heavy
-            <Chip tone='#2f6bff' label='grid' /> web apps
-            <Chip tone='#111111' label='next' /> that scale.
-            <span className='sr-only'> Software Engineer in Bengaluru, India.</span>
-          </h1>
+            <p className='fade-in mt-9 text-[clamp(1.25rem,2vw,1.6rem)] font-medium tracking-[-0.03em] text-ink-2'>Hi, I&apos;m</p>
+            <h1 className='hero-title fade-in mt-1'>
+              Satwik Kanhere<span className='text-ink-2'>.</span>
+              <span className='sr-only'> Software Engineer in Bengaluru, India.</span>
+            </h1>
 
-          <p className='lede fade-in mx-auto mt-6 max-w-[54ch]'>
-            {PROFILE.role} at{' '}
-            <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link text-ink'>
-              {PROFILE.company.name}
-            </a>
-            . I ship 500K-row grids, 100K-SKU catalogs and pages that load 65% faster — with {PROFILE.headline}.
-          </p>
+            <p className='fade-in mt-6 max-w-[40ch] text-[clamp(1.15rem,1.6vw,1.35rem)] leading-[1.55] tracking-[-0.015em] text-ink-2'>
+              A <span className='text-ink'>software engineer</span> in {PROFILE.location.city} who builds fast, data-heavy web products. Right now I&apos;m at{' '}
+              <a href={PROFILE.company.url} target='_blank' rel='noopener' className='link text-ink'>
+                {PROFILE.company.name}
+              </a>
+              , shipping 500K-row grids, 100K-SKU catalogs and pages that load 65% faster.
+            </p>
 
-          <div className='fade-in mt-9 flex flex-wrap justify-center gap-2.5'>
-            <Link href='/hire' className='pill pill-solid'>
-              Hire me
-            </Link>
-            <Link href='/work' className='pill group'>
-              See my work <span className='arrow'>→</span>
-            </Link>
-          </div>
-        </section>
-
-        {/* ─────────── Showcase window ─────────── */}
-        <section aria-label='Work overview' className='shell'>
-          <div className='rounded-[28px] bg-paper-2 p-2.5 sm:rounded-[36px] sm:p-5'>
-            <div className='overflow-hidden rounded-[18px] bg-paper shadow-[0_1px_2px_rgb(16_24_40/0.05),0_30px_60px_-30px_rgb(16_24_40/0.25)] sm:rounded-[22px]'>
-              {/* app bar */}
-              <div className='flex items-center gap-4 border-b border-line px-4 py-3 sm:px-6'>
-                <span aria-hidden className='inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-ink text-[10px] font-bold text-paper'>
-                  SK
-                </span>
-                <div className='hidden items-center gap-4 text-[13px] font-medium sm:flex'>
-                  <Link href='/work' className='text-ink'>
-                    Work
-                  </Link>
-                  <Link href='/writing' className='text-ink-2 hover:text-ink'>
-                    Writing
-                  </Link>
-                </div>
-                <Link
-                  href='/work'
-                  className='mx-auto flex h-8 w-full max-w-[340px] items-center gap-2 rounded-full bg-paper-2 px-3 text-[12.5px] text-ink-2 transition-colors hover:text-ink'>
-                  <svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2.4' aria-hidden>
-                    <circle cx='11' cy='11' r='7' />
-                    <path d='m20 20-3.5-3.5' />
-                  </svg>
-                  Search {WORK.length} case studies…
-                </Link>
-                <span className='relative hidden h-7 w-7 shrink-0 overflow-hidden rounded-full sm:block'>
-                  <Image src={PROFILE.photo} alt='' fill sizes='28px' className='object-cover' />
-                </span>
-              </div>
-
-              {/* categories */}
-              <div className='grid grid-cols-2 gap-x-6 gap-y-6 px-4 py-6 text-left sm:px-6 lg:grid-cols-4'>
-                {[
-                  { t: 'Stack', items: ['Next.js', 'React', 'TypeScript', 'FastAPI', 'Ag-Grid'] },
-                  { t: 'Products', items: ['PIM', 'CRM', 'AI Web Studio', 'B2B storefronts', 'Site builder'] },
-                  { t: 'Problems', items: ['Data grids', 'Catalogs', 'Migrations', 'Performance', 'Multi-tenancy'] },
-                  { t: 'Impact', items: ['500K+ rows', '100K+ SKUs', '65% faster', '80+ clients', '3 products'] },
-                ].map((c) => (
-                  <div key={c.t}>
-                    <p className='text-[12px] text-ink-2'>{c.t}</p>
-                    <ul className='mt-2 space-y-1 text-[14px] font-medium leading-snug text-ink'>
-                      {c.items.map((i) => (
-                        <li key={i}>{i}</li>
-                      ))}
-                    </ul>
-                  </div>
+            <div className='fade-in mt-9 flex flex-wrap items-center gap-2.5'>
+              <Link href='/hire' className='pill pill-solid'>
+                Hire me
+              </Link>
+              <Link href='/work' className='pill group'>
+                See my work <span className='arrow'>→</span>
+              </Link>
+              <ul className='ml-1 flex items-center gap-1' aria-label='Profiles'>
+                {CHANNELS.filter((c) => ['linkedin', 'github', 'x', 'mail'].includes(c.id)).map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={c.href}
+                      aria-label={c.label}
+                      title={c.label}
+                      {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}
+                      className='grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2'>
+                      <svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden>
+                        <path d={ICONS[c.id]} />
+                      </svg>
+                    </a>
+                  </li>
                 ))}
-              </div>
-
-              {/* latest */}
-              <div className='flex items-center justify-between px-4 text-[13px] sm:px-6'>
-                <p>
-                  <span className='font-medium text-ink'>Latest</span>
-                  <span className='ml-4 text-ink-2'>Most viewed</span>
-                </p>
-                <Link href='/work' className='text-ink-2 hover:text-ink'>
-                  View all →
-                </Link>
-              </div>
-              <div className='grid gap-4 p-4 sm:grid-cols-3 sm:p-6'>
-                {showcase.map((w, i) => (
-                  <Link key={w.slug} href={`/work/${w.slug}`} className={`group text-left ${i ? 'max-sm:hidden' : ''}`}>
-                    <div className='rounded-[16px] bg-paper-2 px-4 pt-4'>
-                      <CasePreview slug={w.slug} className='h-[150px] rounded-b-none' />
-                    </div>
-                    <div className='mt-3 flex gap-2.5'>
-                      <span aria-hidden className='inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-ink text-[11px] font-bold text-paper'>
-                        {w.org.charAt(0)}
-                      </span>
-                      <div className='min-w-0'>
-                        <p className='truncate text-[13.5px] font-semibold text-ink'>{w.title}</p>
-                        <p className='truncate text-[12.5px] text-ink-2'>{w.metric.value + ' ' + w.metric.label}</p>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              </ul>
             </div>
           </div>
 
-          {/* logo row */}
-          <p className='mt-14 text-center text-[13px] text-ink-2'>Worked, studied and published with</p>
-          <ul className='mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-12 gap-y-4 text-ink-2'>
-            <li className='text-[22px] font-bold tracking-[-0.04em]'>WizCommerce</li>
-            <li className='text-[22px] font-semibold italic tracking-[-0.02em]'>Infosys</li>
-            <li className='serif-i text-[24px]'>Springer</li>
-            <li className='text-[19px] font-medium uppercase tracking-[0.08em]'>Chitkara</li>
-          </ul>
-          <div className='mt-16 border-t border-line' />
+          {/* Profile card */}
+          <aside aria-label='At a glance' className='rounded-[28px] bg-paper-2 p-2'>
+            <div className='rounded-[22px] bg-paper p-6 shadow-[0_1px_2px_rgb(16_24_40/0.05),0_24px_48px_-28px_rgb(16_24_40/0.3)] sm:p-7'>
+              <p className='flex items-center justify-between text-[13px] text-ink-2'>
+                <span>At a glance</span>
+                <span className='font-mono text-[11px] uppercase tracking-[0.12em]'>{PROFILE.location.city}, IN</span>
+              </p>
+              <dl className='mt-5 divide-y divide-line text-[14.5px]'>
+                {[
+                  { k: 'Role', v: `${PROFILE.role}` },
+                  { k: 'Company', v: PROFILE.company.name },
+                  { k: 'Experience', v: `${PROFILE.yearsExperience} years` },
+                  { k: 'Focus', v: 'Data grids, catalogs, performance' },
+                  { k: 'Open to', v: 'On-site · Hybrid · Remote' },
+                ].map((r) => (
+                  <div key={r.k} className='flex items-baseline justify-between gap-6 py-3'>
+                    <dt className='text-ink-2'>{r.k}</dt>
+                    <dd className='text-right font-medium text-ink'>{r.v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Core stack'>
+                {['Next.js', 'React', 'TypeScript', 'FastAPI', 'Ag-Grid'].map((t) => (
+                  <li key={t} className='chip'>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </section>
+
+        {/* logo row */}
+        <section aria-label='Experience at a glance' className='shell'>
+          <div className='flex flex-col items-start gap-5 border-y border-line py-8 sm:flex-row sm:items-center sm:justify-between'>
+            <p className='text-[13px] text-ink-2'>Worked, studied and published with</p>
+            <ul className='flex flex-wrap items-center gap-x-10 gap-y-3 text-ink-2'>
+              <li className='text-[20px] font-bold tracking-[-0.04em]'>WizCommerce</li>
+              <li className='text-[20px] font-semibold italic tracking-[-0.02em]'>Infosys</li>
+              <li className='serif-i text-[22px]'>Springer</li>
+              <li className='text-[17px] font-medium uppercase tracking-[0.08em]'>Chitkara</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* ─────────── Numbers ─────────── */}
+        <section aria-label='Key numbers' className='shell pt-10'>
+          <dl className='grid grid-cols-2 gap-3 lg:grid-cols-4'>
+            {STATS.map((s) => (
+              <div key={s.label} className='flex flex-col-reverse justify-end gap-2 rounded-[24px] bg-paper-2 p-6 sm:p-8'>
+                <dt className='text-[14px] leading-snug text-ink-2'>{s.label}</dt>
+                <dd className='num text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-none tracking-[-0.05em]'>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {/* ─────────── Statement ─────────── */}
-        <section className='shell pt-24 sm:pt-32'>
-          <p className='statement max-w-[24ch]'>Enterprise screens took seconds to load. Now they don&apos;t.</p>
-          <p className='statement-mute mt-6 max-w-[34ch]'>
-            Operations teams live in grids, catalogs and boards with hundreds of thousands of rows. I build those screens — and make them fast.
+        <section className='shell pt-28 sm:pt-36'>
+          <p className='statement max-w-[26ch]'>I like the hard part of the frontend.</p>
+          <p className='statement-mute mt-6 max-w-[36ch]'>
+            Grids with half a million rows, catalogs with a hundred thousand products, pages that have to load in a blink. Here&apos;s some of what I&apos;ve built.
           </p>
         </section>
 
@@ -215,18 +197,6 @@ export default function Home() {
               </div>
             </div>
           ))}
-        </section>
-
-        {/* ─────────── Numbers ─────────── */}
-        <section aria-label='Key numbers' className='shell pt-28 sm:pt-36'>
-          <dl className='grid grid-cols-2 gap-3 lg:grid-cols-4'>
-            {STATS.map((s) => (
-              <div key={s.label} className='flex flex-col-reverse justify-end gap-2 rounded-[24px] bg-paper-2 p-6 sm:p-8'>
-                <dt className='text-[14px] leading-snug text-ink-2'>{s.label}</dt>
-                <dd className='num text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-none tracking-[-0.05em]'>{s.value}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         {/* ─────────── Experience ─────────── */}
@@ -385,24 +355,6 @@ function Section({ id, title, lede, aside, children }: { id: string; title: stri
       </div>
       {children}
     </section>
-  )
-}
-
-/** Rounded-square icon chip inside the hero headline. */
-function Chip({ tone, label }: { tone: string; label: 'grid' | 'bolt' | 'next' }) {
-  return (
-    <span aria-hidden className='chip-icon mx-[0.18em]' style={{ background: tone }}>
-      <svg viewBox='0 0 24 24' className='h-[62%] w-[62%]' fill='none' stroke='#fff' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round'>
-        {label === 'grid' && (
-          <>
-            <rect x='3.5' y='3.5' width='17' height='17' rx='2.5' />
-            <path d='M3.5 9.5h17M3.5 15h17M9.5 3.5v17' />
-          </>
-        )}
-        {label === 'bolt' && <path d='M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z' fill='#fff' stroke='none' />}
-        {label === 'next' && <path d='M7 17V7l10 12M16.5 7v6' />}
-      </svg>
-    </span>
   )
 }
 
