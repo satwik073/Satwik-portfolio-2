@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import TechIcon from '@/components/TechIcon'
 import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
 import ContactForm from '@/components/ContactForm'
@@ -187,7 +188,10 @@ export default function HirePage() {
                   <h3 className='label'>{g.label}</h3>
                   <ul className='mt-4 space-y-2 text-[16px] text-ink'>
                     {g.items.map((it) => (
-                      <li key={it}>{it}</li>
+                      <li key={it} className='flex items-center gap-2.5'>
+                        <TechIcon name={it} size={16} />
+                        {it}
+                      </li>
                     ))}
                   </ul>
                 </div>

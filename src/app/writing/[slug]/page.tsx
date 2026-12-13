@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import TechIcon from '@/components/TechIcon'
 import CodeBlock from '@/components/CodeBlock'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
@@ -95,10 +96,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     <li key={t}>
                       {hub ? (
                         <Link href={`/writing/topic/${hub.slug}`} className='chip hover:border-ink hover:text-ink'>
+                          <TechIcon name={t} />
                           {t}
                         </Link>
                       ) : (
-                        <span className='chip'>{t}</span>
+                        <span className='chip'>
+                          <TechIcon name={t} />
+                          {t}
+                        </span>
                       )}
                     </li>
                   )

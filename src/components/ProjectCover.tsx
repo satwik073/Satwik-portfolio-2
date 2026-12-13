@@ -19,7 +19,7 @@ export default function ProjectCover({ w, headingLevel = 'h3' }: { w: CaseStudy;
           <CasePreview slug={w.slug} className='rounded-b-none' />
         </div>
         <div className='mt-4 flex gap-3'>
-          <OrgMark org={w.org} size={36} className='mt-0.5' />
+          <OrgMark org={w.org} slug={w.slug} size={36} className='mt-0.5' />
           <div className='min-w-0'>
             <H className='text-[15.5px] font-semibold leading-snug tracking-[-0.02em] text-ink'>{w.title}</H>
             <p className='mt-0.5 line-clamp-2 text-[13.5px] leading-[1.5] text-ink-2'>{w.description}</p>

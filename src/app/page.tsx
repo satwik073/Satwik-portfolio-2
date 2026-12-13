@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import TechIcon from '@/components/TechIcon'
 import JsonLd from '@/components/JsonLd'
 import Faq from '@/components/Faq'
 import { ICONS } from '@/components/icons'
@@ -164,6 +165,7 @@ export default function Home() {
                     <ul className='mt-4 flex flex-wrap gap-1.5' aria-label='Core stack'>
                       {['Next.js', 'React', 'TypeScript', 'FastAPI', 'Ag-Grid'].map((t) => (
                         <li key={t} className='chip'>
+                          <TechIcon name={t} />
                           {t}
                         </li>
                       ))}
@@ -326,6 +328,7 @@ export default function Home() {
                     <ul className='mt-5 flex flex-wrap gap-1.5' aria-label='Stack'>
                       {e.stack.map((s) => (
                         <li key={s} className='chip'>
+                          <TechIcon name={s} />
                           {s}
                         </li>
                       ))}
@@ -351,12 +354,18 @@ export default function Home() {
             {FEATURED_POSTS.map((post) => (
               <li key={post.slug}>
                 <Link href={`/writing/${post.slug}`} className='card group flex h-full flex-col p-6'>
-                  <span className='flex flex-wrap gap-1.5'>
-                    {post.tags.slice(0, 2).map((t) => (
-                      <span key={t} className='chip'>
-                        {t}
-                      </span>
-                    ))}
+                  <span className='flex items-start justify-between gap-3'>
+                    <span className='flex flex-wrap gap-1.5'>
+                      {post.tags.slice(0, 2).map((t) => (
+                        <span key={t} className='chip'>
+                          <TechIcon name={t} />
+                          {t}
+                        </span>
+                      ))}
+                    </span>
+                    <span className='grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-paper-2 ring-1 ring-line'>
+                      <TechIcon name={post.tags[0]} size={22} />
+                    </span>
                   </span>
                   <span className='mt-5 block text-[17px] font-semibold leading-[1.3] tracking-[-0.025em] text-ink'>{post.title}</span>
                   <span className='mt-2 line-clamp-3 block text-[14px] leading-[1.6] text-ink-2'>{post.description}</span>
@@ -379,7 +388,8 @@ export default function Home() {
                 <dd>
                   <ul className='flex flex-wrap gap-1.5'>
                     {g.items.map((it) => (
-                      <li key={it} className='rounded-full border border-line px-3 py-1 text-[13px] text-ink'>
+                      <li key={it} className='inline-flex items-center gap-2 rounded-full border border-line bg-paper py-1.5 pl-2.5 pr-3.5 text-[13.5px] text-ink'>
+                        <TechIcon name={it} size={16} />
                         {it}
                       </li>
                     ))}

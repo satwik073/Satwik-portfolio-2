@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import TechIcon from './TechIcon'
 import { LINKS, NAV, PROFILE } from '@/content/profile'
 import { WORK } from '@/content/work'
 import { FEATURED_POSTS, PUBLISHED_POSTS } from '@/content/writing'
@@ -39,12 +40,12 @@ export default function Header() {
                   <div className='grid gap-8 lg:grid-cols-[1fr_1fr_300px]'>
                     <Column title='At WizCommerce'>
                       {AT_WORK.map((w) => (
-                        <MenuItem key={w.slug} href={`/work/${w.slug}`} org={w.org} title={w.title} sub={`${w.metric.value} ${w.metric.label}`} />
+                        <MenuItem key={w.slug} href={`/work/${w.slug}`} org={w.org} slug={w.slug} title={w.title} sub={`${w.metric.value} ${w.metric.label}`} />
                       ))}
                     </Column>
                     <Column title='Side projects'>
                       {SIDE.map((w) => (
-                        <MenuItem key={w.slug} href={`/work/${w.slug}`} org={w.org} title={w.title} sub={w.metric.label} />
+                        <MenuItem key={w.slug} href={`/work/${w.slug}`} org={w.org} slug={w.slug} title={w.title} sub={w.metric.label} />
                       ))}
                       <li className='mt-3 border-t border-line pt-4'>
                         <Link href='/work' className='group flex items-center justify-between rounded-[12px] px-3 py-2 text-[14px] font-medium hover:bg-paper-2'>
@@ -84,7 +85,8 @@ export default function Header() {
                         <ul className='flex flex-wrap gap-1.5 px-3 pt-1'>
                           {TOPICS.map((t) => (
                             <li key={t.slug}>
-                              <Link href={`/writing/topic/${t.slug}`} className='inline-flex rounded-full border border-line px-3 py-1.5 text-[13px] text-ink transition-colors hover:border-ink'>
+                              <Link href={`/writing/topic/${t.slug}`} className='inline-flex items-center gap-1.5 rounded-full border border-line py-1.5 pl-2.5 pr-3 text-[13px] text-ink transition-colors hover:border-ink'>
+                                <TechIcon name={t.tag} />
                                 {t.tag}
                               </Link>
                             </li>
@@ -208,11 +210,11 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   )
 }
 
-function MenuItem({ href, org, title, sub }: { href: string; org: string; title: string; sub: string }) {
+function MenuItem({ href, org, slug, title, sub }: { href: string; org: string; slug?: string; title: string; sub: string }) {
   return (
     <li>
       <Link href={href} className='flex items-start gap-3 rounded-[12px] px-3 py-2.5 transition-colors hover:bg-paper-2'>
-        <OrgMark org={org} size={32} className='mt-0.5' />
+        <OrgMark org={org} slug={slug} size={32} className='mt-0.5' />
         <span className='min-w-0'>
           <span className='block truncate text-[14px] font-medium text-ink'>{title}</span>
           <span className='block truncate text-[12.5px] text-ink-2'>{sub}</span>

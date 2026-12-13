@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import TechIcon from '@/components/TechIcon'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import { PROFILE } from '@/content/profile'
@@ -103,6 +104,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <dd className='mt-4 flex flex-wrap gap-1.5'>
                 {w.stack.map((s) => (
                   <span key={s} className='chip'>
+                    <TechIcon name={s} />
                     {s}
                   </span>
                 ))}

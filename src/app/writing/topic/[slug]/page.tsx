@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import TechIcon from '@/components/TechIcon'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
@@ -58,7 +59,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
               url: absoluteUrl(`/writing/${p.slug}`),
               name: p.title,
             })),
-          }
+          },
         )}
       />
       <main id='main'>
@@ -76,9 +77,17 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 <Link href={`/writing/${p.slug}`} className='row-fill group -mx-4 block px-4 py-7'>
                   <article>
                     <p className='text-[13px] text-ink-2'>
-                      {readingMinutes(p)} min read · {p.tags.slice(0, 3).join(' · ')}
+                      {readingMinutes(p)} min read ·{' '}
+                      <span className='ml-1 inline-flex translate-y-[2px] items-center gap-1.5'>
+                        {p.tags.slice(0, 3).map((t) => (
+                          <TechIcon key={t} name={t} />
+                        ))}
+                      </span>{' '}
+                      {p.tags.slice(0, 3).join(' · ')}
                     </p>
-                    <h2 className='mt-2 font-semibold tracking-[-0.035em] text-[clamp(1.4rem,2.2vw,1.85rem)] leading-tight group-hover:text-accent'>{p.title}</h2>
+                    <h2 className='mt-2 font-semibold tracking-[-0.035em] text-[clamp(1.4rem,2.2vw,1.85rem)] leading-tight group-hover:text-accent'>
+                      {p.title}
+                    </h2>
                     <p className='mt-2 max-w-[70ch] text-[16px] leading-[1.65] text-ink-2'>{p.description}</p>
                   </article>
                 </Link>

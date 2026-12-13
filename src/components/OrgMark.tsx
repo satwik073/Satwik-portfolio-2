@@ -1,3 +1,5 @@
+import TechIcon from './TechIcon'
+
 /** Official marks, fetched from each organisation's own site (Infosys via Simple Icons, CC0). */
 const MARKS: Record<string, { src: string; pad?: boolean }> = {
   WizCommerce: { src: '/logos/wizcommerce-icon.png' },
@@ -18,7 +20,17 @@ export const WORDMARKS = [
  * Square logo tile for an organisation. Falls back to the "SK" monogram for
  * independent / side projects.
  */
-export default function OrgMark({ org, size = 36, className = '' }: { org: string; size?: number; className?: string }) {
+export default function OrgMark({ org, slug = '', size = 36, className = '' }: { org: string; slug?: string; size?: number; className?: string }) {
+  const project = slug.includes('arobix') ? 'Arobix' : slug.includes('flux') ? 'Flux' : ''
+  if (project)
+    return (
+      <span
+        aria-hidden
+        style={{ width: size, height: size, borderRadius: Math.round(size * 0.28) }}
+        className={`inline-flex shrink-0 items-center justify-center bg-white ring-1 ring-black/[0.07] ${className}`}>
+        <TechIcon name={project} size={Math.round(size * 0.58)} />
+      </span>
+    )
   const m = MARKS[org]
   const radius = Math.round(size * 0.28)
   if (!m)
