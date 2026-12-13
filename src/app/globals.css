@@ -655,3 +655,19 @@ html.a11y-motion .shimmer,
 html.a11y-motion .marquee-track {
   animation: none;
 }
+
+/* Hiring popup slide-in */
+.hire-pop {
+  animation: hire-pop-in 0.6s var(--ease-out-expo) both;
+}
+@keyframes hire-pop-in {
+  from {
+    transform: translateY(24px) scale(0.97);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hire-pop {
+    animation: none;
+  }
+}
